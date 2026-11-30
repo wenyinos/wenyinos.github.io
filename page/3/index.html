@@ -429,7 +429,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/10/03/php8-legacy-systems-chanzhieps-sourcebans/" class="post-title-link" itemprop="url">PHP 8 下维护老系统（续）：chanzhiEPS 与 SourceBans++</a>
+          <a href="/2026/10/03/php8-legacy-systems-chanzhieps-sourcebans/" class="post-title-link" itemprop="url">PHP 8 下维护老系统（续）：chanzhiEPS、SourceBans++ 与 ranzhi 前端换引擎</a>
         </h2>
 
         <div class="post-meta-container">
@@ -471,7 +471,7 @@
     
     <div class="post-body" itemprop="articleBody">
           <blockquote>
-<p>本文是《<a href="/2026/10/03/php8-legacy-system-migration/">PHP 8 下维护老系统</a>》的续篇，记录 chanzhiEPS 与 SourceBans++ 两个老系统的移植与修复。</p>
+<p>本文是《<a href="/2026/10/03/php8-legacy-system-migration/">PHP 8 下维护老系统</a>》的续篇，记录 chanzhiEPS、SourceBans++ 两个老系统的移植修复，以及 ranzhi 换前端引擎的一次完整失败记录。</p>
 </blockquote>
 <h2 id="十七、附二：chanzhiEPS-的-PHP-8-4-移植"><a href="#十七、附二：chanzhiEPS-的-PHP-8-4-移植" class="headerlink" title="十七、附二：chanzhiEPS 的 PHP 8.4+ 移植"></a>十七、附二：chanzhiEPS 的 PHP 8.4+ 移植</h2><p>同一时期还把一个老建站&#x2F;电商系统从 PHP 5 时代搬到 PHP 8.4+。体量和写法都和 Discuz 不同，但踩的坑高度重合。</p>
 <p><strong>先抛开旧文档，从代码事实重写项目说明。</strong> 旧文档里有 8 处事实是错的：模块数是 44 不是 45、前后台权限配置在 <code>system/config/front.php</code> 与 <code>admin.php</code> 并按 <code>RUN_MODE</code> 加载、前台视图在 <code>www/template/</code>、主题样式在 <code>www/theme/&lt;template&gt;/&lt;theme&gt;/style.less</code> 由 <code>ui</code> 模块调 lessc 编译、扩展只有模块内 <code>ext/</code>、仓库既没有 Composer autoload 也没有自动化测试。<strong>改老系统之前先花半天确认文档说的对不对，比直接动手省时间。</strong></p>

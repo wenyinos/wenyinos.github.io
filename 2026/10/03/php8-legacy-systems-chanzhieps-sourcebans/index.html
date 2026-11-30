@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="本文是《PHP 8 下维护老系统》的续篇，记录 chanzhiEPS 与 SourceBans++ 两个老系统的移植与修复。  十七、附二：chanzhiEPS 的 PHP 8.4+ 移植同一时期还把一个老建站&#x2F;电商系统从 PHP 5 时代搬到 PHP 8.4+。体量和写法都和 Discuz 不同，但踩的坑高度重合。 先抛开旧文档，从代码事实重写项目说明。 旧文档里有 8 处事实是错的">
+    <meta name="description" content="本文是《PHP 8 下维护老系统》的续篇，记录 chanzhiEPS、SourceBans++ 两个老系统的移植修复，以及 ranzhi 换前端引擎的一次完整失败记录。  十七、附二：chanzhiEPS 的 PHP 8.4+ 移植同一时期还把一个老建站&#x2F;电商系统从 PHP 5 时代搬到 PHP 8.4+。体量和写法都和 Discuz 不同，但踩的坑高度重合。 先抛开旧文档，从代码事实">
 <meta property="og:type" content="article">
-<meta property="og:title" content="PHP 8 下维护老系统（续）：chanzhiEPS 与 SourceBans++">
+<meta property="og:title" content="PHP 8 下维护老系统（续）：chanzhiEPS、SourceBans++ 与 ranzhi 前端换引擎">
 <meta property="og:url" content="https://wiki.wenyinos.com/2026/10/03/php8-legacy-systems-chanzhieps-sourcebans/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="本文是《PHP 8 下维护老系统》的续篇，记录 chanzhiEPS 与 SourceBans++ 两个老系统的移植与修复。  十七、附二：chanzhiEPS 的 PHP 8.4+ 移植同一时期还把一个老建站&#x2F;电商系统从 PHP 5 时代搬到 PHP 8.4+。体量和写法都和 Discuz 不同，但踩的坑高度重合。 先抛开旧文档，从代码事实重写项目说明。 旧文档里有 8 处事实是错的">
+<meta property="og:description" content="本文是《PHP 8 下维护老系统》的续篇，记录 chanzhiEPS、SourceBans++ 两个老系统的移植修复，以及 ranzhi 换前端引擎的一次完整失败记录。  十七、附二：chanzhiEPS 的 PHP 8.4+ 移植同一时期还把一个老建站&#x2F;电商系统从 PHP 5 时代搬到 PHP 8.4+。体量和写法都和 Discuz 不同，但踩的坑高度重合。 先抛开旧文档，从代码事实">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-02T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-10-02T16:00:00.000Z">
@@ -41,10 +41,10 @@
 <link rel="canonical" href="https://wiki.wenyinos.com/2026/10/03/php8-legacy-systems-chanzhieps-sourcebans/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://wiki.wenyinos.com/2026/10/03/php8-legacy-systems-chanzhieps-sourcebans/","path":"2026/10/03/php8-legacy-systems-chanzhieps-sourcebans/","title":"PHP 8 下维护老系统（续）：chanzhiEPS 与 SourceBans++"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://wiki.wenyinos.com/2026/10/03/php8-legacy-systems-chanzhieps-sourcebans/","path":"2026/10/03/php8-legacy-systems-chanzhieps-sourcebans/","title":"PHP 8 下维护老系统（续）：chanzhiEPS、SourceBans++ 与 ranzhi 前端换引擎"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>PHP 8 下维护老系统（续）：chanzhiEPS 与 SourceBans++ | 玟茵开源社区知识库</title>
+<title>PHP 8 下维护老系统（续）：chanzhiEPS、SourceBans++ 与 ranzhi 前端换引擎 | 玟茵开源社区知识库</title>
   
 
 
@@ -162,7 +162,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E4%B8%83%E3%80%81%E9%99%84%E4%BA%8C%EF%BC%9AchanzhiEPS-%E7%9A%84-PHP-8-4-%E7%A7%BB%E6%A4%8D"><span class="nav-number">1.</span> <span class="nav-text">十七、附二：chanzhiEPS 的 PHP 8.4+ 移植</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%9B%9B%EF%BC%9ASourceBans-%E7%9A%84%E4%B8%A4%E4%B8%AA%E7%A9%BA%E5%80%BC%E4%B8%8E-ID-%E8%AF%AD%E4%B9%89%E5%9D%91"><span class="nav-number">2.</span> <span class="nav-text">附四：SourceBans++ 的两个空值与 ID 语义坑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">3.</span> <span class="nav-text">总结</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E4%B8%83%E3%80%81%E9%99%84%E4%BA%8C%EF%BC%9AchanzhiEPS-%E7%9A%84-PHP-8-4-%E7%A7%BB%E6%A4%8D"><span class="nav-number">1.</span> <span class="nav-text">十七、附二：chanzhiEPS 的 PHP 8.4+ 移植</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%9B%9B%EF%BC%9ASourceBans-%E7%9A%84%E4%B8%A4%E4%B8%AA%E7%A9%BA%E5%80%BC%E4%B8%8E-ID-%E8%AF%AD%E4%B9%89%E5%9D%91"><span class="nav-number">2.</span> <span class="nav-text">附四：SourceBans++ 的两个空值与 ID 语义坑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E4%BA%94%EF%BC%9Aranzhi-%E6%8D%A2%E5%89%8D%E7%AB%AF%E5%BC%95%E6%93%8E%EF%BC%9A%E4%B8%A4%E6%AC%A1%E5%B0%9D%E8%AF%95%E4%B8%8E%E4%B8%80%E6%AC%A1%E5%BD%BB%E5%BA%95%E5%9B%9E%E6%BB%9A"><span class="nav-number">3.</span> <span class="nav-text">附五：ranzhi 换前端引擎：两次尝试与一次彻底回滚</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">4.</span> <span class="nav-text">总结</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -233,12 +233,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="PHP 8 下维护老系统（续）：chanzhiEPS 与 SourceBans++ | 玟茵开源社区知识库">
+      <meta itemprop="name" content="PHP 8 下维护老系统（续）：chanzhiEPS、SourceBans++ 与 ranzhi 前端换引擎 | 玟茵开源社区知识库">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          PHP 8 下维护老系统（续）：chanzhiEPS 与 SourceBans++
+          PHP 8 下维护老系统（续）：chanzhiEPS、SourceBans++ 与 ranzhi 前端换引擎
         </h1>
 
         <div class="post-meta-container">
@@ -279,7 +279,7 @@
     
     
     <div class="post-body" itemprop="articleBody"><blockquote>
-<p>本文是《<a href="/2026/10/03/php8-legacy-system-migration/">PHP 8 下维护老系统</a>》的续篇，记录 chanzhiEPS 与 SourceBans++ 两个老系统的移植与修复。</p>
+<p>本文是《<a href="/2026/10/03/php8-legacy-system-migration/">PHP 8 下维护老系统</a>》的续篇，记录 chanzhiEPS、SourceBans++ 两个老系统的移植修复，以及 ranzhi 换前端引擎的一次完整失败记录。</p>
 </blockquote>
 <h2 id="十七、附二：chanzhiEPS-的-PHP-8-4-移植"><a href="#十七、附二：chanzhiEPS-的-PHP-8-4-移植" class="headerlink" title="十七、附二：chanzhiEPS 的 PHP 8.4+ 移植"></a>十七、附二：chanzhiEPS 的 PHP 8.4+ 移植</h2><p>同一时期还把一个老建站&#x2F;电商系统从 PHP 5 时代搬到 PHP 8.4+。体量和写法都和 Discuz 不同，但踩的坑高度重合。</p>
 <p><strong>先抛开旧文档，从代码事实重写项目说明。</strong> 旧文档里有 8 处事实是错的：模块数是 44 不是 45、前后台权限配置在 <code>system/config/front.php</code> 与 <code>admin.php</code> 并按 <code>RUN_MODE</code> 加载、前台视图在 <code>www/template/</code>、主题样式在 <code>www/theme/&lt;template&gt;/&lt;theme&gt;/style.less</code> 由 <code>ui</code> 模块调 lessc 编译、扩展只有模块内 <code>ext/</code>、仓库既没有 Composer autoload 也没有自动化测试。<strong>改老系统之前先花半天确认文档说的对不对，比直接动手省时间。</strong></p>
@@ -301,6 +301,18 @@
 </ul>
 <p><strong>还要先做基线对照。</strong> <code>type=web&amp;id=2</code> 的 3 条 Deprecated 在第一次修复前后都存在，如果不先复测隔离，很容易算到本次改动头上。</p>
 <p>顺带补了一份权限模型文档：网页管理组是整数位掩码、服务器管理组是 SourceMod 字母串 + immunity、服务器组只用于打包服务器（<code>flags</code> 恒 0）；<code>srv_flags</code> 是 <code>admins.srv_flags . sb_srvgroups.flags</code> 拼接，不是覆盖。<strong>老系统的「同名不同表」比函数 bug 更常见，先把 ID 属于哪张表写清楚，再改代码。</strong></p>
+<h2 id="附五：ranzhi-换前端引擎：两次尝试与一次彻底回滚"><a href="#附五：ranzhi-换前端引擎：两次尝试与一次彻底回滚" class="headerlink" title="附五：ranzhi 换前端引擎：两次尝试与一次彻底回滚"></a>附五：ranzhi 换前端引擎：两次尝试与一次彻底回滚</h2><p>ranzhi 是禅道同厂的 PHP OA，前端还停在 ZUI 1 + jQuery 1.9。这次想把它整体换到 ZUI 3，结果两轮都被用户判定「无法使用」，最后完整回滚。这一段记的不是成功学，是过程和判断。</p>
+<p><strong>第一轮：兼容层方案。</strong> 全站 478 个视图里 <code>form-control</code> 1092 处、<code>panel</code> 776、<code>pager</code> 758、<code>table-*</code> 704、<code>data-toggle</code> 303——这不是「换个 CSS」，是把 UI 引擎整个换掉。做法是构建 ZUI 3.1.0 产物，写一个 16KB 的 <code>zui3-init.js</code> 接管 Modal&#x2F;dropdown&#x2F;tooltip&#x2F;popover&#x2F;tabs 并补 <code>$.zui</code>、<code>bootbox</code>、<code>sortable</code> shim，再从旧 <code>all.js</code> 提取 7 个 jQuery 扩展。945 个 PHP 文件 lint 0 错误、173 条无参路由 0 Fatal，登录&#x2F;列表&#x2F;表单&#x2F;考勤&#x2F;CRM 都能渲染。</p>
+<p>问题出在「能跑」和「能用」之间：删掉 <code>all.js</code> 后 <code>my.js</code> 首行就抛错（<code>$.setAjaxForm</code> 等扩展随它消失），后台功能大面积缺失；<code>zui.js</code> 内置 Cash 无条件执行 <code>window.$=g</code>，把 jQuery 顶掉；tooltip 把业务 <code>data-id=&#39;2&#39;</code> 当选择器拼成 <code>#2</code> 直接报错。用户判定「仍然无法使用」，回滚。</p>
+<p><strong>第二轮：完整重写。</strong> 评估给出 14~18 个工作日、7 阶段的方案，然后阶段 0-6 全部落地：332 个文件、110+ 表单转换、15+ 个 ZUI1 shim、945 文件 lint 0、175 中英路由×2 + 54 带参路由×2 全 0 Fatal、15 个表单页冒烟 14&#x2F;15、POST 创建待办&#x2F;文档闭环成功、死链 0。技术指标全绿。</p>
+<p>用户再次判定「仍然无法使用」。这次彻底回滚：HEAD 回 <code>ef1399d</code>、删分支、<code>DROP DATABASE</code> 后重导 <code>db/ranzhi.sql</code>（70 张表），回滚后 175 路由 0 Fatal、桌面 47 图标 8 块正常。</p>
+<p><strong>这里最值得记的不是坑，是判断：</strong></p>
+<ul>
+<li><strong>「全绿」和「用户验收」是两个不同的验收标准</strong>：lint、路由、冒烟全过，用户点两下就是「用不了」——视觉连续性、操作习惯、肌肉记忆，这些指标测不出来；</li>
+<li><strong>UI 引擎大版本替换不要用兼容层过渡</strong>：shim 补得越多，行为差异越隐蔽，出了问题也越难归因（到底是 shim 不对、还是页面该改）；</li>
+<li><strong>回滚要做完整</strong>：代码回滚不等于回滚完——数据库结构、测试数据、分支都要一起回，否则「看起来回滚了」下次还会踩同一坑。</li>
+</ul>
+<p>具体的坑也留几条：源码包无 <code>.git</code> 会让构建脚本的 <code>git rev-parse HEAD</code> 失败，临时 <code>git init</code> 可解；<code>css::import</code> 只拼 <code>?v=4.2.1</code>，CSS 改动永远命中旧缓存，要改导入函数识别已有 query；<code>.row</code> 负 margin + <code>.page-content</code> padding 会造成全站横向溢出 30px；表单转换器只认精确 <code>table-form</code> 类名，带 <code>w-p60</code> 的 57~60 个文件全被漏掉——批量转换要按「匹配到就转、匹配不上要报数」做，不能静默跳过。</p>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>这两个案例和 Discuz、Delphi 的坑高度重合，但有两件事更突出：</p>
 <ul>
 <li><strong>改老系统之前先核对文档</strong>——chanzhiEPS 的旧文档有 8 处事实错误，按文档直接动手会白干半天；</li>
