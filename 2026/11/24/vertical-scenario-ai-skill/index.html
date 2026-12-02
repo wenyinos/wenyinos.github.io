@@ -177,7 +177,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">63</span>
+          <span class="site-state-item-count">64</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -188,7 +188,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">184</span>
+        <span class="site-state-item-count">189</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -331,6 +331,14 @@
 <li><strong>空闲 5 分钟踢会话</strong>：daemon 默认 <code>session-idle</code> 超时，流程走一半会话就没了；放宽超时要重启 daemon，而重启又触发扩展断连，两件事互相打架；</li>
 <li><strong>浮层拦截点击</strong>：任务按钮被页面浮层挡住，元素在但点不到，改读「任务指南」里的真实链接；</li>
 <li><strong>跨域拿不到执行结果</strong>：云 IDE 的任务详情跨域读不了、CLI 输出也不可见，只能以「成长中心是否计分」反推任务判定通过。</li>
+</ul>
+<p>第二个月继续跑，又补了几个规则：</p>
+<ul>
+<li><strong>月度「发布作品」是单独一项</strong>：新作品「文字卡片生成器」（1080×1440 文字卡片排版 + PNG 导出，纯前端）发布到作品展览馆，一次 +200——比每日任务加起来还多，别漏；</li>
+<li><strong>积分会正常扣减</strong>：账户里出现 -1000 的「兑换 100 元代金券」是正常流水，不是计分 bug，别去查平台；</li>
+<li><strong>CLI 和浏览器扩展的协议会脱节</strong>：CLI 自动升级到 0.6.0，扩展还停在 1.9 旧协议，连接直接被拒。找旧版二进制降级是绕路，把扩展一起升级才是正解；</li>
+<li><strong>发布作品时本机可能没有平台凭证</strong>：<code>codearts</code> CLI 没有 hcloud&#x2F;STS 配置就跑不了发布 Skill，改走「码道」网页 AI、在平台容器内从 devkit 进程注入凭证；</li>
+<li><strong>云端容器里的 Playwright 会缺系统库</strong>：报缺 <code>libatomic</code> 时，换系统 node 的 driver 就能过，不用改业务代码。</li>
 </ul>
 <p>最后是「任务之外的任务」：代金券 10 元、当天到期，21 类商品不可用。OBS 商品页默认展示 Flexus 大规格包，价格远超 10 元，要手动切「标准存储单 AZ 包」才匹配预算，且资源包区域必须和桶一致。<strong>平台默认选项永远往贵的方向摆，选品要自己切一次。</strong></p>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>做垂直场景的 Skill，经验可以压成三句：</p>
