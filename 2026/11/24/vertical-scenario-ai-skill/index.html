@@ -177,7 +177,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">64</span>
+          <span class="site-state-item-count">65</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -188,7 +188,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">189</span>
+        <span class="site-state-item-count">194</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -339,6 +339,14 @@
 <li><strong>CLI 和浏览器扩展的协议会脱节</strong>：CLI 自动升级到 0.6.0，扩展还停在 1.9 旧协议，连接直接被拒。找旧版二进制降级是绕路，把扩展一起升级才是正解；</li>
 <li><strong>发布作品时本机可能没有平台凭证</strong>：<code>codearts</code> CLI 没有 hcloud&#x2F;STS 配置就跑不了发布 Skill，改走「码道」网页 AI、在平台容器内从 devkit 进程注入凭证；</li>
 <li><strong>云端容器里的 Playwright 会缺系统库</strong>：报缺 <code>libatomic</code> 时，换系统 node 的 driver 就能过，不用改业务代码。</li>
+</ul>
+<p>接着 12-03~05 又跑了一周，积分从 250 到 570，新规则：</p>
+<ul>
+<li><strong>代金券会被用完</strong>：12-01 兑换的 100 元券（12-31 到期）和之前的 200&#x2F;50 元券都已用尽，当前可用 0 张。套餐价轻享 ¥39 &#x2F; 畅享 ¥98 &#x2F; 优享 ¥198 &#x2F; 尊享 ¥898 每月，升级补差按「（新价−现价）× 剩余时长」算；</li>
+<li><strong>DevSpace「一键体验」首次点击可能不生效</strong>：积分停在原处，回实践中心重新点一次再刷新核验才到账；</li>
+<li><strong>Star 的积分延迟 3–10 分钟</strong>：不能立即判失败，等几分钟回成长中心复查；</li>
+<li><strong>每日浏览的埋点条件很苛刻</strong>：必须「案例中心点进未浏览的新案例 + 前台停留 30–60 秒」，后台标签页计时会暂停；已经浏览过的案例不重复计分，所以每天要先找没看过的案例；</li>
+<li><strong>代金券的声明页会 404</strong>：拿不到适用产品清单时，改用券的适用说明或费用中心记录判断。</li>
 </ul>
 <p>最后是「任务之外的任务」：代金券 10 元、当天到期，21 类商品不可用。OBS 商品页默认展示 Flexus 大规格包，价格远超 10 元，要手动切「标准存储单 AZ 包」才匹配预算，且资源包区域必须和桶一致。<strong>平台默认选项永远往贵的方向摆，选品要自己切一次。</strong></p>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>做垂直场景的 Skill，经验可以压成三句：</p>

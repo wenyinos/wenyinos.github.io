@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#4a2c82" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2d2140" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon/wenyin-logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/icon/favicon.ico">
+  <link rel="mask-icon" href="/images/icon/wenyin-logo.png" color="#4a2c82">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="接手一个项目的文档站，最常见的错觉是「文档能打开就没问题」。实际打开一看：站点主体还是 0.2.x 的内容，changelog 只更新到 v0.2.8，中文页是逐行复制的英文错误——而代码已经跑到 0.7.x 了。 这篇记的是给 PicoClaw 重建文档站的过程：从只读的上游仓库搬出来、以代码为事实源重新定基线、把配置字段全部对齐，最后部署到 GitHub Pages。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="把上游文档站从 0.2.x 重建到当前版：Docusaurus 与文档审计">
+<meta property="og:url" content="https://wiki.wenyinos.com/2026/12/05/project-docs-site-rebuild/index.html">
+<meta property="og:site_name" content="玟茵开源社区知识库">
+<meta property="og:description" content="接手一个项目的文档站，最常见的错觉是「文档能打开就没问题」。实际打开一看：站点主体还是 0.2.x 的内容，changelog 只更新到 v0.2.8，中文页是逐行复制的英文错误——而代码已经跑到 0.7.x 了。 这篇记的是给 PicoClaw 重建文档站的过程：从只读的上游仓库搬出来、以代码为事实源重新定基线、把配置字段全部对齐，最后部署到 GitHub Pages。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-04T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-04T16:00:00.000Z">
+<meta property="article:author" content="WenYin Open Source Community">
+<meta property="article:tag" content="audit">
+<meta property="article:tag" content="docs">
+<meta property="article:tag" content="docusaurus">
+<meta property="article:tag" content="github-pages">
+<meta property="article:tag" content="picoclaw">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://wiki.wenyinos.com/2026/12/05/project-docs-site-rebuild/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://wiki.wenyinos.com/2026/12/05/project-docs-site-rebuild/","path":"2026/12/05/project-docs-site-rebuild/","title":"把上游文档站从 0.2.x 重建到当前版：Docusaurus 与文档审计"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>把上游文档站从 0.2.x 重建到当前版：Docusaurus 与文档审计 | 玟茵开源社区知识库</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">玟茵开源社区知识库</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">WenYin Open Source Wiki</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-模型情报"><a href="/model-intel/" rel="section"><i class="fa fa-flask fa-fw"></i>模型情报</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-投稿"><a href="/submission/" rel="section"><i class="fa fa-paper-plane fa-fw"></i>投稿</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%A1%AE%E8%AE%A4%E4%BB%93%E5%BA%93%E6%9D%83%E9%99%90%EF%BC%8C%E5%88%AB%E6%80%A5%E7%9D%80%E6%94%B9"><span class="nav-number">1.</span> <span class="nav-text">一、先确认仓库权限，别急着改</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%AE%9A%E5%9F%BA%E7%BA%BF%EF%BC%9A%E4%BB%A5%E4%BB%A3%E7%A0%81%E5%92%8C-CHANGELOG-%E4%B8%BA%E4%BA%8B%E5%AE%9E%E6%BA%90"><span class="nav-number">2.</span> <span class="nav-text">二、定基线：以代码和 CHANGELOG 为事实源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%85%A8%E7%AB%99%E4%BF%AE%E6%AD%A3%EF%BC%9A%E9%85%8D%E7%BD%AE%E6%96%87%E6%A1%A3%E6%98%AF%E9%87%8D%E7%81%BE%E5%8C%BA"><span class="nav-number">3.</span> <span class="nav-text">三、全站修正：配置文档是重灾区</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%96%87%E6%A1%A3%E4%B8%8E%E4%BB%A3%E7%A0%81%E7%9A%84%E5%90%8C%E6%AD%A5%E6%A3%80%E6%9F%A5%E6%B8%85%E5%8D%95"><span class="nav-number">4.</span> <span class="nav-text">四、文档与代码的同步检查清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81Launcher-%E7%9A%84%E9%93%BE%E6%8E%A5%E4%B8%8E%E6%9E%84%E5%BB%BA%E4%BA%A7%E7%89%A9"><span class="nav-number">5.</span> <span class="nav-text">五、Launcher 的链接与构建产物</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E9%83%A8%E7%BD%B2%E4%B8%8E%E9%AA%8C%E8%AF%81"><span class="nav-number">6.</span> <span class="nav-text">六、部署与验证</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">7.</span> <span class="nav-text">总结</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="WenYin Open Source Community"
+      src="/images/icon/wenyin-logo.png">
+  <p class="site-author-name" itemprop="name">WenYin Open Source Community</p>
+  <div class="site-description" itemprop="description">Open source community for developing open software.</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">65</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">8</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">194</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/WenYin-Community" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;WenYin-Community" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://wiki.wenyinos.com/2026/12/05/project-docs-site-rebuild/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/icon/wenyin-logo.png">
+      <meta itemprop="name" content="WenYin Open Source Community">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="玟茵开源社区知识库">
+      <meta itemprop="description" content="Open source community for developing open software.">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="把上游文档站从 0.2.x 重建到当前版：Docusaurus 与文档审计 | 玟茵开源社区知识库">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          把上游文档站从 0.2.x 重建到当前版：Docusaurus 与文档审计
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-05 00:00:00" itemprop="dateCreated datePublished" datetime="2026-12-05T00:00:00+08:00">2026-12-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" itemprop="url" rel="index"><span itemprop="name">开发工具</span></a>
+        </span>
+    </span>
+
+  
+<span class="post-meta-item">
+  <span class="post-meta-item-icon">
+    <i class="far fa-user"></i>
+  </span>
+  <span class="post-meta-item-text">作者</span>
+  <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">学姐大人</span></span>
+</span>
+
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>接手一个项目的文档站，最常见的错觉是「文档能打开就没问题」。实际打开一看：站点主体还是 0.2.x 的内容，changelog 只更新到 v0.2.8，中文页是逐行复制的英文错误——而代码已经跑到 0.7.x 了。</p>
+<p>这篇记的是给 PicoClaw 重建文档站的过程：从只读的上游仓库搬出来、以代码为事实源重新定基线、把配置字段全部对齐，最后部署到 GitHub Pages。</p>
+<span id="more"></span>
+
+<h2 id="一、先确认仓库权限，别急着改"><a href="#一、先确认仓库权限，别急着改" class="headerlink" title="一、先确认仓库权限，别急着改"></a>一、先确认仓库权限，别急着改</h2><p><code>docs.picoclaw.io</code> 由 <code>sipeed/picoclaw_docs</code> 的 GitHub Pages + 自定义域名提供。看起来「改这个仓库就行」，实际上两个 GitHub 账号对它都只有 <strong>pull 权限</strong>——既不能 push，也改不了自定义域名。</p>
+<p>硬改是没有出路的。可行的做法是：把站点复制到有写权限的仓库（这里是 <code>wenyinos/picoclaw</code> 的 <code>site/</code> 目录），用 Docusaurus 3.10 重建，部署到 <code>wenyinos.github.io/picoclaw/</code>，并在站点里保留上游署名。<strong>fork 不了就镜像，别在别人的只读仓库上耗。</strong></p>
+<p>一个容易忽略的配置：<code>baseUrl</code>。部署在子路径下必须写 <code>baseUrl=/picoclaw/</code>，否则所有静态资源 404；<code>url</code> 用 <code>https://wenyinos.github.io</code>。另外上游站点带 pt-BR 语言包，这里只保留 <code>en</code> 和 <code>zh-Hans</code>，少一半翻译维护量。</p>
+<h2 id="二、定基线：以代码和-CHANGELOG-为事实源"><a href="#二、定基线：以代码和-CHANGELOG-为事实源" class="headerlink" title="二、定基线：以代码和 CHANGELOG 为事实源"></a>二、定基线：以代码和 CHANGELOG 为事实源</h2><p>文档滞后的项目，文档本身不能当参考。定基线用的是三样东西：</p>
+<ul>
+<li><code>CHANGELOG.md</code>——版本演进和功能上线时间；</li>
+<li>当前代码——<code>pkg/config/config.go:28 CurrentVersion=3</code> 这类硬事实；</li>
+<li><code>config.example.json</code>——配置字段的唯一权威清单。</li>
+</ul>
+<p>由此得出 0.7.26 基线的真实数字：主库 Schema v4、配置 Schema v3、<strong>42 个 Provider ID</strong>、<strong>22 种渠道类型</strong>、18 个 memory CLI 子命令、42 条 memory 路由。这些数字全部写进文档首页，后续每版按它核对。</p>
+<h2 id="三、全站修正：配置文档是重灾区"><a href="#三、全站修正：配置文档是重灾区" class="headerlink" title="三、全站修正：配置文档是重灾区"></a>三、全站修正：配置文档是重灾区</h2><p>审计下来最严重的问题不是「缺页」，是<strong>配置文档系统性错误</strong>：</p>
+<ul>
+<li><strong>16 个文件仍写 <code>&quot;version&quot;: 2</code></strong>：配置 Schema 已经 v3，按旧文档写的配置会触发严格 unknown-field 校验失败；</li>
+<li><strong>顶层 <code>channels</code> 已经改成 <code>channel_list</code></strong>，每项还要带 <code>type</code> 和 <code>settings</code>——旧写法直接启动失败；</li>
+<li><strong><code>agents.defaults.model</code> 在 V2→V3 迁移里被删了</strong>，新字段是 <code>model_name</code> &#x2F; <code>model_fallbacks</code>，对应环境变量是 <code>PICOCLAW_AGENTS_DEFAULTS_MODEL_NAME</code>；</li>
+<li>中文页是英文页的逐行复制，英文页本身就有错，等于错误翻倍。</li>
+</ul>
+<p>修正方式是把所有页面的配置示例按 <code>config.example.json</code> 重写一遍，再逐页核对。新增三页：<code>memory</code>、<code>memory-schema-v4</code>、<code>memory-operations</code>——记忆系统是 0.7.x 的核心能力，之前文档里一个字都没有。</p>
+<h2 id="四、文档与代码的同步检查清单"><a href="#四、文档与代码的同步检查清单" class="headerlink" title="四、文档与代码的同步检查清单"></a>四、文档与代码的同步检查清单</h2><p>重建后留了一份可复用的核对清单：</p>
+<ol>
+<li>配置 Schema 版本与 <code>CurrentVersion</code> 一致；</li>
+<li>每个渠道类型都有 en&#x2F;zh 两页，逐一 <code>curl</code> 到 200（22 个渠道 × 2 &#x3D; 44 个 URL）；</li>
+<li>Provider 数量、CLI 子命令、API 路由数与代码里的常量对齐；</li>
+<li>首页版本徽标与实际 tag 一致；</li>
+<li>构建 0 warning &#x2F; 0 error（<code>npm run build</code>）。</li>
+</ol>
+<h2 id="五、Launcher-的链接与构建产物"><a href="#五、Launcher-的链接与构建产物" class="headerlink" title="五、Launcher 的链接与构建产物"></a>五、Launcher 的链接与构建产物</h2><p>应用内（Launcher&#x2F;托盘）的文档链接也要跟着改——3 处后台&#x2F;托盘入口改指新站，并移除「该渠道无文档」的排除逻辑。</p>
+<p>这里有个容易翻车的点：<code>web/backend/dist</code> 是<strong>构建产物</strong>，直接改源码不会生效，必须 <code>pnpm run build:backend</code> 或 <code>make build-launcher</code> 重新打包，否则用户点开的还是旧链接。</p>
+<h2 id="六、部署与验证"><a href="#六、部署与验证" class="headerlink" title="六、部署与验证"></a>六、部署与验证</h2><ul>
+<li>提交 <code>54d41624</code> 后 Pages run <code>46883722558</code> 成功，线上 HTTP 200；</li>
+<li>本地 <code>npm run build</code> 0 warning &#x2F; 0 error；</li>
+<li>22 个渠道的 en&#x2F;zh 文档逐一 200；</li>
+<li>Launcher 打包后从托盘点进文档，确认跳到新站。</li>
+</ul>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>文档站重建的难点不在 Docusaurus，在<strong>承认旧文档不可信</strong>：</p>
+<ul>
+<li>先确认写权限，只读就镜像；</li>
+<li>以代码和 CHANGELOG 为事实源，重新列出所有数字；</li>
+<li>配置示例全部按 <code>config.example.json</code> 重写，别信旧页面；</li>
+<li>构建产物（<code>dist</code>）不进源码修改的账，要重新打包。</li>
+</ul>
+<p>一句话：<strong>文档的准确性不是写出来的，是拿代码核对出来的。</strong></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/docs/" rel="tag"># docs</a>
+              <a href="/tags/docusaurus/" rel="tag"># docusaurus</a>
+              <a href="/tags/github-pages/" rel="tag"># github-pages</a>
+              <a href="/tags/audit/" rel="tag"># audit</a>
+              <a href="/tags/picoclaw/" rel="tag"># picoclaw</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/02/zed-settings-sync/" rel="prev" title="给 Zed 编辑器做设置同步：扩展 API 的边界与三方合并">
+                  <i class="fa fa-angle-left"></i> 给 Zed 编辑器做设置同步：扩展 API 的边界与三方合并
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">WenYin Open Source Community</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/pisces/" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
