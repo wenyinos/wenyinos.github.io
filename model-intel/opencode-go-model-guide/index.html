@@ -20,15 +20,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Go 套餐 36 个模型 ID（30 文本 + 3 decision + 3 embedding）的清单口径、端点归属、倍率与配置推荐。数据抓取日 2026-11-30。  ← 返回「模型情报」合集   版本：2026-11-30（数据抓取日 2026-11-30）适用：Claude Code · OpenCode Go · oh-my-opencode-slim · Linux · FreeB">
+    <meta name="description" content="Go 套餐 37 个模型 ID（31 文本 + 3 decision + 3 embedding）的清单口径、端点归属、倍率与配置推荐。数据抓取日 2026-12-05。  ← 返回「模型情报」合集   版本：2026-12-05（数据抓取日 2026-12-05）适用：Claude Code · OpenCode Go · oh-my-opencode-slim · Linux · FreeB">
 <meta property="og:type" content="website">
-<meta property="og:title" content="OpenCode Go 模型配置指南（2026-11-30 实测）">
+<meta property="og:title" content="OpenCode Go 模型配置指南（2026-12-05 实测）">
 <meta property="og:url" content="https://wiki.wenyinos.com/model-intel/opencode-go-model-guide/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="Go 套餐 36 个模型 ID（30 文本 + 3 decision + 3 embedding）的清单口径、端点归属、倍率与配置推荐。数据抓取日 2026-11-30。  ← 返回「模型情报」合集   版本：2026-11-30（数据抓取日 2026-11-30）适用：Claude Code · OpenCode Go · oh-my-opencode-slim · Linux · FreeB">
+<meta property="og:description" content="Go 套餐 37 个模型 ID（31 文本 + 3 decision + 3 embedding）的清单口径、端点归属、倍率与配置推荐。数据抓取日 2026-12-05。  ← 返回「模型情报」合集   版本：2026-12-05（数据抓取日 2026-12-05）适用：Claude Code · OpenCode Go · oh-my-opencode-slim · Linux · FreeB">
 <meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2026-11-29T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-29T16:00:00.000Z">
+<meta property="article:published_time" content="2026-12-04T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-04T16:00:00.000Z">
 <meta property="article:author" content="WenYin Open Source Community">
 <meta property="article:tag" content="Open Source">
 <meta property="article:tag" content="WenYin">
@@ -41,10 +41,10 @@
 <link rel="canonical" href="https://wiki.wenyinos.com/model-intel/opencode-go-model-guide/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":false,"lang":"zh-CN","comments":true,"permalink":"https://wiki.wenyinos.com/model-intel/opencode-go-model-guide/index.html","path":"model-intel/opencode-go-model-guide/index.html","title":"OpenCode Go 模型配置指南（2026-11-30 实测）"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":false,"lang":"zh-CN","comments":true,"permalink":"https://wiki.wenyinos.com/model-intel/opencode-go-model-guide/index.html","path":"model-intel/opencode-go-model-guide/index.html","title":"OpenCode Go 模型配置指南（2026-12-05 实测）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>OpenCode Go 模型配置指南（2026-11-30 实测） | 玟茵开源社区知识库
+<title>OpenCode Go 模型配置指南（2026-12-05 实测） | 玟茵开源社区知识库
 </title>
   
 
@@ -163,7 +163,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#OpenCode-Go-%E6%A8%A1%E5%9E%8B%E5%88%97%E8%A1%A8"><span class="nav-number">1.</span> <span class="nav-text">OpenCode Go 模型列表</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Go-%E4%B8%89%E6%A1%A3%E8%AE%A2%E9%98%85%E7%BB%93%E6%9E%84%EF%BC%88Go-10-Go-Teams-20%C2%B7%E6%88%90%E5%91%98-Go-Plus-40%EF%BC%89"><span class="nav-number">1.1.</span> <span class="nav-text">Go 三档订阅结构（Go $10 &#x2F; Go Teams $20·成员 &#x2F; Go Plus $40）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Go-%E9%80%90%E6%A8%A1%E5%9E%8B%E4%BB%B7%E7%9B%AE%E4%B8%8E%E9%A2%9D%E5%BA%A6%EF%BC%8836-%E6%AC%BE%E5%85%A8%E8%A1%A8%EF%BC%8C11-30-API-%E5%AE%9E%E6%B5%8B%EF%BC%89"><span class="nav-number">1.2.</span> <span class="nav-text">Go 逐模型价目与额度（36 款全表，11-30 API 实测）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%AB%98%E7%BA%A7%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.3.</span> <span class="nav-text">高级推理模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Coding-%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.4.</span> <span class="nav-text">Coding 模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BF%AB%E9%80%9F%E8%BE%85%E5%8A%A9%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.5.</span> <span class="nav-text">快速辅助模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E8%AF%84%E5%88%86%E5%8F%82%E7%85%A7%EF%BC%88Artificial-Analysis%EF%BC%8C08-18-%E5%BF%AB%E7%85%A7%EF%BC%89"><span class="nav-number">1.6.</span> <span class="nav-text">模型评分参照（Artificial Analysis，08-18 快照）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Command-Code-GOAT-%E9%A1%B5-%E2%80%9CIntelligence%E2%80%9D-%E5%88%97%EF%BC%88%E7%8B%AC%E7%AB%8B%E6%A0%87%E5%BA%A6%EF%BC%89"><span class="nav-number">1.7.</span> <span class="nav-text">Command Code GOAT 页 “Intelligence” 列（独立标度）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E8%B0%83%E7%94%A8%E9%87%8F%E6%8E%92%E5%90%8D%EF%BC%882026-11-30-%E5%BF%AB%E7%85%A7%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">模型调用量排名（2026-11-30 快照）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#OpenCode-Zen-%E7%BD%91%E5%85%B3%E4%B8%8E%E5%85%8D%E8%B4%B9%E6%A8%A1%E5%9E%8B"><span class="nav-number">2.1.</span> <span class="nav-text">OpenCode Zen 网关与免费模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B0%E6%A8%A1%E5%9E%8B%E6%9F%A5%E8%AF%A2%E4%B8%8E%E6%A0%B8%E5%AE%9E%E8%A6%81%E6%B1%82%EF%BC%88%E6%AF%8F%E6%AC%A1%E6%9B%B4%E6%96%B0%E6%96%87%E6%A1%A3%E5%89%8D%E5%BF%85%E5%81%9A%EF%BC%89"><span class="nav-number">2.2.</span> <span class="nav-text">新模型查询与核实要求（每次更新文档前必做）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9%E5%8E%9F%E5%88%99"><span class="nav-number">3.</span> <span class="nav-text">模型选择原则</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A2%9D%E5%BA%A6%E5%88%86%E5%B1%82"><span class="nav-number">3.1.</span> <span class="nav-text">额度分层</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E4%BC%98%E5%85%88%E7%BA%A7"><span class="nav-number">3.2.</span> <span class="nav-text">上下文优先级</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Claude-Code-%E6%A8%A1%E5%BC%8F%E6%98%A0%E5%B0%84"><span class="nav-number">4.</span> <span class="nav-text">Claude Code 模式映射</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Fable%EF%BC%88%E6%80%BB%E8%A7%84%E5%88%92%EF%BC%89"><span class="nav-number">4.1.</span> <span class="nav-text">Fable（总规划）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Opus%EF%BC%88%E6%B7%B1%E5%BA%A6%E6%8E%A8%E7%90%86%EF%BC%89"><span class="nav-number">4.2.</span> <span class="nav-text">Opus（深度推理）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Sonnet%EF%BC%88%E4%B8%BB%E5%8A%9B%E5%BC%80%E5%8F%91%EF%BC%89"><span class="nav-number">4.3.</span> <span class="nav-text">Sonnet（主力开发）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Haiku%EF%BC%88%E5%BF%AB%E9%80%9F%E8%BE%85%E5%8A%A9%EF%BC%89"><span class="nav-number">4.4.</span> <span class="nav-text">Haiku（快速辅助）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Claude-Code-%E6%9C%80%E7%BB%88%E6%8E%A8%E8%8D%90"><span class="nav-number">4.5.</span> <span class="nav-text">Claude Code 最终推荐</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#oh-my-opencode-slim-Agent-%E6%A8%A1%E5%9E%8B%E9%85%8D%E7%BD%AE"><span class="nav-number">5.</span> <span class="nav-text">oh-my-opencode-slim Agent 模型配置</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Orchestrator%EF%BC%88%E7%BC%96%E6%8E%92%E8%80%85%EF%BC%89"><span class="nav-number">5.1.</span> <span class="nav-text">Orchestrator（编排者）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Oracle%EF%BC%88%E7%A5%9E%E8%B0%95%E8%80%85%EF%BC%89"><span class="nav-number">5.2.</span> <span class="nav-text">Oracle（神谕者）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Librarian%EF%BC%88%E5%9B%BE%E4%B9%A6%E7%AE%A1%E7%90%86%E5%91%98%EF%BC%89"><span class="nav-number">5.3.</span> <span class="nav-text">Librarian（图书管理员）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Explorer%EF%BC%88%E6%8E%A2%E7%B4%A2%E8%80%85%EF%BC%89"><span class="nav-number">5.4.</span> <span class="nav-text">Explorer（探索者）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Designer%EF%BC%88%E8%AE%BE%E8%AE%A1%E5%B8%88%EF%BC%89"><span class="nav-number">5.5.</span> <span class="nav-text">Designer（设计师）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Fixer%EF%BC%88%E4%BF%AE%E5%A4%8D%E8%80%85%EF%BC%89"><span class="nav-number">5.6.</span> <span class="nav-text">Fixer（修复者）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Council%EF%BC%88%E8%AF%84%E8%AE%AE%E4%BC%9A%EF%BC%89"><span class="nav-number">5.7.</span> <span class="nav-text">Council（评议会）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#oh-my-opencode-slim-%E6%9C%80%E7%BB%88%E6%8E%A8%E8%8D%90"><span class="nav-number">5.8.</span> <span class="nav-text">oh-my-opencode-slim 最终推荐</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#FreeBSD-Linux-Docker-Rust-%E6%8E%A8%E8%8D%90%E6%96%B9%E6%A1%88"><span class="nav-number">6.</span> <span class="nav-text">FreeBSD &#x2F; Linux &#x2F; Docker &#x2F; Rust 推荐方案</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E5%8E%9F%E5%88%99"><span class="nav-number">7.</span> <span class="nav-text">使用原则</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E7%BB%88%E7%BB%93%E8%AE%BA"><span class="nav-number">8.</span> <span class="nav-text">最终结论</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Command-Code-GOAT-%E5%A5%97%E9%A4%90%EF%BC%88%E7%AB%9E%E5%93%81%E5%8F%82%E8%80%83%EF%BC%89"><span class="nav-number">9.</span> <span class="nav-text">Command Code GOAT 套餐（竞品参考）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A5%97%E9%A4%90%E4%B8%8E%E9%A2%9D%E5%BA%A6"><span class="nav-number">9.1.</span> <span class="nav-text">套餐与额度</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%A4%E5%B9%B3%E5%8F%B0%E9%A2%9D%E5%BA%A6%E5%8F%96%E5%90%91%EF%BC%88%E8%B0%81%E6%9B%B4%E6%85%B7%E6%85%A8%EF%BC%89"><span class="nav-number">9.2.</span> <span class="nav-text">两平台额度取向（谁更慷慨）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#GOAT-%E7%89%B9%E8%89%B2%E5%8A%9F%E8%83%BD"><span class="nav-number">9.3.</span> <span class="nav-text">GOAT 特色功能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8-GOAT-%E6%A8%A1%E5%9E%8B%E6%9B%BF%E4%BB%A3-Go-%E8%A7%92%E8%89%B2%EF%BC%88Claude-Code-%E5%9B%9B%E5%B1%82%EF%BC%89"><span class="nav-number">9.4.</span> <span class="nav-text">用 GOAT 模型替代 Go 角色（Claude Code 四层）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%BB%BA%E8%AE%AE"><span class="nav-number">9.5.</span> <span class="nav-text">一句话建议</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#OpenCode-Go-%E6%A8%A1%E5%9E%8B%E5%88%97%E8%A1%A8"><span class="nav-number">1.</span> <span class="nav-text">OpenCode Go 模型列表</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Go-%E4%B8%89%E6%A1%A3%E8%AE%A2%E9%98%85%E7%BB%93%E6%9E%84%EF%BC%88Go-10-Go-Teams-20%C2%B7%E6%88%90%E5%91%98-Go-Plus-40%EF%BC%89"><span class="nav-number">1.1.</span> <span class="nav-text">Go 三档订阅结构（Go $10 &#x2F; Go Teams $20·成员 &#x2F; Go Plus $40）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Go-%E9%80%90%E6%A8%A1%E5%9E%8B%E4%BB%B7%E7%9B%AE%E4%B8%8E%E9%A2%9D%E5%BA%A6%EF%BC%8837-%E6%AC%BE%E5%85%A8%E8%A1%A8%EF%BC%8C12-05-API-%E5%AE%9E%E6%B5%8B%EF%BC%89"><span class="nav-number">1.2.</span> <span class="nav-text">Go 逐模型价目与额度（37 款全表，12-05 API 实测）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%AB%98%E7%BA%A7%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.3.</span> <span class="nav-text">高级推理模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Coding-%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.4.</span> <span class="nav-text">Coding 模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BF%AB%E9%80%9F%E8%BE%85%E5%8A%A9%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.5.</span> <span class="nav-text">快速辅助模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E8%AF%84%E5%88%86%E5%8F%82%E7%85%A7%EF%BC%88Artificial-Analysis%EF%BC%8C08-18-%E5%BF%AB%E7%85%A7%EF%BC%89"><span class="nav-number">1.6.</span> <span class="nav-text">模型评分参照（Artificial Analysis，08-18 快照）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Command-Code-GOAT-%E9%A1%B5-%E2%80%9CIntelligence%E2%80%9D-%E5%88%97%EF%BC%88%E7%8B%AC%E7%AB%8B%E6%A0%87%E5%BA%A6%EF%BC%89"><span class="nav-number">1.7.</span> <span class="nav-text">Command Code GOAT 页 “Intelligence” 列（独立标度）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E8%B0%83%E7%94%A8%E9%87%8F%E6%8E%92%E5%90%8D%EF%BC%882026-12-05-%E5%BF%AB%E7%85%A7%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">模型调用量排名（2026-12-05 快照）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#OpenCode-Zen-%E7%BD%91%E5%85%B3%E4%B8%8E%E5%85%8D%E8%B4%B9%E6%A8%A1%E5%9E%8B"><span class="nav-number">2.1.</span> <span class="nav-text">OpenCode Zen 网关与免费模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B0%E6%A8%A1%E5%9E%8B%E6%9F%A5%E8%AF%A2%E4%B8%8E%E6%A0%B8%E5%AE%9E%E8%A6%81%E6%B1%82%EF%BC%88%E6%AF%8F%E6%AC%A1%E6%9B%B4%E6%96%B0%E6%96%87%E6%A1%A3%E5%89%8D%E5%BF%85%E5%81%9A%EF%BC%89"><span class="nav-number">2.2.</span> <span class="nav-text">新模型查询与核实要求（每次更新文档前必做）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9%E5%8E%9F%E5%88%99"><span class="nav-number">3.</span> <span class="nav-text">模型选择原则</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A2%9D%E5%BA%A6%E5%88%86%E5%B1%82"><span class="nav-number">3.1.</span> <span class="nav-text">额度分层</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E4%BC%98%E5%85%88%E7%BA%A7"><span class="nav-number">3.2.</span> <span class="nav-text">上下文优先级</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Claude-Code-%E6%A8%A1%E5%BC%8F%E6%98%A0%E5%B0%84"><span class="nav-number">4.</span> <span class="nav-text">Claude Code 模式映射</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Fable%EF%BC%88%E6%80%BB%E8%A7%84%E5%88%92%EF%BC%89"><span class="nav-number">4.1.</span> <span class="nav-text">Fable（总规划）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Opus%EF%BC%88%E6%B7%B1%E5%BA%A6%E6%8E%A8%E7%90%86%EF%BC%89"><span class="nav-number">4.2.</span> <span class="nav-text">Opus（深度推理）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Sonnet%EF%BC%88%E4%B8%BB%E5%8A%9B%E5%BC%80%E5%8F%91%EF%BC%89"><span class="nav-number">4.3.</span> <span class="nav-text">Sonnet（主力开发）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Haiku%EF%BC%88%E5%BF%AB%E9%80%9F%E8%BE%85%E5%8A%A9%EF%BC%89"><span class="nav-number">4.4.</span> <span class="nav-text">Haiku（快速辅助）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Claude-Code-%E6%9C%80%E7%BB%88%E6%8E%A8%E8%8D%90"><span class="nav-number">4.5.</span> <span class="nav-text">Claude Code 最终推荐</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#oh-my-opencode-slim-Agent-%E6%A8%A1%E5%9E%8B%E9%85%8D%E7%BD%AE"><span class="nav-number">5.</span> <span class="nav-text">oh-my-opencode-slim Agent 模型配置</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Orchestrator%EF%BC%88%E7%BC%96%E6%8E%92%E8%80%85%EF%BC%89"><span class="nav-number">5.1.</span> <span class="nav-text">Orchestrator（编排者）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Oracle%EF%BC%88%E7%A5%9E%E8%B0%95%E8%80%85%EF%BC%89"><span class="nav-number">5.2.</span> <span class="nav-text">Oracle（神谕者）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Librarian%EF%BC%88%E5%9B%BE%E4%B9%A6%E7%AE%A1%E7%90%86%E5%91%98%EF%BC%89"><span class="nav-number">5.3.</span> <span class="nav-text">Librarian（图书管理员）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Explorer%EF%BC%88%E6%8E%A2%E7%B4%A2%E8%80%85%EF%BC%89"><span class="nav-number">5.4.</span> <span class="nav-text">Explorer（探索者）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Designer%EF%BC%88%E8%AE%BE%E8%AE%A1%E5%B8%88%EF%BC%89"><span class="nav-number">5.5.</span> <span class="nav-text">Designer（设计师）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Fixer%EF%BC%88%E4%BF%AE%E5%A4%8D%E8%80%85%EF%BC%89"><span class="nav-number">5.6.</span> <span class="nav-text">Fixer（修复者）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Council%EF%BC%88%E8%AF%84%E8%AE%AE%E4%BC%9A%EF%BC%89"><span class="nav-number">5.7.</span> <span class="nav-text">Council（评议会）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#oh-my-opencode-slim-%E6%9C%80%E7%BB%88%E6%8E%A8%E8%8D%90"><span class="nav-number">5.8.</span> <span class="nav-text">oh-my-opencode-slim 最终推荐</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#FreeBSD-Linux-Docker-Rust-%E6%8E%A8%E8%8D%90%E6%96%B9%E6%A1%88"><span class="nav-number">6.</span> <span class="nav-text">FreeBSD &#x2F; Linux &#x2F; Docker &#x2F; Rust 推荐方案</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E5%8E%9F%E5%88%99"><span class="nav-number">7.</span> <span class="nav-text">使用原则</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E7%BB%88%E7%BB%93%E8%AE%BA"><span class="nav-number">8.</span> <span class="nav-text">最终结论</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Command-Code-GOAT-%E5%A5%97%E9%A4%90%EF%BC%88%E7%AB%9E%E5%93%81%E5%8F%82%E8%80%83%EF%BC%89"><span class="nav-number">9.</span> <span class="nav-text">Command Code GOAT 套餐（竞品参考）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A5%97%E9%A4%90%E4%B8%8E%E9%A2%9D%E5%BA%A6"><span class="nav-number">9.1.</span> <span class="nav-text">套餐与额度</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%A4%E5%B9%B3%E5%8F%B0%E9%A2%9D%E5%BA%A6%E5%8F%96%E5%90%91"><span class="nav-number">9.2.</span> <span class="nav-text">两平台额度取向</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#GOAT-%E7%89%B9%E8%89%B2%E5%8A%9F%E8%83%BD"><span class="nav-number">9.3.</span> <span class="nav-text">GOAT 特色功能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8-GOAT-%E6%A8%A1%E5%9E%8B%E6%9B%BF%E4%BB%A3-Go-%E8%A7%92%E8%89%B2"><span class="nav-number">9.4.</span> <span class="nav-text">用 GOAT 模型替代 Go 角色</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%BB%BA%E8%AE%AE"><span class="nav-number">9.5.</span> <span class="nav-text">一句话建议</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -218,7 +218,7 @@
     
     <div class="post-block" lang="zh-CN"><header class="post-header">
 
-<h1 class="post-title" itemprop="name headline">OpenCode Go 模型配置指南（2026-11-30 实测）
+<h1 class="post-title" itemprop="name headline">OpenCode Go 模型配置指南（2026-12-05 实测）
 </h1>
 
 <div class="post-meta-container">
@@ -235,22 +235,21 @@
       
       <div class="post-body">
           <blockquote>
-<p>Go 套餐 36 个模型 ID（30 文本 + 3 decision + 3 embedding）的清单口径、端点归属、倍率与配置推荐。数据抓取日 <strong>2026-11-30</strong>。</p>
+<p>Go 套餐 37 个模型 ID（31 文本 + 3 decision + 3 embedding）的清单口径、端点归属、倍率与配置推荐。数据抓取日 <strong>2026-12-05</strong>。</p>
 </blockquote>
 <p><a href="/model-intel/">← 返回「模型情报」合集</a></p>
 <hr>
 <blockquote>
-<p>版本：<strong>2026-11-30</strong>（数据抓取日 2026-11-30）<br>适用：Claude Code · OpenCode Go · oh-my-opencode-slim · Linux · FreeBSD · Docker · Kubernetes · Rust · Go · Python · 网络设备运维<br>⚠️ 本版<strong>只保留现行有效口径</strong>。模型清单、额度与价格每次以官方清单 API diff 复核。</p>
+<p>版本：<strong>2026-12-05</strong>（数据抓取日 2026-12-05）<br>适用：Claude Code · OpenCode Go · oh-my-opencode-slim · Linux · FreeBSD · Docker · Kubernetes · Rust · Go · Python · 网络设备运维<br>⚠️ 本版<strong>只保留现行有效口径</strong>。模型清单、额度与价格每次以官方清单 API diff 复核。</p>
 </blockquote>
-<h2 id="OpenCode-Go-模型列表"><a href="#OpenCode-Go-模型列表" class="headerlink" title="OpenCode Go 模型列表"></a>OpenCode Go 模型列表</h2><p><strong>数据来源</strong>：OpenCode Go 官方文档（<a target="_blank" rel="noopener" href="https://opencode.ai/docs/go/">opencode.ai&#x2F;docs&#x2F;go</a>，<strong>2026-11-30 抓取</strong>）与 <strong>Console Go 页 opencode.ai&#x2F;console&#x2F;go（公开页）</strong>、清单 API <code>GET https://opencode.ai/inference/go/v1/models</code>、各厂商官方 API 定价。智能&#x2F;Agentic &#x3D; Artificial Analysis 智能指数 &#x2F; Agentic 指数（AA 已移除编码指数，沿用 08-18 快照；另有 Command Code GOAT 页 “Intelligence” 单列，<strong>与 AA 快照不同标度、不可混用</strong>，见本节末）。<br><strong>清单口径（两源 + Console 交叉）</strong>：清单 API <strong>36 个 ID</strong> &#x3D; <strong>30 款文本模型（26 付费 + 4 免费）+ 3 款 decision 模型 + 3 款 embedding 模型</strong>。Console Go 页 Limits Tab 显示 <strong>32 行</strong>，其中 <strong>30 行为现行文本模型、2 行为过期残留</strong>（<code>GLM-5.2</code> 与 <code>Kimi K2.7 Code</code>；API 已移除、页面未水合）——<strong>以 API 36 个 ID 为准</strong>。<br><strong>额度口径</strong>：<strong>付费模型共用一个额度池</strong>，官方原话「The paid models you use on Go <strong>share one allowance</strong>」「<strong>Switching models draws from the same allowance</strong>」。窗口为 <strong>5 小时 &#x3D; 月度额度 20%</strong>（<strong>自首次使用起算 5 小时，非固定时钟</strong>）、<strong>每周 &#x3D; 50%</strong>（每周一 00:00 UTC 重置）、<strong>每月 &#x3D; 100%</strong>（随付费周期重置）。</p>
+<h2 id="OpenCode-Go-模型列表"><a href="#OpenCode-Go-模型列表" class="headerlink" title="OpenCode Go 模型列表"></a>OpenCode Go 模型列表</h2><p><strong>数据来源</strong>：OpenCode Go 官方文档（<a target="_blank" rel="noopener" href="https://opencode.ai/docs/go/">opencode.ai&#x2F;docs&#x2F;go</a>，<strong>2026-12-05 抓取</strong>）与 <strong>Console Go 页 opencode.ai&#x2F;console&#x2F;go（公开页）</strong>、清单 API <code>GET https://opencode.ai/inference/go/v1/models</code>、各厂商官方 API 定价。智能&#x2F;Agentic &#x3D; Artificial Analysis 智能指数 &#x2F; Agentic 指数（AA 已移除编码指数，沿用 08-18 快照；另有 Command Code GOAT 页 “Intelligence” 单列，<strong>与 AA 快照不同标度、不可混用</strong>）。<br><strong>清单口径（API &#x2F; Console 两源一致）</strong>：清单 API <strong>37 个 ID</strong> &#x3D; <strong>31 款文本模型（29 付费 + 2 免费）+ 3 款 decision 模型 + 3 款 embedding 模型</strong>；Console Go 页 Limits Tab 显示 <strong>31 行</strong>，<strong>无过期残留</strong>——与 API 的文本模型逐款一致。<br><strong>额度口径</strong>：<strong>付费模型共用一个额度池</strong>，官方原话「The paid models you use on Go <strong>share one allowance</strong>」「<strong>Switching models draws from the same allowance</strong>」，Console 现表述为「<strong>All Go models draw on the same limits</strong>」；<strong>每个模型公布的额度是”只使用该模型”时的分母</strong>。窗口为 <strong>5 小时 &#x3D; 月度额度 20%</strong>（<strong>自首次使用起算 5 小时</strong>）、<strong>每周 &#x3D; 50%</strong>（每周一 00:00 UTC 重置）、<strong>每月 &#x3D; 100%</strong>（随付费周期重置）。</p>
 <blockquote>
-<p>⚠️ <strong>逐模型「Monthly limit」是换算分母，不是可累加的子额度</strong>。官方举例：<strong>在 $15 档模型上花掉 $1.50 &#x3D; 用了 10% 月额度；在 $60 档模型上花掉 $6 同样 &#x3D; 10%</strong>。因此<strong>绝不能把各模型额度相加</strong>当总量。<br><strong>Go 侧现行档位共 7 档（按模型分配，11-30 API 实测）</strong>：<strong>$10 &#x2F; $15 &#x2F; $20 &#x2F; $30 &#x2F; $60 &#x2F; $100 &#x2F; $200</strong>。其中 <strong>$10 仅用于 3 款 decision + 3 款 embedding</strong>（官方原文：这些模型「come at list price, with no Go discount」，月额度等于月费：<strong>Go $10 &#x2F; Plus $40 &#x2F; Teams $15</strong>）；文本模型分 <strong>$15 &#x2F; $20 &#x2F; $30 &#x2F; $60 &#x2F; $100 &#x2F; $200</strong> 六档。对应 5h &#x2F; 周 &#x2F; 月切分：$15 → $3 &#x2F; $7.5 &#x2F; $15；$20 → $4 &#x2F; $10 &#x2F; $20；$30 → $6 &#x2F; $15 &#x2F; $30；$60 → $12 &#x2F; $30 &#x2F; $60；$100 → $20 &#x2F; $50 &#x2F; $100；$200 → $40 &#x2F; $100 &#x2F; $200。<br><strong>订阅与免费模型</strong>：Go 订阅管理已并入 OpenCode Zen 控制台；免费模型为 Zen 的独立 <code>-free</code> 端点（清单 API 于 <strong>2026-11-30 实测 10 款 <code>-free</code> + Big Pickle</strong>），<strong>不自动回落、需手动切换模型 ID</strong>。<strong>Go &#x2F; Go Plus 均限于单成员 workspace</strong>（带 Go 订阅的 workspace 无法邀请成员）。<br><strong>限时免费（现行 4 款，均为 ∞ 额度）</strong>：<code>beam-free</code>（<strong>限地区 + 30 天留存</strong>）、<code>hy4-flash-free</code>（ZDR ✅）、<code>hungerg-free</code>（<strong>新收录</strong>，ZDR ✅、不限地区）、<code>iceman-contributor-free</code>（<strong>训练数据用于改进：是</strong>）。<br>⚠️ <strong><code>longcat-2.5-free</code> 已转付费</strong>：现行 ID 为 <strong><code>longcat-2.5</code></strong>（$0.30&#x2F;$1.20、$60 档），且 <strong>Hosted in China，需在 workspace privacy 中选择 Global regions</strong>（Console 标注 Limited regions）。<strong>旧 ID <code>longcat-2.5-free</code> 勿再使用</strong>。<br>⚠️ <strong><code>glm-5.3</code> 现行月额度为 $200</strong>：Plus $400、Teams $205，请求数 <strong>2,640 &#x2F; 5h</strong>（13,200 &#x2F; 月）。<br>⚠️ <strong><code>kimi-k3.1-pro</code> 额度已在 API 侧上调</strong>：API <code>go.monthly_usage</code> &#x3D; <strong>$60 &#x2F; $120 &#x2F; $65</strong>（原 $15 &#x2F; $60），倍率由 4x 变为 <strong>2x</strong>；但 <strong>Console 行仍显示 $15 &#x2F; $60 与 147 &#x2F; 588 次</strong>，两者不自洽——<strong>以 API 为准</strong>，Console 请求数仅作参考。<br>⚠️ <strong><code>Gemini 4 Argon</code> 留存期为 55 天</strong>（docs Privacy 表原文 “retained for up to 55 days for abuse monitoring”）；<strong>50% 折扣至 2026-11-30 结束</strong>，Go 清单 API 已按折后 2 倍计价 <strong>$4 &#x2F; $20 &#x2F; $0.20</strong>（OpenRouter 渠道仍显示折后 $2 &#x2F; $10 &#x2F; $0.10，discount 0.5）。</p>
+<p>⚠️ <strong>逐模型「Monthly limit」不可相加</strong>。官方举例：<strong>在 $15 档模型上花掉 $1.50 &#x3D; 用了 10% 月额度；在 $60 档模型上花掉 $6 同样 &#x3D; 10%</strong>。<br><strong>Go 侧现行档位共 7 档（按模型分配，12-05 API 实测）</strong>：<strong>$10 &#x2F; $15 &#x2F; $20 &#x2F; $30 &#x2F; $60 &#x2F; $100 &#x2F; $200</strong>。其中 <strong>$10 仅用于 3 款 decision + 3 款 embedding</strong>（官方原文：这些模型「come at list price, with no Go discount」，月额度等于月费：<strong>Go $10 &#x2F; Plus $40 &#x2F; Teams $15</strong>）；文本模型分 <strong>$15 &#x2F; $20 &#x2F; $30 &#x2F; $60 &#x2F; $100 &#x2F; $200</strong> 六档。<br><strong>订阅与免费模型</strong>：Go 订阅管理已并入 OpenCode Zen 控制台；免费模型为 Zen 的独立 <code>-free</code> 端点，<strong>不自动回落、需手动切换模型 ID</strong>。<strong>Go &#x2F; Go Plus 均限于单成员 workspace</strong>（带 Go 订阅的 workspace 无法邀请成员）。<br><strong>限时免费（现行 2 款，均为 ∞ 额度）</strong>：<code>beam-contributor</code>（<strong>训练数据用于改进：是</strong>、<strong>限地区</strong>、30 天留存）、<code>iceman-contributor-free</code>（<strong>训练数据用于改进：是</strong>、Not ZDR、262K）。<code>beam-free</code>、<code>hy4-flash-free</code>、<code>hungerg-free</code> 均已退出 Go。<br>⚠️ <strong><code>glm-5.3</code> 的 $200 维持不变</strong>（Plus $400、Teams $205），仍为文本最高性价比档（20.0x）。<br>⚠️ <strong><code>gemini-4-argon</code> 已恢复全价且额度下调</strong>：单价 <strong>$4 &#x2F; $20 &#x2F; $0.20</strong>，月额度 <strong>$15</strong>（Plus $60、Teams $20），5h 请求 <strong>142</strong> 次，性价比 <strong>1.5x</strong>。<br>⚠️ <strong><code>hy4-flash</code> 已由免费转付费，且直接进入 $100 档</strong>：$0.07&#x2F;$0.281&#x2F;$0.003、月额度 <strong>$100</strong>、5h <strong>60,700 次</strong>，是 Go 侧请求量最高的付费模型。<br>⚠️ <strong><code>step-5-preview</code> 已更名为 <code>step-5</code></strong>：价格 $1&#x2F;$2.7&#x2F;$0.1、额度 $15、请求 426 次&#x2F;5h 均未变；<strong>旧 ID 勿再使用</strong>。<br>⚠️ <strong><code>GLM-5.4</code> 已进入 Go</strong>：$1.4&#x2F;$4.4&#x2F;$0.26、月额度 <strong>$15</strong>、1M 上下文 &#x2F; 131K 输出、1M 多模态；官方 API 价与 GLM-5.3 相同（¥8&#x2F;¥28&#x2F;缓存 ¥2）。<br>⚠️ <strong><code>MiniMax M4</code> 已进入 Go</strong>：$0.8&#x2F;$3.1&#x2F;$0.05、月额度 <strong>$15</strong>、1M 上下文 &#x2F; <strong>262K 输出</strong>，同时支持 Chat Completions 与 Messages。</p>
 </blockquote>
 <blockquote>
-<p>⚠️ <strong>docs&#x2F;go 现行结构</strong>：官方页保留 <strong>5 张表</strong>（套餐表、客户端 Session support、客户端 Status、字段说明、Model &#x2F; Data retention），并新增 <strong>Decision models &#x2F; Embedding models 两节</strong>；逐模型价目表、请求数表、端点表仍指向 <strong>Console Go 页</strong> <code>opencode.ai/console/go</code>（<strong>公开页，无需登录</strong>）。<br>🔑 <strong>首选数据源 &#x3D; 清单 API</strong>：<code>GET https://opencode.ai/inference/go/v1/models</code> 单次返回 <code>cost.text.{input,output}.price</code>、<code>cost.text.input.cache.{read,write}</code>、<strong><code>go.monthly_usage.{go,go-plus,go-teams}</code></strong>、<code>go.zdr</code> &#x2F; <code>go.training</code> &#x2F; <code>go.limited_regions</code>、<code>limit.context</code> &#x2F; <code>limit.output</code>、<code>capabilities.reasoning.effort</code>、<code>cost.multipliers</code>。<strong>逐模型价目与额度一律以 API 为准</strong>。<br>🔑 <strong>官方正文明确的现行规则</strong>：① <strong>Token prices 为每 1M tokens，Go &#x2F; Go Plus &#x2F; Go Teams 三档完全相同</strong>；② <strong>5 小时窗口 &#x3D; 月额度 20%</strong>，<strong>每周窗口 &#x3D; 50%，每周一 00:00 UTC 重置</strong>；③ <strong>Go &#x2F; Go Plus 仅覆盖订阅者本人与 workspace API keys</strong>；④ <strong>Go Teams $20&#x2F;成员&#x2F;月、2 成员起（最低 $40&#x2F;月）</strong>，第二个席位覆盖下一个加入的成员不再收费，期中加入者收 $20 并获全额月度额度，<strong>服务账号不被覆盖</strong>；⑤ 达限额后可切免费模型或开启 <strong>Extra Usage</strong> 走 Console credits；⑥ 响应头 <code>opencode.allowance</code> 回报本次请求计入的额度；⑦ <strong>可用 workspace credit 支付 Go 订阅&#x2F;续费&#x2F;升级</strong>；⑧ <strong>Decision &#x2F; embedding 请求无需 <code>x-opencode-session</code></strong>，任何客户端（RAG 库、memory provider、脚本）均可调用。</p>
+<p>⚠️ <strong>docs&#x2F;go 现行结构</strong>：官方页保留 <strong>5 张表</strong>（套餐表、客户端 Session support、客户端 Status、字段说明、Model &#x2F; Data retention），并含 <strong>Decision models &#x2F; Embedding models 两节</strong>；逐模型价目表、请求数表、端点表指向 <strong>Console Go 页</strong> <code>opencode.ai/console/go</code>（<strong>公开页，无需登录</strong>）。<br>🔑 <strong>首选数据源 &#x3D; 清单 API</strong>：<code>GET https://opencode.ai/inference/go/v1/models</code> 单次返回 <code>cost.text.{input,output}.price</code>、<code>cost.text.input.cache.{read,write}</code>、<strong><code>go.monthly_usage.{go,go-plus,go-teams}</code></strong>、<code>go.zdr</code> &#x2F; <code>go.training</code> &#x2F; <code>go.limited_regions</code>、<code>limit.context</code> &#x2F; <code>limit.output</code>、<code>capabilities.reasoning.effort</code>、<code>cost.multipliers</code>。<strong>逐模型价目与额度一律以 API 为准</strong>。<br>🔑 <strong>官方正文明确的现行规则</strong>：① <strong>Token prices 为每 1M tokens，Go &#x2F; Go Plus &#x2F; Go Teams 三档完全相同</strong>；② <strong>5 小时窗口 &#x3D; 月额度 20%</strong>，<strong>每周窗口 &#x3D; 50%，每周一 00:00 UTC 重置</strong>；③ <strong>Go &#x2F; Go Plus 仅覆盖订阅者本人与 workspace API keys</strong>；④ <strong>Go Teams $20&#x2F;成员&#x2F;月、2 成员起（最低 $40&#x2F;月）</strong>，第二个席位覆盖下一个加入的成员不再收费，期中加入者收 $20 并获全额月度额度，<strong>服务账号不被覆盖</strong>；⑤ 达限额后可切免费模型或开启 <strong>Extra Usage</strong> 走 Console credits；⑥ 响应头 <code>opencode.allowance</code> 回报本次请求计入的额度；⑦ <strong>可用 workspace credit 支付 Go 订阅&#x2F;续费&#x2F;升级</strong>；⑧ <strong>Decision &#x2F; embedding 请求无需 <code>x-opencode-session</code></strong>。</p>
 </blockquote>
-<h3 id="Go-三档订阅结构（Go-10-Go-Teams-20·成员-Go-Plus-40）"><a href="#Go-三档订阅结构（Go-10-Go-Teams-20·成员-Go-Plus-40）" class="headerlink" title="Go 三档订阅结构（Go $10 &#x2F; Go Teams $20·成员 &#x2F; Go Plus $40）"></a>Go 三档订阅结构（Go $10 &#x2F; Go Teams $20·成员 &#x2F; Go Plus $40）</h3><p>官方三档订阅结构（<strong>Token 单价完全相同，仅月度额度与成员数不同</strong>）：</p>
-<table>
+<h3 id="Go-三档订阅结构（Go-10-Go-Teams-20·成员-Go-Plus-40）"><a href="#Go-三档订阅结构（Go-10-Go-Teams-20·成员-Go-Plus-40）" class="headerlink" title="Go 三档订阅结构（Go $10 &#x2F; Go Teams $20·成员 &#x2F; Go Plus $40）"></a>Go 三档订阅结构（Go $10 &#x2F; Go Teams $20·成员 &#x2F; Go Plus $40）</h3><table>
 <thead>
 <tr>
 <th>计划</th>
@@ -263,7 +262,7 @@
 <td><strong>Go</strong></td>
 <td><strong>$10</strong></td>
 <td>Lower-cost access to the models below</td>
-<td>同一份清单（30 款文本 + 6 款 decision&#x2F;embedding）</td>
+<td>同一份清单（31 款文本 + 6 款 decision&#x2F;embedding）</td>
 </tr>
 <tr>
 <td><strong>Go Plus</strong></td>
@@ -279,9 +278,9 @@
 </tr>
 </tbody></table>
 <blockquote>
-<p>🔑 <strong>关键口径：三档的 Token 单价完全相同</strong>（官方原话「Token pricing is the same for Go and Go Plus」）——<strong>Plus &#x2F; Teams 买的不是更便宜的单价，而是更高的额度上限</strong>。<br>🔑 <strong>Go Teams（$20&#x2F;成员&#x2F;月）</strong>：<strong>逐模型额度 &#x3D; Go 档 + $5</strong>（如 DeepSeek V4.1 Flash $100 → $105、GLM-5.3-Flash $60 → $65、Kimi K3 $15 → $20），<strong>每成员独立计额</strong>。<br><strong>额度结构沿用比例窗口</strong>：5 小时 &#x3D; 月度上限 20%、每周 &#x3D; 50%、每月 &#x3D; 100%。<br><strong>工作区限制</strong>：Only one member per workspace can subscribe to OpenCode Go or Go Plus。</p>
+<p>🔑 <strong>三档的 Token 单价完全相同</strong>（官方原话「Token pricing is the same for Go and Go Plus」）——<strong>Plus &#x2F; Teams 买的是额度上限，不是更便宜的单价</strong>。<br>🔑 <strong>Go Teams</strong>：<strong>逐模型额度 &#x3D; Go 档 + $5</strong>（如 DeepSeek V4.1 Flash $100 → $105、GLM-5.3-Flash $60 → $65、Kimi K3 $15 → $20），<strong>每成员独立计额</strong>。<br><strong>额度结构</strong>：5 小时 &#x3D; 月度上限 20%、每周 &#x3D; 50%、每月 &#x3D; 100%。<strong>Go &#x2F; Go Plus 仅限单成员 workspace</strong>。</p>
 </blockquote>
-<p><strong>逐模型额度倍率（Plus ÷ Go）</strong>——11-30 API 实测，26 款付费文本模型分 <strong>2x &#x2F; 3x &#x2F; 4x</strong> 三档，4 款免费不分档：</p>
+<p><strong>逐模型额度倍率（Plus ÷ Go）</strong>——12-05 API 实测，29 款付费文本模型分 <strong>2x &#x2F; 3x &#x2F; 4x</strong> 三档，2 款免费不分档：</p>
 <table>
 <thead>
 <tr>
@@ -293,8 +292,8 @@
 </thead>
 <tbody><tr>
 <td><strong>4x</strong></td>
-<td><strong>16</strong></td>
-<td><code>deepseek-v4-pro</code>、<code>grok-4.7</code>、<code>gpt-5.6-luna</code>、<code>gpt-6-luna</code>、<code>claude-haiku-5-5</code>、<code>kimi-k3</code>、<code>mimo-v2.6-pro</code>、<code>step-5-preview</code>、<code>qwen3.8-max</code>、<code>qwen4-max</code>（均 $15→$60）、<code>minimax-m3.1-flash</code>（$20→$80）、<code>hy4-preview</code>、<code>gemini-4-argon</code>（$30→$120）、<code>hy3</code>、<code>hy4</code>、<code>longcat-2.5</code>（$60→$240）</td>
+<td><strong>18</strong></td>
+<td><code>deepseek-v4-pro</code>、<code>glm-5.4</code>、<code>grok-4.7</code>、<code>gpt-5.6-luna</code>、<code>gpt-6-luna</code>、<code>claude-haiku-5-5</code>、<code>kimi-k3</code>、<code>mimo-v2.6-pro</code>、<code>minimax-m4</code>、<code>step-5</code>、<code>qwen3.8-max</code>、<code>qwen4-max</code>、<code>gemini-4-argon</code>（均 $15→$60）、<code>minimax-m3.1-flash</code>（$20→$80）、<code>hy4-preview</code>（$30→$120）、<code>hy3</code>、<code>hy4</code>、<code>longcat-2.5</code>（$60→$240）</td>
 <td>与 Go 同倍率放大</td>
 </tr>
 <tr>
@@ -305,32 +304,32 @@
 </tr>
 <tr>
 <td><strong>2x</strong></td>
-<td><strong>6</strong></td>
-<td><code>glm-5.3</code>（$200→$400）、<code>deepseek-v4.1-flash</code>（$100→$200）、<code>kimi-k3.1-pro</code>（$60→$120）、<code>mimo-v2.6-flash</code>、<code>muse-spark-1.2-contributor</code>、<code>muse-spark-1.3-contributor</code>（$60→$120）</td>
+<td><strong>7</strong></td>
+<td><code>glm-5.3</code>（$200→$400）、<code>deepseek-v4.1-flash</code>（$100→$200）、<code>hy4-flash</code>（$100→$200）、<code>kimi-k3.1-pro</code>（$60→$120）、<code>mimo-v2.6-flash</code>、<code>muse-spark-1.2-contributor</code>、<code>muse-spark-1.3-contributor</code>（$60→$120）</td>
 <td>贵 100%</td>
 </tr>
 <tr>
 <td>免费</td>
-<td>4</td>
-<td><code>beam-free</code>、<code>hy4-flash-free</code>、<code>hungerg-free</code>、<code>iceman-contributor-free</code></td>
+<td>2</td>
+<td><code>beam-contributor</code>、<code>iceman-contributor-free</code></td>
 <td>∞ → ∞</td>
 </tr>
 </tbody></table>
 <blockquote>
 <p>⚠️ <strong>算账结论（Plus $40 vs Go $10，价格 4 倍）</strong>：</p>
 <ul>
-<li><strong>上限就是 4x，没有任何文本模型超过 4x</strong>——<strong>Plus 最好只能做到”单位成本持平”</strong>。<strong>4x 的 16 款 &#x3D; 持平</strong>，<strong>3x 的 4 款贵约 33%</strong>，<strong>2x 的 6 款贵 100%</strong>。</li>
-<li><strong>Plus 的真正卖点是额度天花板，不是单价</strong>：加价的本质是”4 倍钱换 2–4 倍额度”，用于大项目&#x2F;长会话防撞墙。</li>
+<li><strong>上限就是 4x，没有任何文本模型超过 4x</strong>——<strong>Plus 最好只能做到”单位成本持平”</strong>。<strong>4x 的 18 款 &#x3D; 持平</strong>，<strong>3x 的 4 款贵约 33%</strong>，<strong>2x 的 7 款贵 100%</strong>。</li>
+<li><strong>Plus 的真正卖点是额度天花板，不是单价</strong>。</li>
 </ul>
 <p><strong>算账结论（Teams $20·成员 vs Go $10，价格 2 倍）</strong>：</p>
 <ul>
-<li><strong>Teams 单位价值恒为 0.51x–0.67x</strong>（额度只比 Go 高 $5 固定值）：$15 档 → 0.67x；$20 档 → 0.63x；$30 档 → 0.58x；$60 档 → 0.54x；$100 档 → 0.53x；$200 档 → 0.51x。</li>
-<li><strong>单看额度，Teams 一定不如”每人各买一份 Go”</strong>（后者 2 人 &#x3D; $20 得 2×Go 额度，前者 2 人 &#x3D; $40 得 2×(Go+$5)）。<strong>Teams 的价值只在”一张账单 + 统一隐私&#x2F;区域管控 + 每成员独立额度”的运维诉求</strong>。</li>
+<li><strong>Teams 单位价值恒为 0.51x–0.67x</strong>：$15 档 → 0.67x；$20 档 → 0.63x；$30 档 → 0.58x；$60 档 → 0.54x；$100 档 → 0.53x；$200 档 → 0.51x。</li>
+<li><strong>单看额度，Teams 一定不如”每人各买一份 Go”</strong>；Teams 的价值只在”一张账单 + 统一隐私&#x2F;区域管控 + 每成员独立额度”。</li>
 </ul>
-<p><strong>P0 选型建议</strong>：① 单人主力 → <strong>Go $10</strong>，不要升 Plus（无模型能低于 4x）；② 团队需要统一账单&#x2F;隐私策略 → <strong>Teams $20·成员</strong>；③ 需要”长时间专注编码不撞墙”的大项目 → <strong>Plus $40</strong>，优先用 4x 档模型；④ <strong>不要为了”更便宜”买 Plus</strong>。</p>
+<p><strong>P0 选型建议</strong>：① 单人主力 → <strong>Go $10</strong>；② 团队需要统一账单&#x2F;隐私 → <strong>Teams $20·成员</strong>；③ 大项目防撞墙 → <strong>Plus $40</strong>，优先 4x 档；④ <strong>不要为了”更便宜”买 Plus</strong>。</p>
 </blockquote>
-<h3 id="Go-逐模型价目与额度（36-款全表，11-30-API-实测）"><a href="#Go-逐模型价目与额度（36-款全表，11-30-API-实测）" class="headerlink" title="Go 逐模型价目与额度（36 款全表，11-30 API 实测）"></a>Go 逐模型价目与额度（36 款全表，11-30 API 实测）</h3><blockquote>
-<p>全部字段取自 <code>GET https://opencode.ai/inference/go/v1/models</code> 的 <code>cost</code> &#x2F; <code>go</code> &#x2F; <code>limit</code> 节点。<strong>Token 单价三档完全相同</strong>，故只列一列；<strong>Plus &#x2F; Teams 的月额度见上表「逐模型额度倍率」</strong>。</p>
+<h3 id="Go-逐模型价目与额度（37-款全表，12-05-API-实测）"><a href="#Go-逐模型价目与额度（37-款全表，12-05-API-实测）" class="headerlink" title="Go 逐模型价目与额度（37 款全表，12-05 API 实测）"></a>Go 逐模型价目与额度（37 款全表，12-05 API 实测）</h3><blockquote>
+<p>全部字段取自 <code>GET https://opencode.ai/inference/go/v1/models</code> 的 <code>cost</code> &#x2F; <code>go</code> &#x2F; <code>limit</code> 节点。<strong>Token 单价三档完全相同</strong>。</p>
 </blockquote>
 <table>
 <thead>
@@ -348,7 +347,7 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code>beam-free</code></td>
+<td><code>beam-contributor</code></td>
 <td>Free</td>
 <td>Free</td>
 <td>Free</td>
@@ -358,30 +357,6 @@
 <td>1,048,576</td>
 <td>131,072</td>
 <td>—</td>
-</tr>
-<tr>
-<td><code>hy4-flash-free</code></td>
-<td>Free</td>
-<td>Free</td>
-<td>Free</td>
-<td>—</td>
-<td><strong>∞</strong></td>
-<td>∞</td>
-<td>1,048,576</td>
-<td>65,536</td>
-<td>✅</td>
-</tr>
-<tr>
-<td><code>hungerg-free</code></td>
-<td>Free</td>
-<td>Free</td>
-<td>Free</td>
-<td>—</td>
-<td><strong>∞</strong></td>
-<td>∞</td>
-<td>1,000,000</td>
-<td>65,536</td>
-<td>✅</td>
 </tr>
 <tr>
 <td><code>iceman-contributor-free</code></td>
@@ -417,6 +392,18 @@
 <td>43,300</td>
 <td>1,000,000</td>
 <td>384,000</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>hy4-flash</code></td>
+<td>$0.07</td>
+<td>$0.281</td>
+<td>$0.003</td>
+<td>—</td>
+<td><strong>$100</strong></td>
+<td>60,700</td>
+<td>1,048,576</td>
+<td>65,536</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -534,22 +521,10 @@
 <td>$0.2</td>
 <td>$2</td>
 <td><strong>$60</strong></td>
-<td>147 ⚠️</td>
+<td>588</td>
 <td>1,048,576</td>
 <td>1,048,576</td>
 <td>✅</td>
-</tr>
-<tr>
-<td><code>gemini-4-argon</code></td>
-<td>$4</td>
-<td>$20</td>
-<td>$0.2</td>
-<td>—</td>
-<td><strong>$30</strong></td>
-<td>566 ⚠️</td>
-<td>1,048,576</td>
-<td>65,536</td>
-<td>—</td>
 </tr>
 <tr>
 <td><code>hy4-preview</code></td>
@@ -584,7 +559,7 @@
 <td><strong>$20</strong></td>
 <td>3,880</td>
 <td>1,000,000</td>
-<td>512,000</td>
+<td>524,288</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -660,7 +635,7 @@
 <td>—</td>
 </tr>
 <tr>
-<td><code>step-5-preview</code></td>
+<td><code>step-5</code></td>
 <td>$1</td>
 <td>$2.7</td>
 <td>$0.1</td>
@@ -705,6 +680,42 @@
 <td>169</td>
 <td>500,000</td>
 <td>500,000</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>glm-5.4</code></td>
+<td>$1.4</td>
+<td>$4.4</td>
+<td>$0.26</td>
+<td>—</td>
+<td><strong>$15</strong></td>
+<td>198</td>
+<td>1,000,000</td>
+<td>131,072</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>minimax-m4</code></td>
+<td>$0.8</td>
+<td>$3.1</td>
+<td>$0.05</td>
+<td>—</td>
+<td><strong>$15</strong></td>
+<td>790</td>
+<td>1,000,000</td>
+<td>262,144</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>gemini-4-argon</code></td>
+<td>$4</td>
+<td>$20</td>
+<td>$0.2</td>
+<td>—</td>
+<td><strong>$15</strong></td>
+<td>142</td>
+<td>1,048,576</td>
+<td>65,536</td>
 <td>—</td>
 </tr>
 <tr>
@@ -781,7 +792,7 @@
 </tr>
 </tbody></table>
 <blockquote>
-<p><strong>标记说明</strong>：<strong>⏫峰谷</strong> &#x3D; 工作日 <strong>01:00–04:00 与 06:00–10:00 UTC</strong> 单价 <strong>×2</strong>（<code>deepseek-v4-pro</code>、<code>deepseek-v4.1-flash</code>）；<strong>⚠️ <code>gemini-4-argon</code> 的 566 次与 <code>kimi-k3.1-pro</code> 的 147 次均为 Console 旧估算</strong>：前者按折后价估算、未随 $4&#x2F;$20 更新；后者未随 $60 额度更新。<br><strong>ZDR</strong>：✅ &#x3D; <code>go.zdr=true</code>（零数据留存）；<strong>🔺训练</strong> &#x3D; <code>go.training=true</code>（<strong>请求数据用于改进</strong>，仅 <code>muse-spark-1.2/1.3-contributor</code> 与 <code>iceman-contributor-free</code> 三款）。<br><strong>Cache write 分档</strong>：<code>gpt-5.6-luna</code> &#x2F; <code>gpt-6-luna</code> 按缓存存活期计价（<strong>30 分钟档更便宜，12 小时档翻倍</strong>）；<code>qwen4-max</code> 按 <strong>5 分钟 $1.875 &#x2F; 1 小时 $3</strong>；<code>longcat-2.5</code> 写入为 <strong>$0</strong>。<br><strong>Decision &#x2F; embedding 额度</strong>：官方明示「come at list price, with no Go discount」，其月额度<strong>等于月费</strong>——<strong>Go $10 &#x2F; Plus $40 &#x2F; Teams $15</strong>；与文本模型的 5h&#x2F;周&#x2F;月比例窗口<strong>同池计算</strong>。<br><strong>上下文与输出</strong>：最长上下文 <code>gpt-5.6/6-luna</code> <strong>1,050,000</strong>；最长输出 <code>kimi-k3</code> &#x2F; <code>kimi-k3.1-pro</code> <strong>1,048,576</strong>；最短上下文 <code>text-embedding-3-small</code> &#x2F; <code>gemini-embedding-2</code> <strong>8,192</strong>（embedding 模型）与 <code>jev-1.14</code> <strong>64,000</strong>（decision 模型）。</p>
+<p><strong>标记说明</strong>：<strong>⏫峰谷</strong> &#x3D; 工作日 <strong>01:00–04:00 与 06:00–10:00 UTC</strong> 单价 <strong>×2</strong>（<code>deepseek-v4-pro</code>、<code>deepseek-v4.1-flash</code>）。<br><strong>ZDR</strong>：✅ &#x3D; <code>go.zdr=true</code>；<strong>🔺训练</strong> &#x3D; <code>go.training=true</code>（<code>muse-spark-1.2/1.3-contributor</code>、<code>iceman-contributor-free</code>、<code>beam-contributor</code> 四款）。<br><strong>Cache write 分档</strong>：<code>gpt-5.6-luna</code> &#x2F; <code>gpt-6-luna</code> 按 30m &#x2F; 12h；<code>qwen4-max</code> 按 5m &#x2F; 1h；<code>longcat-2.5</code> 写入 $0。<br><strong>Decision &#x2F; embedding 额度</strong>：<strong>Go $10 &#x2F; Plus $40 &#x2F; Teams $15</strong>，与文本模型同池计算。<br><strong>上下文与输出</strong>：最长上下文 <code>gpt-5.6/6-luna</code> <strong>1,050,000</strong>；最长输出 <code>kimi-k3</code> &#x2F; <code>kimi-k3.1-pro</code> <strong>1,048,576</strong>；最短上下文为 embedding 的 8K 与 <code>jev-1.14</code> 64K。</p>
 </blockquote>
 <h3 id="高级推理模型"><a href="#高级推理模型" class="headerlink" title="高级推理模型"></a>高级推理模型</h3><table>
 <thead>
@@ -796,15 +807,23 @@
 </thead>
 <tbody><tr>
 <td align="left">GLM-5.3</td>
-<td align="left">编码+网络安全旗舰（743B，CyberGym 领先）；$200 为促销结束后的现行档</td>
+<td align="left">编码+网络安全旗舰（743B，CyberGym 领先）</td>
 <td align="center"><strong>59.51&#x2F;59.10</strong>¹</td>
 <td align="center">1M</td>
 <td align="center"><strong>$200</strong>（Plus $400，2x）</td>
 <td align="center"><strong>20.0x</strong>（Plus 10.0x）</td>
 </tr>
 <tr>
+<td align="left"><strong>GLM-5.4</strong></td>
+<td align="left"><strong>智谱新一代旗舰（Loop Transformer、视觉理解）；$15 档</strong></td>
+<td align="center">AA 未收录</td>
+<td align="center">1M</td>
+<td align="center"><strong>$15</strong>（Plus $60，4x）</td>
+<td align="center"><strong>1.5x</strong>（单价与 GLM-5.3 同）</td>
+</tr>
+<tr>
 <td align="left"><strong>GLM-5.3-Flash</strong></td>
-<td align="left"><strong>多模态 + 1M + $60 档，智能 57.5</strong>；<code>glm-5.2</code> 退出后的主力替代位</td>
+<td align="left">多模态 + 1M + $60 档，智能 57.5</td>
 <td align="center"><strong>57.5</strong>³</td>
 <td align="center">1M</td>
 <td align="center">$60</td>
@@ -812,11 +831,19 @@
 </tr>
 <tr>
 <td align="left"><strong>Kimi K3.1 Pro</strong></td>
-<td align="left"><strong>K3 升级档（单价 $2&#x2F;$10，低于 K3 的 $3&#x2F;$15）</strong>；API 月额度已升至 $60</td>
+<td align="left">K3 升级档（$2&#x2F;$10，低于 K3 的 $3&#x2F;$15）</td>
 <td align="center">AA 未收录</td>
 <td align="center">1M</td>
 <td align="center"><strong>$60</strong>（Plus $120，2x）</td>
 <td align="center"><strong>6.0x</strong>（Plus 3.0x）</td>
+</tr>
+<tr>
+<td align="left"><strong>MiniMax M4</strong></td>
+<td align="left"><strong>MiniMax 新一代（$0.8&#x2F;$3.1、262K 输出、1M）</strong></td>
+<td align="center">AA 未收录</td>
+<td align="center">1M</td>
+<td align="center"><strong>$15</strong>（Plus $60，4x）</td>
+<td align="center"><strong>1.5x</strong></td>
 </tr>
 <tr>
 <td align="left">Hy3</td>
@@ -828,7 +855,7 @@
 </tr>
 <tr>
 <td align="left">Kimi K3</td>
-<td align="left">旗舰推理（智能第一，<strong>但仅 490 次&#x2F;月</strong>）</td>
+<td align="left">旗舰推理（智能第一，<strong>仅 490 次&#x2F;月</strong>）</td>
 <td align="center"><strong>59.70&#x2F;54.26</strong></td>
 <td align="center">1M</td>
 <td align="center">$15</td>
@@ -836,7 +863,7 @@
 </tr>
 <tr>
 <td align="left">DeepSeek V4 Pro（官方 <code>DeepSeek-V4-Pro-0813</code>）</td>
-<td align="left">深度推理（<strong>继续在役，无下线时间表</strong>）</td>
+<td align="left">深度推理（<strong>继续在役</strong>）</td>
 <td align="center">53.20&#x2F;49.56</td>
 <td align="center">1M</td>
 <td align="center">$15</td>
@@ -844,7 +871,7 @@
 </tr>
 <tr>
 <td align="left">MiMo-V2.6-Pro</td>
-<td align="left"><strong>MiMo 最新旗舰（2026-09-21 上线）</strong>；1.05M 上下文、多模态 Agentic 编码</td>
+<td align="left">MiMo 旗舰（2026-09-21 上线）</td>
 <td align="center">AA 未收录</td>
 <td align="center">1.05M</td>
 <td align="center">$15</td>
@@ -860,11 +887,11 @@
 </tr>
 <tr>
 <td align="left"><strong>GPT 6 Luna</strong></td>
-<td align="left"><strong>OpenAI 最新低成本档（2026-09-22 发布）</strong>；$0.10&#x2F;$0.50&#x2F;$0.01（Go 内最低单价）</td>
+<td align="left">OpenAI 最新低成本档；$0.10&#x2F;$0.50&#x2F;$0.01</td>
 <td align="center">AA 未收录</td>
 <td align="center">1.05M</td>
 <td align="center">$15</td>
-<td align="center"><strong>1.5x</strong>（单价极低）</td>
+<td align="center"><strong>1.5x</strong></td>
 </tr>
 <tr>
 <td align="left">Qwen3.8 Max</td>
@@ -876,7 +903,7 @@
 </tr>
 <tr>
 <td align="left"><strong>Qwen4 Max</strong></td>
-<td align="left">阿里新一代旗舰；<strong>缓存写分档（5m $1.875 &#x2F; 1h $3）</strong></td>
+<td align="left">阿里新一代旗舰；缓存写分档</td>
 <td align="center">AA 未收录</td>
 <td align="center">1M</td>
 <td align="center">$15</td>
@@ -884,32 +911,48 @@
 </tr>
 <tr>
 <td align="left">Grok 4.7</td>
-<td align="left"><strong>xAI 旗舰（2026-09-21 发布，Go 内唯一 Grok）</strong>；500K</td>
+<td align="left">xAI 旗舰（Go 内唯一 Grok）</td>
 <td align="center">AA 未收录</td>
 <td align="center">500K</td>
 <td align="center">$15</td>
 <td align="center">1.5x</td>
 </tr>
 <tr>
+<td align="left"><strong>Step 5</strong>（原 <code>step-5-preview</code>）</td>
+<td align="left">StepFun 旗舰</td>
+<td align="center">AA 未收录</td>
+<td align="center">1M</td>
+<td align="center"><strong>$15</strong></td>
+<td align="center">1.5x</td>
+</tr>
+<tr>
 <td align="left">Hy4 preview</td>
-<td align="left">腾讯旗舰（770B 总参 &#x2F; 49B 激活、MoE）</td>
+<td align="left">腾讯旗舰（770B &#x2F; 49B 激活）</td>
 <td align="center">AA 未收录</td>
 <td align="center">1M</td>
 <td align="center">$30</td>
 <td align="center"><strong>3.0x</strong></td>
 </tr>
 <tr>
-<td align="left">DeepSeek V4.1 Flash（官方 <code>DeepSeek-V4.1-Flash-1017</code>）</td>
-<td align="left"><strong>DeepSeek 主力旗舰</strong>；官方称成本&#x2F;速度&#x2F;性能全面超 V4 Pro；<strong>月额度 $100，Go 侧文本最高档</strong></td>
+<td align="left">DeepSeek V4.1 Flash（<code>DeepSeek-V4.1-Flash-1017</code>）</td>
+<td align="left">DeepSeek 主力旗舰</td>
 <td align="center">AA 未收录</td>
 <td align="center">1M</td>
 <td align="center"><strong>$100</strong>（Plus $200，2x）</td>
-<td align="center"><strong>10.0x</strong>（Plus 5.0x）</td>
+<td align="center"><strong>10.0x</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Hy4 Flash</strong></td>
+<td align="left"><strong>腾讯轻量档转付费；$100 档、60,700 次&#x2F;5h</strong></td>
+<td align="center">AA 未收录</td>
+<td align="center">1M</td>
+<td align="center"><strong>$100</strong>（Plus $200，2x）</td>
+<td align="center"><strong>10.0x</strong></td>
 </tr>
 </tbody></table>
-<p>¹ GLM-5.3 AA 08-18 快照：智能 59.51（Go 内第二，仅次 Kimi K3）、<strong>Agentic 59.10（Go 内最高）</strong>；<strong>权重已于 2026-08-28 开源</strong>（MIT）。³ GLM-5.3-Flash 的 AA 智能值由 Command Code GOAT 页披露，<strong>异口径、不可与 AA 数值混比</strong>。</p>
+<p>¹ GLM-5.3 AA 08-18 快照：智能 59.51、<strong>Agentic 59.10（Go 内最高）</strong>；权重 2026-08-28 开源（MIT）。³ GLM-5.3-Flash 的 AA 值由 Command Code GOAT 页披露，<strong>异口径</strong>。</p>
 <blockquote>
-<p>⚠️ <strong>智谱已上线 GLM-5.4，但不在 Go &#x2F; Zen &#x2F; CommandCode</strong>：官方文档列为「旗舰模型」，1M 上下文 &#x2F; 128K 输出，<strong>仅向 GLM Coding Plan 全量用户开放，模型 API 待安全评估后开放</strong>。当前 Go 侧 GLM 最高档仍为 <code>glm-5.3</code>。<br>⚠️ <strong>Kimi K2 系列将于 2026 年 12 月底下线</strong>（Kimi 官方定价页）；Go 侧已不提供 <code>kimi-k2.7-code</code>，Zen 侧仍保留；K2 系列整体<strong>应规划迁移到 <code>kimi-k3</code> &#x2F; <code>kimi-k3.1-pro</code></strong>。</p>
+<p>⚠️ <strong><code>gemini-4-argon</code> 已降至 $15 档</strong>：单价 $4&#x2F;$20&#x2F;$0.20、5h 142 次、性价比 <strong>1.5x</strong>；留存 55 天。</p>
 </blockquote>
 <h3 id="Coding-模型"><a href="#Coding-模型" class="headerlink" title="Coding 模型"></a>Coding 模型</h3><table>
 <thead>
@@ -924,7 +967,7 @@
 </thead>
 <tbody><tr>
 <td align="left">Kimi K3.1 Pro</td>
-<td align="left"><strong>编码 Agent 升级档</strong>（$2&#x2F;$10，1M 上下文）</td>
+<td align="left">编码 Agent 升级档（1M）</td>
 <td align="center">AA 未收录</td>
 <td align="center">1M</td>
 <td align="center"><strong>$60</strong></td>
@@ -948,13 +991,24 @@
 </tr>
 <tr>
 <td align="left">LongCat 2.5</td>
-<td align="left"><strong>美团新一代（2026-09-25 发布）</strong>；1.6T 总参 &#x2F; 约 48B 激活、1M、262K 输出、图片理解</td>
+<td align="left">美团新一代；1.6T &#x2F; 48B 激活、262K 输出</td>
 <td align="center">AA 未收录</td>
 <td align="center">1M</td>
 <td align="center">$60</td>
 <td align="center"><strong>6.0x</strong></td>
 </tr>
+<tr>
+<td align="left">MiniMax M4</td>
+<td align="left">新一代综合开发（262K 输出）</td>
+<td align="center">AA 未收录</td>
+<td align="center">1M</td>
+<td align="center">$15</td>
+<td align="center">1.5x</td>
+</tr>
 </tbody></table>
+<blockquote>
+<p>⚠️ <strong>Kimi K2.7 Code 已自 Go 下架</strong>（K2 系列 12 月底全线下线）；Zen &#x2F; CommandCode 仍保留。</p>
+</blockquote>
 <h3 id="快速辅助模型"><a href="#快速辅助模型" class="headerlink" title="快速辅助模型"></a>快速辅助模型</h3><table>
 <thead>
 <tr>
@@ -967,24 +1021,32 @@
 </tr>
 </thead>
 <tbody><tr>
+<td align="left"><strong>Hy4 Flash</strong></td>
+<td align="left"><strong>腾讯轻量档；60,700 次&#x2F;5h（Go 内最高）、1M</strong></td>
+<td align="center">AA 未收录</td>
+<td align="center">1M</td>
+<td align="center"><strong>$100</strong>（Plus $200，2x）</td>
+<td align="center"><strong>10.0x</strong></td>
+</tr>
+<tr>
 <td align="left">GLM-5.3-Flash</td>
-<td align="left">高性价比多模态视觉辅助（320B&#x2F;18B、MIT 开源，6,320 次&#x2F;5h）；<strong>Go 侧 $60，CommandCode GOAT 侧 $100</strong></td>
-<td align="center">57.5⁹</td>
+<td align="left">多模态视觉辅助（6,320 次&#x2F;5h）</td>
+<td align="center">57.5</td>
 <td align="center">1M</td>
 <td align="center"><strong>$60</strong>（Plus <strong>$180</strong>，3x）</td>
 <td align="center"><strong>6.0x</strong></td>
 </tr>
 <tr>
 <td align="left">Muse Spark 1.2 Contributor</td>
-<td align="left">高请求量辅助（45,300 次&#x2F;5h，<strong>Meta 模型，数据训练条款</strong>）</td>
-<td align="center">56.8⁴</td>
+<td align="left">高请求量辅助（45,300 次&#x2F;5h，<strong>训练条款</strong>）</td>
+<td align="center">56.8</td>
 <td align="center">1M</td>
 <td align="center">$60</td>
-<td align="center"><strong>6.0x</strong>⁴</td>
+<td align="center"><strong>6.0x</strong></td>
 </tr>
 <tr>
 <td align="left">Muse Spark 1.3 Contributor</td>
-<td align="left">与 1.2 同请求数&#x2F;同价；Not ZDR、数据训练、限区域</td>
+<td align="left">同 1.2；训练、限区域</td>
 <td align="center">AA 未收录</td>
 <td align="center">1M</td>
 <td align="center">$60</td>
@@ -992,7 +1054,7 @@
 </tr>
 <tr>
 <td align="left">MiMo-V2.6-Flash</td>
-<td align="left"><strong>MiMo 轻量档（2026-09-21 上线）</strong>；1.05M、30,100 次&#x2F;5h（Go 内请求数第三）</td>
+<td align="left">MiMo 轻量档；30,100 次&#x2F;5h</td>
 <td align="center">AA 未收录</td>
 <td align="center">1.05M</td>
 <td align="center">$60</td>
@@ -1000,47 +1062,31 @@
 </tr>
 <tr>
 <td align="left">DeepSeek V4.1 Flash</td>
-<td align="left">DeepSeek 主力旗舰；<strong>月额度 $100，Go 侧文本最高档</strong></td>
+<td align="left">DeepSeek 主力旗舰</td>
 <td align="center">AA 未收录</td>
 <td align="center">1M</td>
-<td align="center"><strong>$100</strong>（Plus <strong>$200</strong>，2x）</td>
-<td align="center"><strong>10.0x</strong>（Plus 5.0x）</td>
+<td align="center"><strong>$100</strong>（Plus $200，2x）</td>
+<td align="center"><strong>10.0x</strong></td>
 </tr>
 <tr>
 <td align="left">LongCat 2.0</td>
-<td align="left">高请求量通用辅助（11,400 次&#x2F;5h）</td>
+<td align="left">高请求量通用（11,400 次&#x2F;5h）</td>
 <td align="center">AA 未收录</td>
 <td align="center">1.05M</td>
 <td align="center">$60（Plus $240，4x）</td>
 <td align="center"><strong>6.0x</strong></td>
 </tr>
 <tr>
-<td align="left"><strong><code>hungerg-free</code></strong></td>
-<td align="left"><strong>新收录限时免费档</strong>；1M 上下文、ZDR ✅、不限地区、不训练</td>
+<td align="left"><strong><code>beam-contributor</code></strong></td>
+<td align="left"><strong>Reflection Contributor 档；训练换免费、限地区、30 天留存</strong></td>
 <td align="center">AA 未收录</td>
 <td align="center">1M</td>
 <td align="center"><strong>免费（Unlimited）</strong></td>
 <td align="center">免费</td>
 </tr>
 <tr>
-<td align="left"><strong><code>beam-free</code></strong></td>
-<td align="left"><strong>Reflection 模型（<code>reflection/beam</code>）</strong>；限时免费、<strong>限地区（中国含港澳不可用）</strong>、30 天留存</td>
-<td align="center">AA 未收录</td>
-<td align="center">1.05M</td>
-<td align="center"><strong>免费（限时、限地区）</strong></td>
-<td align="center">免费</td>
-</tr>
-<tr>
-<td align="left"><strong><code>hy4-flash-free</code></strong></td>
-<td align="left">腾讯 Hy4 轻量免费档；1.05M、ZDR ✅</td>
-<td align="center">AA 未收录</td>
-<td align="center">1.05M</td>
-<td align="center"><strong>免费（Unlimited）</strong></td>
-<td align="center">免费</td>
-</tr>
-<tr>
 <td align="left"><strong><code>iceman-contributor-free</code></strong></td>
-<td align="left">Contributor 档；262,144 上下文；<strong>训练数据用于改进：是</strong></td>
+<td align="left">Contributor 档；262K；训练换免费</td>
 <td align="center">AA 未收录</td>
 <td align="center">256K</td>
 <td align="center"><strong>免费（Unlimited）</strong></td>
@@ -1048,7 +1094,7 @@
 </tr>
 <tr>
 <td align="left"><strong><code>minimax-m3.1-flash</code></strong></td>
-<td align="left">MiniMax 轻量档；1M、512K 输出、多模态编码、可调思考深度</td>
+<td align="left">MiniMax 轻量档；1M &#x2F; <strong>512K 输出</strong></td>
 <td align="center">AA 未收录</td>
 <td align="center">1M</td>
 <td align="center"><strong>$20</strong>（Plus $80，4x）</td>
@@ -1056,23 +1102,15 @@
 </tr>
 <tr>
 <td align="left">Qwen3.8 Flash</td>
-<td align="left">阿里高性价比辅助（千亿总参&#x2F;6B 激活，5,400 次&#x2F;5h）</td>
+<td align="left">阿里高性价比辅助（5,400 次&#x2F;5h）</td>
 <td align="center">AA 未收录</td>
 <td align="center">1M</td>
 <td align="center">$30</td>
 <td align="center"><strong>3.0x</strong></td>
 </tr>
 <tr>
-<td align="left"><strong>Step 5 Preview</strong></td>
-<td align="left"><strong>StepFun 预览档</strong>；$1.00&#x2F;$2.70&#x2F;$0.10；426 次&#x2F;5h</td>
-<td align="center">AA 未收录</td>
-<td align="center">1M</td>
-<td align="center"><strong>$15</strong></td>
-<td align="center">1.5x</td>
-</tr>
-<tr>
 <td align="left"><strong>Claude Haiku 5.5</strong></td>
-<td align="left"><strong>Anthropic 低成本档</strong>；≤100K $0.10&#x2F;$0.50&#x2F;$0.01（缓存写 $0.125），&gt;100K $0.50&#x2F;$2.50&#x2F;$0.05；留存 30 天</td>
+<td align="left">Anthropic 低成本档；留存 30 天</td>
 <td align="center">AA 未收录</td>
 <td align="center">1M</td>
 <td align="center"><strong>$15</strong>（Plus $60，4x）</td>
@@ -1080,18 +1118,25 @@
 </tr>
 <tr>
 <td align="left"><strong>Gemini 4 Argon</strong></td>
-<td align="left"><strong>Google 旗舰</strong>；Go 内部 <strong>$4&#x2F;$20&#x2F;$0.20</strong>（50% 折扣已到期）；留存 55 天</td>
+<td align="left">Google 旗舰；$4&#x2F;$20&#x2F;$0.20；留存 55 天</td>
 <td align="center">AA 未收录</td>
-<td align="center">1,048,576</td>
-<td align="center"><strong>$30</strong>（Plus $120，4x）</td>
-<td align="center">3.0x（单价翻倍，实际请求量减半）</td>
+<td align="center">1M</td>
+<td align="center"><strong>$15</strong>（Plus $60，4x）</td>
+<td align="center">1.5x</td>
+</tr>
+<tr>
+<td align="left"><strong>GLM-5.4</strong></td>
+<td align="left">新一代多模态旗舰；198 次&#x2F;5h</td>
+<td align="center">AA 未收录</td>
+<td align="center">1M</td>
+<td align="center"><strong>$15</strong>（Plus $60，4x）</td>
+<td align="center">1.5x</td>
 </tr>
 </tbody></table>
-<p>⁴ Muse Spark 典型 token 组成 620&#x2F;71,400&#x2F;300，测算 6.0x；官方注明以”提示词&#x2F;补全训练 Meta 模型”换折扣、限部分地区，<strong>敏感项目慎用</strong>。⁹ AA 智能 57.5（来源为 Command Code GOAT 页，Go 官方文档未收录）。</p>
 <blockquote>
-<p><strong>计算口径说明</strong>：官方已直接给出月度美元额度，故「性价比 ≡ 月额度 ÷ $10」，无需用典型 token 反推。<code>step-5-preview</code> &#x2F; <code>claude-haiku-5-5</code> &#x2F; <code>gemini-4-argon</code> &#x2F; <code>kimi-k3.1-pro</code> &#x2F; <code>qwen4-max</code> &#x2F; <code>hy4</code> &#x2F; <code>minimax-m3.1-flash</code> 的官方未公布典型 token 口径，单次成本按 <code>月额度 ÷ 月请求数</code> 反推。<strong><code>kimi-k3.1-pro</code> 因 Console 请求数未随 API 额度更新，本轮不参与「请求数 × 单次成本 &#x3D; 月额度」自洽校验</strong>。</p>
+<p><strong>性价比口径</strong>：官方直接给出月额度，故「性价比 ≡ 月额度 ÷ $10」。<code>claude-haiku-5-5</code> &#x2F; <code>gemini-4-argon</code> &#x2F; <code>hy4</code> &#x2F; <code>minimax-m3.1-flash</code> &#x2F; <code>qwen4-max</code> &#x2F; <code>glm-5.4</code> &#x2F; <code>minimax-m4</code> 的典型 token 口径未公布，单次成本只能反推。</p>
 </blockquote>
-<h3 id="模型评分参照（Artificial-Analysis，08-18-快照）"><a href="#模型评分参照（Artificial-Analysis，08-18-快照）" class="headerlink" title="模型评分参照（Artificial Analysis，08-18 快照）"></a>模型评分参照（Artificial Analysis，08-18 快照）</h3><p>智能指数 &#x2F; Agentic 指数，artificialanalysis.ai 独立评测（AA 已移除编码指数）。参照：Claude Opus 5 &#x3D; 63.05&#x2F;59.17，Claude Fable 5 &#x3D; 62.07&#x2F;56.59，Claude Sonnet 5 ≈ 55&#x2F;49.7。</p>
+<h3 id="模型评分参照（Artificial-Analysis，08-18-快照）"><a href="#模型评分参照（Artificial-Analysis，08-18-快照）" class="headerlink" title="模型评分参照（Artificial Analysis，08-18 快照）"></a>模型评分参照（Artificial Analysis，08-18 快照）</h3><p>智能指数 &#x2F; Agentic 指数，artificialanalysis.ai 独立评测。参照：Claude Opus 5 &#x3D; 63.05&#x2F;59.17，Claude Fable 5 &#x3D; 62.07&#x2F;56.59。</p>
 <table>
 <thead>
 <tr>
@@ -1114,7 +1159,7 @@
 <td align="center">59.51</td>
 <td align="center"><strong>59.10</strong></td>
 <td align="center"><strong>20.0x</strong></td>
-<td align="left">Agentic Go 内最高；$200 档仍为性价比第一</td>
+<td align="left">Agentic 第一；$200 档性价比第一</td>
 </tr>
 <tr>
 <td align="left">Qwen3.8 Max</td>
@@ -1128,7 +1173,7 @@
 <td align="center"><strong>57.5</strong></td>
 <td align="center">—</td>
 <td align="center"><strong>6.0x</strong></td>
-<td align="left"><code>glm-5.2</code> 退出后的主力替代位（多模态 + 1M）</td>
+<td align="left">多模态主力替代位</td>
 </tr>
 <tr>
 <td align="left">DeepSeek V4 Pro（0813）</td>
@@ -1166,18 +1211,18 @@
 <td align="left">中下</td>
 </tr>
 <tr>
-<td align="left">Muse Spark 1.2&#x2F;1.3、Hy4 &#x2F; Hy4 preview、LongCat 2.5、Qwen3.8 Flash、<code>minimax-m3.1-flash</code>、DS V4.1 Flash、Grok 4.7、MiMo-V2.6-Flash&#x2F;Pro、Step 5 Preview、Claude Haiku 5.5、Gemini 4 Argon、Kimi K3.1 Pro、Qwen4 Max、4 款免费、3 款 decision、3 款 embedding</td>
+<td align="left">其余 20 款（含 GLM-5.4 &#x2F; MiniMax M4 &#x2F; Hy4 Flash &#x2F; Step 5 &#x2F; Kimi K3.1 Pro 等）</td>
 <td align="center">—</td>
 <td align="center">—</td>
-<td align="center">6.0 &#x2F; 6.0 &amp; 3.0 &#x2F; 6.0 &#x2F; 3.0 &#x2F; 2.0 &#x2F; <strong>10.0</strong> &#x2F; 1.5 &#x2F; <strong>6.0 &amp; 1.5</strong> &#x2F; 1.5 &#x2F; 1.5 &#x2F; 3.0 &#x2F; 1.5 &#x2F; <strong>6.0</strong> &#x2F; 1.5 &#x2F; 免费 &#x2F; $10 档</td>
+<td align="center">1.5 &#x2F; 2.0 &#x2F; 3.0 &#x2F; 6.0 &#x2F; 10.0</td>
 <td align="left">AA 未收录</td>
 </tr>
 </tbody></table>
 <blockquote>
-<p><strong>场外参考</strong>：<strong>Gemini 3.7 Flash</strong>（未入 Go）AA 收录 56.03&#x2F;45.10。同款模型 AA 智能分（Command Code GOAT 页披露）：GPT-5.6 Sol 60.9、Muse Spark 1.2（含 Contributor）56.8、Qwen 3.8 27B 52.0、Nemotron 3 Ultra 38.3、Kimi K2.5 36.0、GLM-5 40.6。</p>
+<p><strong>场外参考</strong>：<strong>Gemini 3.7 Flash</strong>（未入 Go）AA 56.03&#x2F;45.10。GOAT 页 Intelligence：GPT-5.6 Sol 60.9、Muse Spark 1.2 56.8、Qwen 3.8 27B 52.0、Nemotron 3 Ultra 38.3、Kimi K2.5 36.0、GLM-5 40.6。</p>
 </blockquote>
 <h3 id="Command-Code-GOAT-页-“Intelligence”-列（独立标度）"><a href="#Command-Code-GOAT-页-“Intelligence”-列（独立标度）" class="headerlink" title="Command Code GOAT 页 “Intelligence” 列（独立标度）"></a>Command Code GOAT 页 “Intelligence” 列（独立标度）</h3><blockquote>
-<p>⚠️ <strong>口径隔离声明</strong>：下表数值取自 commandcode.ai&#x2F;docs&#x2F;plans&#x2F;goat 模型表的 <strong>Intelligence</strong> 列（11-30 抓取），<strong>与上文 Artificial Analysis 08-18 快照不是同一标度</strong>——同款模型两处数值系统性偏低（如 GLM-5.3：AA 59.51 &#x2F; GOAT 页 44.8；Kimi K3：AA 59.70 &#x2F; GOAT 页 43.6）。<strong>禁止把两列混排、禁止用一方补另一方的空值</strong>；本页列仅用于<strong>横向排序参考</strong>与”AA 未收录模型的唯一可得评分”。<code>not yet scored</code> 为页面原文。</p>
+<p>⚠️ <strong>口径隔离</strong>：下表取自 commandcode.ai&#x2F;docs&#x2F;plans&#x2F;goat 的 <strong>Intelligence</strong> 列（12-05 抓取），<strong>与 AA 08-18 快照不是同一标度</strong>；禁止混排、禁止互相补空值。</p>
 </blockquote>
 <table>
 <thead>
@@ -1309,25 +1354,25 @@
 <td align="right">22.9</td>
 </tr>
 <tr>
-<td>MiniMax M2.7 &#x2F; MiniMax M2.5</td>
+<td>MiniMax M2.7 &#x2F; M2.5</td>
 <td align="right">22.8 &#x2F; 22.8</td>
 <td>LongCat 2.0</td>
 <td align="right">19.1</td>
 </tr>
 <tr>
-<td>Step 3.7 Flash &#x2F; Step 3.5 Flash</td>
+<td>Step 3.7 Flash &#x2F; 3.5 Flash</td>
 <td align="right">19.5 &#x2F; 17.0</td>
 <td>Qwen 3.7 Plus</td>
 <td align="right">25.2</td>
 </tr>
 </tbody></table>
 <blockquote>
-<p><strong><code>not yet scored</code>（页面对以下款未给分）</strong>：Beam 1.0、MiniMax M3.1 Flash、Ornith 1.5 122B、Muse Spark Open、Jev 1.14.0 &#x2F; Jev、Nemotron 3.5 Super VL、Glyph Cluster、Qwen 3.8 Max Prime、GLM-5.3 FlashX、Qwen 3.8 Omni Flash、Qwen 3.8 Flash、MiMo V2.6 Pro UltraSpeed、Tencent Hy4 Preview、GLM-5.2 Fast、Kimi K2.7 Code HighSpeed、Qwen 3.7 Flash、DeepSeek V4 Flash Fast、DeepSeek V4.1 Flash Fast、Muse Spark 1.3&#x2F;1.2 Contributor、Laguna S 2.1、Inkling 2 Mini、Muse Ember。<br>🔑 <strong>用途</strong>：这批数值是 <strong>AA 未收录新模型（Grok 4.7、MiMo V2.6 Pro、Qwen 3.8 Max 0902、Step 5 Preview、Claude Haiku 5.5、DeepSeek V4.1 Flash）目前唯一的第三方排序信号</strong>，可用于”新模型梯队估计”，但<strong>不得写入性价比或选型结论作为定量依据</strong>。</p>
+<p><strong><code>not yet scored</code></strong>：Beam 1.0 &#x2F; Beam Contributor、MiniMax M4、GLM-5.4、Inkling 2 Small、SubQ Savant 1.4、Ergo 1.0、Qwen 4 35B A3B、Tinsel、Qwen 3.8 Max Prime、GLM-5.3 FlashX、Qwen 3.8 Omni Flash、Qwen 3.8 Flash、MiMo V2.6 Pro UltraSpeed、Tencent Hy4 Preview、GLM-5.2 Fast、Kimi K2.7 Code HighSpeed、Qwen 3.7 Flash、DeepSeek V4 Flash Fast、DeepSeek V4.1 Flash Fast、Muse Spark 1.3&#x2F;1.2 Contributor、Laguna S 2.1、Inkling 2 Mini、Muse Ember。<br>🔑 本列仅用于<strong>横向排序参考</strong>与”AA 未收录模型的唯一可得评分”，<strong>不得写入性价比结论作为定量依据</strong>。</p>
 </blockquote>
-<h2 id="模型调用量排名（2026-11-30-快照）"><a href="#模型调用量排名（2026-11-30-快照）" class="headerlink" title="模型调用量排名（2026-11-30 快照）"></a>模型调用量排名（2026-11-30 快照）</h2><blockquote>
-<p>数据来源：<strong>OpenCode Data（<a target="_blank" rel="noopener" href="https://opencode.ai/data">opencode.ai&#x2F;data</a>）</strong>，页面顶部更新 <strong>11月26日, UTC 03:12（GMT+8 11:12）</strong>，OpenCode 全量用户。<strong>本节只保留摘要；完整周榜 &#x2F; 日榜 &#x2F; 前 5 国家每日份额 &#x2F; 作者份额统计见 <a href="/model-intel/opencode-model-usage-ranking/">OpenCode 模型调用量排名</a>。</strong></p>
+<h2 id="模型调用量排名（2026-12-05-快照）"><a href="#模型调用量排名（2026-12-05-快照）" class="headerlink" title="模型调用量排名（2026-12-05 快照）"></a>模型调用量排名（2026-12-05 快照）</h2><blockquote>
+<p>数据来源：<strong>OpenCode Data（<a target="_blank" rel="noopener" href="https://opencode.ai/data">opencode.ai&#x2F;data</a>）</strong>，页面顶部更新 <strong>12月5日, UTC 09:13（GMT+8 17:13）</strong>。<strong>完整周榜 &#x2F; 日榜 &#x2F; 前 5 国家 &#x2F; 作者份额见 <a href="/model-intel/opencode-model-usage-ranking/">OpenCode 模型调用量排名</a>。</strong></p>
 </blockquote>
-<p><strong>周榜 Top 5（滚动 7 日，截至 2026-11-30）</strong></p>
+<p><strong>周榜 Top 5（滚动 7 日，截至 2026-12-05）</strong></p>
 <table>
 <thead>
 <tr>
@@ -1335,59 +1380,56 @@
 <th align="left">模型</th>
 <th align="left">厂商</th>
 <th align="center">Token 调用量</th>
-<th align="center">周环比（页面口径）</th>
+<th align="center">周环比</th>
 </tr>
 </thead>
 <tbody><tr>
 <td align="center">1</td>
 <td align="left"><strong>deepseek-v4.1-flash</strong></td>
 <td align="left">DeepSeek</td>
-<td align="center"><strong>156T</strong></td>
-<td align="center"><strong>-17%</strong></td>
+<td align="center"><strong>186T</strong></td>
+<td align="center"><strong>+1%</strong></td>
 </tr>
 <tr>
 <td align="center">2</td>
 <td align="left"><strong>hy4-flash</strong></td>
 <td align="left">Tencent</td>
-<td align="center"><strong>56T</strong></td>
-<td align="center"><strong>+198%</strong></td>
+<td align="center"><strong>28T</strong></td>
+<td align="center"><strong>-60%</strong></td>
 </tr>
 <tr>
 <td align="center">3</td>
-<td align="left">beam-1.0-501b-a23b</td>
-<td align="left">Reflection</td>
-<td align="center">4.5T</td>
-<td align="center">-19%</td>
+<td align="left"><strong>seaglass-alpha</strong></td>
+<td align="left">—</td>
+<td align="center"><strong>5.5T</strong></td>
+<td align="center"><strong>+436%</strong></td>
 </tr>
 <tr>
 <td align="center">4</td>
 <td align="left">muse-spark-1.3-contributor</td>
 <td align="left">Meta</td>
 <td align="center">4.1T</td>
-<td align="center">-21%</td>
+<td align="center">-12%</td>
 </tr>
 <tr>
 <td align="center">5</td>
-<td align="left"><strong>glm-5.3</strong></td>
+<td align="left">glm-5.3-flash</td>
 <td align="left">Zhipu</td>
-<td align="center">4.1T</td>
-<td align="center"><strong>+76%</strong></td>
+<td align="center">3.6T</td>
+<td align="center">-9%</td>
 </tr>
 </tbody></table>
-<blockquote>
-<p>完整周榜 &#x2F; 日榜、地理分布与作者份额见 <a href="/model-intel/opencode-model-usage-ranking/">OpenCode 模型调用量排名</a>。</p>
-</blockquote>
 <p><strong>要点</strong>：</p>
 <ul>
-<li><strong><code>deepseek-v4.1-flash</code> 以 156T 居首、周环比 -17%</strong>；作者份额当日 <strong>63.9%</strong>。</li>
-<li><strong><code>hy4-flash</code> 56T（+198%）居第 2</strong>，Tencent 作者份额 <strong>22.6%</strong>；<code>hungerg</code> 新上榜第 7（2.9T），对应 Go 新免费档。</li>
-<li><strong><code>glm-5.3</code> +76% 至第 5</strong>，与 Go 侧额度回落 $200 同期；<code>glm-5.3-flash</code> -57% 退至第 6。</li>
-<li><strong><code>minimax-m3.1-flash</code> 368B（-91%）</strong>——免费端点下架后量级持续塌缩；<strong>MiniMax 当日作者份额仅 0.1%</strong>。</li>
-<li><strong>日榜（NOV 25）</strong>：<code>deepseek-v4.1-flash</code> <strong>27T</strong> 居首，<code>hy4-flash</code> 10T、<code>hungerg</code> 1.5T。</li>
-<li><strong>国家份额（前 5，NOV 26）</strong>：中国 <strong>20%（319T）</strong>、美国 11%（181T）、印度 5%（77T）、德国 4%（68T）、巴西 4%（65T）。</li>
-<li><strong>全站缓存比例 96%</strong>：已缓存 54T、未缓存 2.1T。</li>
+<li><strong><code>deepseek-v4.1-flash</code> 186T 继续居首（+1%）</strong>；作者份额 <strong>80.9%</strong>。</li>
+<li><strong><code>hy4-flash</code> 28T（-60%）</strong>——免费档退出、转付费后量级回落；但 Go 侧直接给 $100 额度。</li>
+<li><strong><code>seaglass-alpha</code> 5.5T（+436%）升至第 3</strong>，对应 Zen 免费档；<code>step-5</code> 2.3T（-67%）更名后回落。</li>
+<li><strong><code>minimax-m4</code> 新上榜日榜第 15</strong>（80B），Go &#x2F; GOAT &#x2F; OpenRouter 三平台同步上架。</li>
+<li><strong>日榜（DEC 4）</strong>：<code>deepseek-v4.1-flash</code> <strong>30T</strong>、<code>hy4-flash</code> 1.8T、<code>seaglass-alpha</code> 1.1T。</li>
+<li><strong>国家份额（前 5，DEC 5）</strong>：中国 <strong>21%（375T）</strong>、美国 11%（196T）、印度 4%（80T）、德国 4%（74T）、巴西 4%（72T）。</li>
+<li><strong>全站缓存比例 97%</strong>：已缓存 2.2T、未缓存 68.4B。</li>
 </ul>
-<h3 id="OpenCode-Zen-网关与免费模型"><a href="#OpenCode-Zen-网关与免费模型" class="headerlink" title="OpenCode Zen 网关与免费模型"></a>OpenCode Zen 网关与免费模型</h3><p><strong>Zen</strong>（<a target="_blank" rel="noopener" href="https://opencode.ai/zen">opencode.ai&#x2F;zen</a>）是 OpenCode 按量付费精选模型网关：$20 起充（余额低于 $5 自动充 $20）、按请求付费<strong>零加价</strong>、可设月度限额、美区托管；信用卡手续费按成本转嫁（<strong>4.4% + $0.30&#x2F;笔</strong>）。<strong>Go 订阅管理已并入 Zen 控制台</strong>。<strong>免费模型是 Zen 的独立 <code>-free</code> 端点，不会从 Go 自动回落</strong>——Zen 下模型 ID 为 <code>opencode/&lt;model-id&gt;</code>（如 <code>opencode/mimo-v2.6-flash-free</code>），与 Go 的 <code>opencode-go/&lt;model-id&gt;</code> <strong>名称不同</strong>，达限额后需手动切换模型 ID。<br><strong>清单规模</strong>：<code>/zen/v1/models</code> 于 <strong>2026-11-30 实测 110 款 &#x3D; 10 款 <code>-free</code> + Big Pickle + 99 付费</strong>，<strong>以 API 清单为准</strong>：</p>
+<h3 id="OpenCode-Zen-网关与免费模型"><a href="#OpenCode-Zen-网关与免费模型" class="headerlink" title="OpenCode Zen 网关与免费模型"></a>OpenCode Zen 网关与免费模型</h3><p><strong>Zen</strong>（<a target="_blank" rel="noopener" href="https://opencode.ai/zen">opencode.ai&#x2F;zen</a>）是 OpenCode 按量付费精选模型网关：$20 起充（余额低于 $5 自动充 $20）、按请求付费<strong>零加价</strong>、可设月度限额、美区托管；信用卡手续费按成本转嫁（<strong>4.4% + $0.30&#x2F;笔</strong>）。<strong>Go 订阅管理已并入 Zen 控制台</strong>。<strong>免费模型是 Zen 的独立 <code>-free</code> 端点，不会从 Go 自动回落</strong>——Zen 下模型 ID 为 <code>opencode/&lt;model-id&gt;</code>，与 Go 的 <code>opencode-go/&lt;model-id&gt;</code> <strong>名称不同</strong>，达限额后需手动切换。<br><strong>清单规模</strong>：<code>/zen/v1/models</code> 于 <strong>2026-12-05 实测 110 款 &#x3D; 11 款 <code>-free</code> + Big Pickle + 98 付费</strong>，<strong>以 API 清单为准</strong>：</p>
 <table>
 <thead>
 <tr>
@@ -1396,105 +1438,104 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><strong><code>seaglass-alpha-free</code></strong></td>
+<td><strong><code>subq-savant-1.4-free</code></strong></td>
+<td><strong>新收录（Subquadratic）</strong>，4.2M 上下文</td>
+</tr>
+<tr>
+<td><strong><code>tinsel-alpha-free</code></strong></td>
 <td><strong>新收录（stealth）</strong>，上限与身世未公布</td>
 </tr>
 <tr>
-<td><strong><code>beam-free</code></strong></td>
-<td>Reflection 模型免费端点；<strong>限时 + 限地区（中国含港澳不可用）</strong>、30 天留存</td>
+<td><code>seaglass-alpha-free</code></td>
+<td>stealth 免费端点</td>
 </tr>
 <tr>
-<td><strong><code>deepseek-v4.1-flash-free</code></strong></td>
+<td><code>deepseek-v4.1-flash-free</code></td>
 <td>V4.1 Flash 免费端点</td>
 </tr>
 <tr>
-<td><strong><code>flint-40b-free</code></strong></td>
-<td>对应 OpenRouter <code>recursive/flint-v1.0:free</code>，262K</td>
+<td><code>flint-40b-free</code></td>
+<td>对应 OpenRouter <code>recursive/flint-v1.1:free</code>，262K</td>
 </tr>
 <tr>
-<td><strong><code>hy4-flash-free</code></strong></td>
+<td><code>hy4-flash-free</code></td>
 <td>腾讯 Hy4 轻量免费档，1.05M、ZDR ✅</td>
 </tr>
 <tr>
-<td><strong><code>iceman-free</code></strong></td>
+<td><code>iceman-free</code></td>
 <td>Contributor 免费档，<strong>训练数据用于改进</strong></td>
 </tr>
 <tr>
-<td><strong><code>jev-1.13-free</code></strong></td>
+<td><code>jev-1.13-free</code></td>
 <td>TypeSafe AI System One 决策模型免费端点（<code>/v1/systemone</code>）</td>
 </tr>
 <tr>
-<td><strong><code>longcat-2.5-free</code></strong></td>
-<td>美团新一代；1.6T&#x2F;约 48B 激活、1M、原生多模态</td>
+<td><code>mimo-v2.6-flash-free</code></td>
+<td>小米 MiMo 轻量档免费端点</td>
 </tr>
 <tr>
-<td><strong><code>mimo-v2.6-flash-free</code></strong></td>
-<td>小米 MiMo 轻量档免费端点（免费期收集数据改进模型）</td>
+<td><code>nemotron-3.5-lightning-free</code></td>
+<td>NVIDIA 免费试用端点，<strong>请勿提交机密数据</strong></td>
 </tr>
 <tr>
-<td><strong><code>nemotron-3.5-lightning-free</code></strong></td>
-<td>NVIDIA 免费试用端点，<strong>请勿提交机密数据</strong>（会记录）</td>
-</tr>
-<tr>
-<td><strong><code>nemotron-3.5-super-vl-free</code></strong></td>
+<td><code>nemotron-3.5-super-vl-free</code></td>
 <td>NVIDIA 多模态免费端点</td>
 </tr>
 <tr>
 <td>Big Pickle（<code>big-pickle</code>）</td>
-<td><strong>隐身（stealth）模型</strong>，限时免费（免费期收集数据；身世未揭晓）</td>
+<td><strong>隐身模型</strong>，限时免费</td>
 </tr>
 </tbody></table>
 <blockquote>
-<p>⚠️ <strong>Zen <code>-free</code> 独立端点现行共 10 款</strong>（另有 Big Pickle 非 <code>-free</code> 命名）：<code>beam-free</code>、<code>deepseek-v4.1-flash-free</code>、<code>flint-40b-free</code>、<code>hy4-flash-free</code>、<code>iceman-free</code>、<code>jev-1.13-free</code>、<code>mimo-v2.6-flash-free</code>、<code>nemotron-3.5-lightning-free</code>、<code>nemotron-3.5-super-vl-free</code>、<code>seaglass-alpha-free</code>。<strong>已下架&#x2F;转付费（勿写进配置）</strong>：<code>longcat-2.5-free</code>、<code>tidepool-alpha-free</code>、<code>glm-5.3-flash-free</code>、<code>minimax-m3.1-flash-free</code>、<code>crouton-alpha-free</code>、<code>pulse-alpha-free</code>、<code>space-bunny-free</code>、<code>cat-jam-free</code>、<code>muse-spark-1.2/1.3-contributor-free</code>、<code>mimo-v2.5-free</code>、<code>ling-3.0-flash-fin-free</code>、<code>ling-3.1-flash-free</code>、<code>fledge-alpha-free</code>、<code>nemotron-3-ultra-free</code>、<code>deepseek-v4-flash-free</code>、<code>longcat-2.5-preview-free</code>。<strong>以 API 清单为准</strong>。</p>
+<p>⚠️ <strong>Zen <code>-free</code> 独立端点现行共 11 款</strong>（另有 Big Pickle）：<code>subq-savant-1.4-free</code>、<code>tinsel-alpha-free</code>、<code>seaglass-alpha-free</code>、<code>deepseek-v4.1-flash-free</code>、<code>flint-40b-free</code>、<code>hy4-flash-free</code>、<code>iceman-free</code>、<code>jev-1.13-free</code>、<code>mimo-v2.6-flash-free</code>、<code>nemotron-3.5-lightning-free</code>、<code>nemotron-3.5-super-vl-free</code>。<strong>已退出（勿写进配置）</strong>：<code>beam-free</code>、<code>longcat-2.5-free</code>、<code>tidepool-alpha-free</code>、<code>glm-5.3-flash-free</code>、<code>minimax-m3.1-flash-free</code>、<code>crouton-alpha-free</code>、<code>pulse-alpha-free</code>、<code>space-bunny-free</code>、<code>cat-jam-free</code>、<code>muse-spark-1.2/1.3-contributor-free</code>、<code>mimo-v2.5-free</code>、<code>ling-3.0-flash-fin-free</code>、<code>ling-3.1-flash-free</code>、<code>fledge-alpha-free</code>、<code>nemotron-3-ultra-free</code>、<code>deepseek-v4-flash-free</code>、<code>longcat-2.5-preview-free</code>。</p>
 </blockquote>
 <blockquote>
-<p><strong>付费区</strong>含闭源旗舰：<strong>GPT-6 Astra</strong>（$10&#x2F;$50，≤272K；&gt;272K 为 $20&#x2F;$75）、<strong>GPT-6.2 Astra &#x2F; Sol</strong>、GPT 5.6 Sol&#x2F;Terra、<strong>Grok Build 0.1</strong>、Claude Fable 5&#x2F;<strong>5.1&#x2F;5.2</strong>、Claude Opus <strong>4.5–4.8&#x2F;5&#x2F;5.5</strong>、Gemini <strong>4 Carbon &#x2F; Hydrogen &#x2F; Neon &#x2F; Argon</strong>、Gemini 3.5–3.8 Flash 等。配置 ID 格式 <code>opencode/&lt;model-id&gt;</code>。</p>
+<p><strong>付费区</strong>含闭源旗舰：<strong>GPT-6 Astra</strong>（$10&#x2F;$50）、<strong>GPT-6.2 Astra &#x2F; Sol</strong>、GPT 5.6 Sol&#x2F;Terra、<strong>Grok Build 0.1</strong>、Claude Fable 5&#x2F;<strong>5.1&#x2F;5.2</strong>、Claude Opus <strong>4.5–4.8&#x2F;5&#x2F;5.5</strong>、Gemini <strong>4 Carbon &#x2F; Hydrogen &#x2F; Neon &#x2F; Argon</strong>、Gemini 3.5–3.8 Flash、<strong>GLM-5.4</strong>、<strong>MiniMax M4</strong>、<strong>Ergo 1.0</strong> 等。配置 ID 格式 <code>opencode/&lt;model-id&gt;</code>。</p>
 </blockquote>
-<p><strong>Go 套餐 API 端点</strong>：全部为 <strong><code>https://opencode.ai/inference/go/{openai,anthropic,google,systemone}/v1*</code></strong>（旧 <code>https://opencode.ai/zen/go/v1/*</code> 仍返回 200 且 ID 一致，属兼容别名，<strong>新配置一律写新路径</strong>），以 Go 订阅的同一 API key 认证（登录 Zen 控制台复制）。</p>
+<p><strong>Go 套餐 API 端点</strong>：全部为 <strong><code>https://opencode.ai/inference/go/{openai,anthropic,google,systemone}/v1*</code></strong>（旧 <code>https://opencode.ai/zen/go/v1/*</code> 仍返回 200，属兼容别名，<strong>新配置一律写新路径</strong>），以 Go 订阅的同一 API key 认证。</p>
 <blockquote>
-<p>🔑 <strong>协议映射由清单 API 逐模型给出</strong>：每个模型对象内嵌 <strong><code>api</code> 节点</strong>（键 &#x3D; 协议名，值含 <code>base_url</code> &#x2F; <code>sdk</code> &#x2F; <code>compatibility</code>），<strong>36 款全覆盖</strong>。实测 <strong>18 + 5 + 6 + 1 + 3 + 3 &#x3D; 36 款</strong>（<code>gemini-4-argon</code> 同时支持 Google 两条路径）。</p>
+<p>🔑 <strong>协议映射由清单 API 逐模型给出</strong>：<strong>31 款文本 + 6 款非文本</strong>。实测 <strong>Chat Completions 19 款（含 <code>minimax-m4</code> 双协议）、Responses 5 款、Messages 7 款（含 M4）、Google 1 款（双路径）、System One 3 款、Embeddings 3 款</strong>；<code>minimax-m4</code> 同时支持 Chat 与 Messages。</p>
 </blockquote>
 <ul>
-<li><strong>Chat Completions</strong> <code>https://opencode.ai/inference/go/openai/v1</code>（<code>@ai-sdk/openai-compatible</code>，<strong>18 款</strong>）：<code>glm-5.3</code>、<code>glm-5.3-flash</code>、<code>kimi-k3</code>、<strong><code>kimi-k3.1-pro</code></strong>、<code>longcat-2.5</code>、<code>step-5-preview</code>、<code>beam-free</code>、<code>hy4-flash-free</code>、<code>hungerg-free</code>、<code>iceman-contributor-free</code>、<code>hy4</code>、<code>hy4-preview</code>、<code>hy3</code>、<code>deepseek-v4.1-flash</code>、<code>deepseek-v4-pro</code>、<code>mimo-v2.6-flash</code>、<code>mimo-v2.6-pro</code>、<code>minimax-m3.1-flash</code></li>
-<li><strong>Responses</strong> <code>https://opencode.ai/inference/go/openai/v1</code>（<code>@ai-sdk/openai</code>，<strong>5 款</strong>）：<code>grok-4.7</code>、<code>gpt-6-luna</code>、<code>gpt-5.6-luna</code>、<code>muse-spark-1.3-contributor</code>、<code>muse-spark-1.2-contributor</code></li>
-<li><strong>Messages</strong> <code>https://opencode.ai/inference/go/anthropic/v1</code>（<code>@ai-sdk/anthropic</code>，<strong>6 款</strong>）：<code>claude-haiku-5-5</code>、<code>minimax-m3</code>、<code>qwen3.8-max</code>、<code>qwen4-max</code>、<code>qwen3.8-flash</code>、<code>qwen3.7-plus</code></li>
-<li><strong>Google</strong> <code>https://opencode.ai/inference/go/google/v1beta</code>（<code>@ai-sdk/google</code>，<strong>1 款、双路径</strong>）：<code>gemini-4-argon</code>——<code>generate-content</code> 与 <code>interactions</code></li>
-<li><strong>System One（decision）</strong> <code>https://opencode.ai/inference/go/systemone/v1</code>（<code>@ai-sdk/typesafe-ai</code>，<strong>3 款</strong>）：<code>jev-1.14</code>、<code>gemini-decision-1</code>、<code>gpt-6-luna-decision</code></li>
-<li><strong>Embeddings</strong> <code>https://opencode.ai/inference/go/openai/v1/embeddings</code>（<strong>3 款</strong>）：<code>text-embedding-3-small</code>（<code>@ai-sdk/openai</code>）、<code>qwen3-embedding-8b</code>、<code>gemini-embedding-2</code>（<code>@ai-sdk/openai-compatible</code>）</li>
+<li><strong>Chat Completions</strong> <code>…/go/openai/v1</code>（19 款）：<code>glm-5.3</code>、<code>glm-5.3-flash</code>、<code>glm-5.4</code>、<code>kimi-k3</code>、<code>kimi-k3.1-pro</code>、<code>longcat-2.5</code>、<code>step-5</code>、<code>beam-contributor</code>、<code>iceman-contributor-free</code>、<code>hy4</code>、<code>hy4-flash</code>、<code>hy4-preview</code>、<code>hy3</code>、<code>deepseek-v4.1-flash</code>、<code>deepseek-v4-pro</code>、<code>mimo-v2.6-flash</code>、<code>mimo-v2.6-pro</code>、<code>minimax-m3.1-flash</code>、<code>minimax-m4</code>（双协议）</li>
+<li><strong>Responses</strong> <code>…/go/openai/v1</code>（5 款）：<code>grok-4.7</code>、<code>gpt-6-luna</code>、<code>gpt-5.6-luna</code>、<code>muse-spark-1.3-contributor</code>、<code>muse-spark-1.2-contributor</code></li>
+<li><strong>Messages</strong> <code>…/go/anthropic/v1</code>（7 款）：<code>claude-haiku-5-5</code>、<code>minimax-m3</code>、<code>qwen3.8-max</code>、<code>qwen4-max</code>、<code>qwen3.8-flash</code>、<code>qwen3.7-plus</code>、<code>minimax-m4</code>（双协议）</li>
+<li><strong>Google</strong> <code>…/go/google/v1beta</code>（1 款、双路径）：<code>gemini-4-argon</code></li>
+<li><strong>System One（decision）</strong> <code>…/go/systemone/v1</code>（3 款）：<code>jev-1.14</code>、<code>gemini-decision-1</code>、<code>gpt-6-luna-decision</code></li>
+<li><strong>Embeddings</strong> <code>…/go/openai/v1/embeddings</code>（3 款）：<code>text-embedding-3-small</code>、<code>qwen3-embedding-8b</code>、<code>gemini-embedding-2</code></li>
 </ul>
 <blockquote>
-<p>⚠️ <strong>协议归属易错点</strong>：<strong><code>kimi-k3</code> 与 <code>kimi-k3.1-pro</code> 均走 Chat Completions</strong>（不是 Messages）；<strong><code>minimax-m3</code> 走 Messages、<code>minimax-m3.1-flash</code> 走 Chat Completions</strong>；<strong><code>qwen4-max</code> 走 Messages</strong>；<code>claude-haiku-5-5</code> 走 <strong>Messages</strong>。Anthropic 兼容层下 <code>max_tokens</code> 必填。<strong>同族不同协议是常态，必须逐 ID 查 <code>api</code> 节点，禁止按厂商外推。</strong></p>
+<p>⚠️ <strong>协议归属易错点</strong>：<code>kimi-k3</code> &#x2F; <code>kimi-k3.1-pro</code> 走 <strong>Chat Completions</strong>；<code>minimax-m3</code> 走 <strong>Messages</strong>、<code>minimax-m3.1-flash</code> 走 <strong>Chat Completions</strong>、<strong><code>minimax-m4</code> 两类都支持</strong>；<code>qwen4-max</code> 走 <strong>Messages</strong>；<code>claude-haiku-5-5</code> 走 <strong>Messages</strong>。<strong>同族不同协议是常态，必须逐 ID 查 <code>api</code> 节点。</strong></p>
 </blockquote>
-<p>模型 ID 短格式（<code>kimi-k3</code>），配置中写 <code>opencode-go/kimi-k3</code>。<br><strong>✅ API 协议对齐</strong>：<strong>OpenCode Go 与 Command Code Provider API 均已支持 OpenAI Responses 端点</strong>，<strong>两平台协议能力一致</strong>。</p>
-<p><strong>客户端与会话头要求</strong>：Go 官方文档设 <strong>Validated Clients &#x2F; Known Problematic Clients</strong> 两节，要求客户端：① 发送”典型 coding agent 流量”；② <strong>自带 user agent</strong>（如 <code>my-coding-agent/1.0</code>），不要用通用 SDK&#x2F;HTTP 库名；③ <strong>每个会话发送稳定的 <code>x-opencode-session</code> 会话 ID</strong>。</p>
+<p>模型 ID 短格式（<code>kimi-k3</code>），配置中写 <code>opencode-go/kimi-k3</code>。<br><strong>客户端要求</strong>：发送”典型 coding agent 流量”；<strong>自带 user agent</strong>；<strong>每个会话发送稳定的 <code>x-opencode-session</code></strong>。</p>
 <ul>
-<li><strong>已验证可用</strong>：Hermes（需 v0.21.6+，含 PR #101864）、<strong>Claude Code</strong>（识别其原生会话头，无需自定义包装）、Codex（识别原生会话头，部分版本&#x2F;代理会丢，转发时需保留）、<strong>ZCode</strong>（<code>x-opencode-session</code> 已非必须）、Pi、jcode（需 v0.81.6+）、<strong>OpenClaw</strong>（当前构建已发送会话头；浏览器登录需 2026.11.7+）、<strong>MiMo Code</strong>（需 v0.1.16+，PR #2655）、Kilo Code CLI（需含 PR #13752，<strong>不覆盖 VS Code 扩展</strong>）。</li>
-<li><strong>已知有问题</strong>：DeepSeek Harness（部分模型路径会丢会话信息）、GitHub Copilot Chat（VS Code issue #334186）、Kimi Code（issue #3506）。</li>
+<li><strong>已验证</strong>：Hermes（v0.21.6+）、Claude Code、Codex、ZCode、Pi、jcode（v0.81.6+）、OpenClaw（浏览器登录 2026.11.7+）、MiMo Code（v0.1.16+）、Kilo Code CLI（PR #13752，不覆盖 VS Code 扩展）。</li>
+<li><strong>已知有问题</strong>：DeepSeek Harness、GitHub Copilot Chat（#334186）、Kimi Code（#3506）。</li>
 </ul>
-<p><strong>隐私与留存</strong>（口径 &#x3D; 清单 API 的 <code>go.zdr</code> &#x2F; <code>go.training</code> &#x2F; <code>go.limited_regions</code> 三字段，<strong>36 款全覆盖</strong>）：</p>
+<p><strong>隐私与留存</strong>（<code>go.zdr</code> &#x2F; <code>go.training</code> &#x2F; <code>go.limited_regions</code>，37 款全覆盖）：</p>
 <ul>
-<li><strong>ZDR ✅（22 款，<code>go.zdr = true</code>）</strong>：<code>glm-5.3</code>、<code>glm-5.3-flash</code>、<code>kimi-k3</code>、<code>kimi-k3.1-pro</code>、<code>longcat-2.5</code>、<code>mimo-v2.6-flash</code>、<code>mimo-v2.6-pro</code>、<code>minimax-m3</code>、<code>minimax-m3.1-flash</code>、<code>qwen3.8-max</code>、<code>qwen4-max</code>、<code>qwen3.8-flash</code>、<code>qwen3.7-plus</code>、<code>hy3</code>、<code>hy4</code>、<code>hy4-preview</code>、<code>hy4-flash-free</code>、<code>hungerg-free</code>、<code>step-5-preview</code>、<code>deepseek-v4.1-flash</code>、<code>deepseek-v4-pro</code>、<code>jev-1.14</code>。</li>
-<li><strong>DeepSeek 的两个 ZDR 是「0 days*」</strong>：<strong>ZDR 协议按月续签，现行文本有效期至 2026-12-31</strong>；⚠️ <strong>ZDR 会关闭依赖存储数据的功能</strong>（stateful Responses API、Files and Collections、Batch API）；滥用监控日志保留至多 30 天。</li>
-<li><strong>非 ZDR（14 款，<code>go.zdr = false</code> 或未提供）</strong>：<code>grok-4.7</code>、<code>gpt-6-luna</code>、<code>gpt-5.6-luna</code>、<code>claude-haiku-5-5</code>、<code>gemini-4-argon</code>、<code>beam-free</code>、<code>iceman-contributor-free</code>、<code>muse-spark-1.3/1.2-contributor</code>、<code>gemini-decision-1</code>、<code>gpt-6-luna-decision</code>、<code>text-embedding-3-small</code>、<code>qwen3-embedding-8b</code>、<code>gemini-embedding-2</code>——其中 <code>grok-4.7</code> &#x2F; <code>gpt-5.6/6-luna</code> &#x2F; <code>claude-haiku-5-5</code> &#x2F; <code>beam-free</code> 为 <strong>30 天留存</strong>，<code>gemini-4-argon</code> 为 <strong>55 天留存</strong>。</li>
-<li><strong>🔺 训练 Yes（3 款，<code>go.training = true</code>）</strong>：<code>muse-spark-1.3-contributor</code>、<code>muse-spark-1.2-contributor</code>、<code>iceman-contributor-free</code>——<strong>提示与补全用于训练未来模型，敏感&#x2F;商业代码项目禁用</strong>。</li>
-<li><strong>🌍 地区限制（4 款，<code>go.limited_regions = true</code>）</strong>：<code>beam-free</code>（<strong>中国含港澳、白俄罗斯、古巴、伊朗、朝鲜、俄罗斯等不可用</strong>）、<code>muse-spark-1.3/1.2-contributor</code>（按 Meta 地理政策）、<code>jev-1.14</code>。<code>longcat-2.5</code> <strong>Hosted in China</strong>，需在 workspace privacy 中选 <strong>Global regions</strong>（Console 标 Limited regions），否则不可用。</li>
-<li>✅ <strong><code>gemini-4-argon</code> 并非 Contributor 档</strong>：<code>go.training = false</code>、<code>go.zdr = false</code>（55 天留存），OpenRouter 渠道今日仍为折后 $2&#x2F;$10&#x2F;$0.10（discount 0.5），Go 内部价已为 $4&#x2F;$20&#x2F;$0.20。</li>
+<li><strong>ZDR ✅（23 款）</strong>：<code>glm-5.3</code>、<code>glm-5.3-flash</code>、<code>glm-5.4</code>、<code>kimi-k3</code>、<code>kimi-k3.1-pro</code>、<code>longcat-2.5</code>、<code>mimo-v2.6-flash</code>、<code>mimo-v2.6-pro</code>、<code>minimax-m3</code>、<code>minimax-m3.1-flash</code>、<code>minimax-m4</code>、<code>qwen3.8-max</code>、<code>qwen4-max</code>、<code>qwen3.8-flash</code>、<code>qwen3.7-plus</code>、<code>hy3</code>、<code>hy4</code>、<code>hy4-flash</code>、<code>hy4-preview</code>、<code>step-5</code>、<code>deepseek-v4.1-flash</code>、<code>deepseek-v4-pro</code>、<code>jev-1.14</code>。</li>
+<li><strong>DeepSeek 两个 ZDR 是「0 days*」</strong>：协议按月续签，现行有效期至 <strong>2026-12-31</strong>；ZDR 会关闭 stateful Responses API、Files and Collections、Batch API。</li>
+<li><strong>非 ZDR（14 款）</strong>：<code>grok-4.7</code>、<code>gpt-6-luna</code>、<code>gpt-5.6-luna</code>、<code>claude-haiku-5-5</code>、<code>gemini-4-argon</code>（55 天）、<code>beam-contributor</code>（30 天）、<code>iceman-contributor-free</code>、<code>muse-spark-1.3/1.2-contributor</code>、3 款 decision、3 款 embedding——其中 <code>grok-4.7</code> &#x2F; <code>gpt-*</code> &#x2F; <code>claude-haiku-5-5</code> 为 30 天留存。</li>
+<li><strong>🔺 训练 Yes（4 款）</strong>：<code>muse-spark-1.3/1.2-contributor</code>、<code>iceman-contributor-free</code>、<strong><code>beam-contributor</code></strong>——<strong>提示与补全用于训练，敏感&#x2F;商业代码项目禁用</strong>。</li>
+<li><strong>🌍 地区限制（4 款）</strong>：<code>beam-contributor</code>、<code>muse-spark-1.3/1.2-contributor</code>、<code>jev-1.14</code>。<code>longcat-2.5</code> <strong>Hosted in China</strong>，需在 workspace privacy 选 <strong>Global regions</strong>。</li>
+<li>✅ <strong><code>gemini-4-argon</code> 非 Contributor 档</strong>：<code>training=false</code>、<code>zdr=false</code>（55 天），当前单价 $4&#x2F;$20&#x2F;$0.20。</li>
 </ul>
 <h3 id="新模型查询与核实要求（每次更新文档前必做）"><a href="#新模型查询与核实要求（每次更新文档前必做）" class="headerlink" title="新模型查询与核实要求（每次更新文档前必做）"></a>新模型查询与核实要求（每次更新文档前必做）</h3><blockquote>
-<p><strong>教训</strong>：OpenCode Go&#x2F;Zen 与 CommandCode 曾同一天各上架 5-8 款新模型，仅靠新闻检索会全部漏掉——<strong>新模型必须走 API 清单 diff，不能只信页面</strong>。<br><strong>stealth 模型”来去无踪”</strong>：<code>tidepool-alpha-free</code> 本期已从 Zen 清单消失，<code>seaglass-alpha-free</code> 新出现；<strong>上架与下架都只能靠高频 API diff 捕捉</strong>。</p>
+<p><strong>教训</strong>：Go&#x2F;Zen 与 CommandCode 曾同日各上架 5-8 款新模型，仅靠新闻检索会全部漏掉——<strong>必须走 API 清单 diff</strong>。<br><strong>stealth 模型”来去无踪”</strong>：<code>tidepool-alpha-free</code> 已退出，<code>seaglass-alpha-free</code> &#x2F; <code>tinsel-alpha-free</code> 先后出现；<strong>上架与下架只能靠高频 API diff 捕捉</strong>。</p>
 </blockquote>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ① 四平台权威清单（匿名 GET，无需 key）</span></span><br><span class="line">curl -sL https://opencode.ai/inference/go/v1/models | jq -r <span class="string">&#x27;.data[].id&#x27;</span> | <span class="built_in">sort</span>   <span class="comment"># Go（11-30 实测 36 ID）</span></span><br><span class="line">curl -s https://opencode.ai/zen/v1/models     | jq -r <span class="string">&#x27;.data[].id&#x27;</span> | <span class="built_in">sort</span>   <span class="comment"># Zen（110 款 = 10 `-free` + big-pickle + 99 付费）</span></span><br><span class="line">curl -s https://api.commandcode.ai/provider/v1/models | jq -r <span class="string">&#x27;.data[].id&#x27;</span> | <span class="built_in">sort</span>   <span class="comment"># CommandCode（11-30 实测 105；CLI 1.93.5 目录 105，差集 0）</span></span><br><span class="line">curl -s https://openrouter.ai/api/v1/models   | jq -r <span class="string">&#x27;.data | sort_by(.created) | reverse | .[:15][] | [.created|todate, .id] | @tsv&#x27;</span>   <span class="comment"># OpenRouter 最近上架（11-30 目录 472 款）</span></span><br><span class="line">curl -s https://openrouter.ai/api/v1/models/&#123;slug&#125;/endpoints   <span class="comment"># 单模型逐渠道价；下架返回空数组 []</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ② Command Code 目录（T+0）——npm 包 pi-commandcode-provider 滞后 CLI，必须直接取 CLI 包</span></span><br><span class="line"><span class="built_in">cd</span> /tmp &amp;&amp; npm pack command-code@latest --silent &amp;&amp; tar xzOf command-code-*.tgz package/dist/bundled/command-code-knowledge/reference/models.md &gt; m.md   <span class="comment"># 禁 tar xzf（包体 4.3MB，/tmp 配额不足）</span></span><br><span class="line">tar xzOf command-code-*.tgz package/CHANGELOG.md &gt; c.md ; npm view command-code version   <span class="comment"># 记录版本号（11-30 = 1.93.5）</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">curl -sL https://opencode.ai/inference/go/v1/models | jq -r <span class="string">&#x27;.data[].id&#x27;</span> | <span class="built_in">sort</span>   <span class="comment"># Go（12-05 实测 37 ID）</span></span><br><span class="line">curl -s https://opencode.ai/zen/v1/models     | jq -r <span class="string">&#x27;.data[].id&#x27;</span> | <span class="built_in">sort</span>   <span class="comment"># Zen（110 款 = 11 `-free` + big-pickle + 98 付费）</span></span><br><span class="line">curl -s https://api.commandcode.ai/provider/v1/models | jq -r <span class="string">&#x27;.data[].id&#x27;</span> | <span class="built_in">sort</span>   <span class="comment"># CommandCode（12-05 实测 111；CLI 1.94.0 目录 107，首次分叉）</span></span><br><span class="line">curl -s https://openrouter.ai/api/v1/models   | jq -r <span class="string">&#x27;.data | sort_by(.created) | reverse | .[:15][] | [.created|todate, .id] | @tsv&#x27;</span>   <span class="comment"># 12-05 目录 472 款</span></span><br><span class="line">curl -s https://openrouter.ai/api/v1/models/&#123;slug&#125;/endpoints   <span class="comment"># 逐渠道价；下架返回空数组 []</span></span><br></pre></td></tr></table></figure>
 
 <p><strong>核实规则</strong>：</p>
 <ol>
-<li><strong>created 时间戳仅 OpenRouter 可信</strong>——Go&#x2F;Zen&#x2F;CommandCode 三家的 API 每日整表重打时间戳，不能用于判断上架时间。</li>
-<li><strong>Go 侧两源不总是逐款一致</strong>：API 36 ID 含 decision &#x2F; embedding，Console Limits 只列文本模型（且残留 <code>GLM-5.2</code>、<code>Kimi K2.7 Code</code> 两行）；<strong>必须同时记录两个口径并注明”以 API 清单为准”</strong>。</li>
-<li><strong>请求数&#x2F;额度</strong>：<strong>Go 侧首选 <code>curl -sL https://opencode.ai/inference/go/v1/models</code></strong>——单次返回单价（含 cache read&#x2F;write 分档）、<code>go.monthly_usage</code> 三档额度、<code>go.zdr</code>&#x2F;<code>go.training</code>、<code>cost.multipliers</code>、上下文&#x2F;输出上限；「Est. requests &#x2F; 5 hr」只在 <strong>Console Go 页</strong>的 Limits Tab 提供，且<strong>可能滞后于 API</strong>（<code>kimi-k3.1-pro</code> 即为例证）。<strong>推理档位以 CLI 包内 <code>models.md</code> 的 Efforts 列为准（T+0）</strong>。</li>
-<li>新模型确认后需<strong>同步更新五处</strong>：本指南模型列表表、<a href="/model-intel/opencode-go-pricing-comparison/">OpenCode Go 定价与性价比测算</a>（请求数+内部价+性价比三表）、GOAT 对比文档（逐模型两表+独占清单+胜负统计）、价格对比文档（OpenRouter&#x2F;GOAT&#x2F;Zen 节）、调用量排名（若已登榜）。</li>
-<li>厂商匿名模型（stealth&#x2F;Unknown）以 OpenRouter slug 前缀为归属证据。</li>
-<li><strong>额度口径每次必查”表述方式”本身是否变了</strong>——官方现以”<strong>月度美元上限 + 比例窗口</strong>（5h&#x3D;20%、周&#x3D;50%、月&#x3D;100%）”定义 Go 额度；<strong>decision &#x2F; embedding 例外</strong>，其月额度等于月费（Go $10 &#x2F; Plus $40 &#x2F; Teams $15）。</li>
-<li><strong>官方”下线&#x2F;路由”计划会被撤销</strong>——凡涉及”即将下线&#x2F;即将迁移”的公告，下一次必须回查官方文档确认是否已反转。</li>
-<li><strong>OpenRouter 价格必须读 <code>pricing.discount</code></strong>：该字段表示 <code>prompt</code>&#x2F;<code>completion</code>&#x2F;<code>input_cache_read</code> <strong>已是折后实付价</strong>（<code>0.895</code> &#x3D; −89.5%），原价 &#x3D; 折后价 ÷ (1 − discount)；<strong>负值 &#x3D; 溢价</strong>。</li>
+<li><strong>created 时间戳仅 OpenRouter 可信</strong>；Go&#x2F;Zen&#x2F;CommandCode 每日整表重打。</li>
+<li><strong>Go 侧 API &#x2F; Console 现已逐款一致</strong>（37 ID；Console 31 行文本，无残留），但仍需每次 diff。</li>
+<li><strong>请求数&#x2F;额度首选清单 API</strong>；Console 的 Est. requests 可能滞后（<code>gemini-4-argon</code> 已 $15 档&#x2F;142 次，页面现已同步；<code>kimi-k3.1-pro</code> 已同步 588 次）。</li>
+<li>新模型确认后同步五处：本指南、定价对比、GOAT 对比、价格对比、调用量排名。</li>
+<li><strong>CommandCode 首次出现 CLI 与网关分叉</strong>：网关 111、CLI 1.94.0 目录 107——<strong>新增 4 款仅网关可见，无 CLI 档位&#x2F;价格</strong>，必须分开记录。</li>
+<li><strong>额度口径每次查”表述方式”</strong>：官方现为「All Go models draw on the same limits」+ 逐模型分母；decision &#x2F; embedding 为 $10 档。</li>
+<li><strong>官方下线计划会撤销</strong>，每期回查。</li>
+<li><strong>OpenRouter 价格必须读 <code>pricing.discount</code></strong>：折后价才是实付；原价 &#x3D; 折后 ÷ (1 − discount)。</li>
 </ol>
 <h2 id="模型选择原则"><a href="#模型选择原则" class="headerlink" title="模型选择原则"></a>模型选择原则</h2><h3 id="额度分层"><a href="#额度分层" class="headerlink" title="额度分层"></a>额度分层</h3><table>
 <thead>
@@ -1509,49 +1550,49 @@
 <td align="center"><strong>$200</strong></td>
 <td align="center"><strong>20.0x</strong></td>
 <td align="left"><strong><code>glm-5.3</code>（1 款）</strong></td>
-<td align="left"><strong>Go 侧性价比第一</strong>；Agentic 最强，关键决策与疑难编码首选</td>
+<td align="left"><strong>Go 侧性价比第一</strong>；Agentic 最强</td>
 </tr>
 <tr>
 <td align="center"><strong>$100</strong></td>
 <td align="center"><strong>10.0x</strong></td>
-<td align="left"><strong><code>deepseek-v4.1-flash</code>（1 款）</strong></td>
-<td align="left"><strong>文本稳定最高档</strong>；峰谷同额度，错峰使用</td>
+<td align="left"><strong><code>deepseek-v4.1-flash</code> · <code>hy4-flash</code>（2 款）</strong></td>
+<td align="left">DeepSeek 错峰；Hy4 Flash 请求量最高（60,700&#x2F;5h）</td>
 </tr>
 <tr>
 <td align="center">$60</td>
 <td align="center"><strong>6.0x</strong></td>
-<td align="left"><code>glm-5.3-flash</code>（多模态）· <code>kimi-k3.1-pro</code> · <code>mimo-v2.6-flash</code> · <code>longcat-2.5</code> · <code>minimax-m3</code> · <code>qwen3.7-plus</code> · <code>hy3</code> · <code>hy4</code> · <code>muse-spark-1.3/1.2</code>（<strong>10 款</strong>）</td>
-<td align="left"><strong>主力密集区</strong>；Muse Spark 注意训练条款与地区限制</td>
+<td align="left"><code>glm-5.3-flash</code> · <code>kimi-k3.1-pro</code> · <code>mimo-v2.6-flash</code> · <code>longcat-2.5</code> · <code>minimax-m3</code> · <code>qwen3.7-plus</code> · <code>hy3</code> · <code>hy4</code> · <code>muse-spark-1.3/1.2</code>（<strong>10 款</strong>）</td>
+<td align="left"><strong>主力密集区</strong>；Muse 注意训练&#x2F;地区</td>
 </tr>
 <tr>
 <td align="center"><strong>$30</strong></td>
 <td align="center">3.0x</td>
-<td align="left"><code>qwen3.8-flash</code> · <code>hy4-preview</code> · <code>gemini-4-argon</code>（<strong>3 款</strong>）</td>
-<td align="left">可用；<code>gemini-4-argon</code> <strong>单价已翻倍至 $4&#x2F;$20</strong></td>
+<td align="left"><code>qwen3.8-flash</code> · <code>hy4-preview</code>（<strong>2 款</strong>）</td>
+<td align="left">可用</td>
 </tr>
 <tr>
 <td align="center"><strong>$20</strong></td>
 <td align="center">2.0x</td>
 <td align="left"><strong><code>minimax-m3.1-flash</code>（1 款）</strong></td>
-<td align="left">原免费档转付费，4x</td>
+<td align="left">512K 输出</td>
 </tr>
 <tr>
 <td align="center">$15</td>
 <td align="center">1.5x</td>
-<td align="left"><code>gpt-6-luna</code> · <code>gpt-5.6-luna</code> · <code>claude-haiku-5-5</code> · <code>kimi-k3</code> · <code>qwen4-max</code> · <code>qwen3.8-max</code> · <code>grok-4.7</code> · <code>deepseek-v4-pro</code> · <code>mimo-v2.6-pro</code> · <code>step-5-preview</code>（<strong>10 款，均 4x</strong>）</td>
-<td align="left">谨慎使用；<code>glm-5.3</code> 评分双高（59.51&#x2F;59.10）可作疑难任务首选</td>
+<td align="left"><code>gpt-6-luna</code> · <code>gpt-5.6-luna</code> · <code>claude-haiku-5-5</code> · <code>kimi-k3</code> · <code>qwen4-max</code> · <code>qwen3.8-max</code> · <code>grok-4.7</code> · <code>deepseek-v4-pro</code> · <code>mimo-v2.6-pro</code> · <code>step-5</code> · <strong><code>glm-5.4</code></strong> · <strong><code>minimax-m4</code></strong> · <strong><code>gemini-4-argon</code></strong>（<strong>13 款，均 4x</strong>）</td>
+<td align="left">谨慎；<code>glm-5.3</code> 仍优先</td>
 </tr>
 <tr>
 <td align="center"><strong>$10</strong></td>
 <td align="center">1.0x</td>
 <td align="left">3 款 decision + 3 款 embedding</td>
-<td align="left"><strong>按量等价，无 Go 折扣</strong>；RAG &#x2F; 结构化决策按需调用</td>
+<td align="left">RAG &#x2F; 结构化决策按需</td>
 </tr>
 <tr>
 <td align="center"><strong>免费</strong></td>
 <td align="center">Unlimited</td>
-<td align="left"><code>beam-free</code>（限地区）· <code>hy4-flash-free</code> · <code>hungerg-free</code> · <code>iceman-contributor-free</code>（训练）· <strong>4 款</strong></td>
-<td align="left">达额度后手动切换；<strong>不自动回落</strong></td>
+<td align="left"><code>beam-contributor</code>（训练&#x2F;限地区）· <code>iceman-contributor-free</code>（训练）· <strong>2 款</strong></td>
+<td align="left">达额度后手动切换</td>
 </tr>
 </tbody></table>
 <h3 id="上下文优先级"><a href="#上下文优先级" class="headerlink" title="上下文优先级"></a>上下文优先级</h3><table>
@@ -1570,27 +1611,27 @@
 <tr>
 <td align="left">大型项目重构</td>
 <td align="center"><strong>1,048,576</strong></td>
-<td align="left"><code>glm-5.3</code>、<code>glm-5.3-flash</code>、<code>qwen4-max</code>、<code>qwen3.8-max</code>、<code>qwen3.8-flash</code>、<code>qwen3.7-plus</code>、<code>hy4</code>、<code>longcat-2.5</code>、<code>minimax-m3</code>、<code>minimax-m3.1-flash</code>、<code>step-5-preview</code>、<code>kimi-k3</code>、<code>kimi-k3.1-pro</code>、<code>mimo-v2.6-flash/pro</code>、<code>gemini-4-argon</code>、<code>muse-spark-1.3/1.2</code>（<strong>1M 级共 18 款</strong>）</td>
+<td align="left"><code>glm-5.3</code>、<code>glm-5.3-flash</code>、<code>glm-5.4</code>、<code>qwen4-max</code>、<code>qwen3.8-max</code>、<code>qwen3.8-flash</code>、<code>qwen3.7-plus</code>、<code>hy4</code>、<code>hy4-flash</code>、<code>longcat-2.5</code>、<code>minimax-m3</code>、<code>minimax-m3.1-flash</code>、<code>minimax-m4</code>、<code>step-5</code>、<code>kimi-k3</code>、<code>kimi-k3.1-pro</code>、<code>mimo-v2.6-flash/pro</code>、<code>gemini-4-argon</code>、<code>muse-spark-1.3/1.2</code>（<strong>23 款</strong>）</td>
 </tr>
 <tr>
 <td align="left">长输出场景</td>
 <td align="center">输出上限 <strong>1,048,576</strong></td>
-<td align="left"><code>kimi-k3</code>、<code>kimi-k3.1-pro</code>（<strong>输出上限 &#x3D; 上下文上限，全目录唯一</strong>）</td>
+<td align="left"><code>kimi-k3</code>、<code>kimi-k3.1-pro</code></td>
 </tr>
 <tr>
 <td align="left">日常开发</td>
 <td align="center"><strong>262,144 &#x2F; 256,000</strong></td>
-<td align="left"><code>hy3</code>（256K）、<code>iceman-contributor-free</code>（262K）</td>
+<td align="left"><code>iceman-contributor-free</code>（262K）、<code>hy3</code>（256K）</td>
 </tr>
 <tr>
 <td align="left">中长上下文</td>
 <td align="center"><strong>500,000</strong></td>
-<td align="left"><code>grok-4.7</code>（双档计价：≤200K 与 &gt;200K）</td>
+<td align="left"><code>grok-4.7</code>（双档计价）</td>
 </tr>
 <tr>
 <td align="left">截图&#x2F;图像理解</td>
 <td align="center">1M</td>
-<td align="left"><code>glm-5.3-flash</code>（多模态）、<code>deepseek-v4.1-flash</code>（视觉理解）、<code>longcat-2.5</code>（图片理解）、<code>mimo-v2.6-flash/pro</code>（多模态）</td>
+<td align="left"><code>glm-5.3-flash</code>、<code>glm-5.4</code>（多模态）、<code>deepseek-v4.1-flash</code>、<code>longcat-2.5</code>、<code>mimo-v2.6-flash/pro</code></td>
 </tr>
 <tr>
 <td align="left">结构化决策</td>
@@ -1600,116 +1641,99 @@
 <tr>
 <td align="left">向量检索</td>
 <td align="center">8K–32K</td>
-<td align="left"><code>text-embedding-3-small</code>（8K）、<code>gemini-embedding-2</code>（8K）、<code>qwen3-embedding-8b</code>（32K）</td>
+<td align="left"><code>text-embedding-3-small</code>、<code>gemini-embedding-2</code>（8K）、<code>qwen3-embedding-8b</code>（32K）</td>
 </tr>
 </tbody></table>
-<blockquote>
-<p><strong>上下文口径已改为 API 实测</strong>：<code>limit.context</code> &#x2F; <code>limit.output</code> 逐模型给出。<strong>输出上限最短的是 embedding &#x2F; decision 模型，文本侧最短为 <code>hy4-preview</code> &#x2F; <code>hy4</code> &#x2F; <code>qwen3.7-plus</code> &#x2F; <code>step-5-preview</code> &#x2F; <code>gemini-4-argon</code> 的 65,536</strong>。</p>
-</blockquote>
 <h2 id="Claude-Code-模式映射"><a href="#Claude-Code-模式映射" class="headerlink" title="Claude Code 模式映射"></a>Claude Code 模式映射</h2><p>Claude Code 采用四层工作流：<strong>Fable → Opus → Sonnet → Haiku</strong></p>
 <h3 id="Fable（总规划）"><a href="#Fable（总规划）" class="headerlink" title="Fable（总规划）"></a>Fable（总规划）</h3><p>职责：总规划 · 长任务执行 · 多 Agent 协调 · 架构设计</p>
 <ul>
 <li><strong>推荐：<code>glm-5.3-flash</code></strong>（1M，6.0x，智能 57.5，多模态）</li>
-<li>备选：<code>glm-5.3</code>（59.51&#x2F;59.10，20.0x）· <code>kimi-k3</code>（智能第一）· <code>kimi-k3.1-pro</code>（6.0x）</li>
-<li><strong><code>glm-5.3-flash</code> 是 <code>glm-5.2</code> 退出后的主力替代位</strong>：1M 上下文 + 6.0x + 多模态，$60 额度可放心使用。</li>
+<li>备选：<code>glm-5.3</code>（59.51&#x2F;59.10，20.0x）· <code>glm-5.4</code>（新旗舰，$15）· <code>kimi-k3</code>（智能第一）</li>
 </ul>
 <h3 id="Opus（深度推理）"><a href="#Opus（深度推理）" class="headerlink" title="Opus（深度推理）"></a>Opus（深度推理）</h3><p>职责：深度推理 · 架构决策 · 疑难分析 · 高级 Debug</p>
 <ul>
 <li><strong>推荐：<code>glm-5.3</code></strong>（59.51&#x2F;59.10 双高，<strong>$200 → 13,200 次&#x2F;月</strong>）</li>
-<li>备选：<code>kimi-k3</code>（智能第一，<strong>490 次&#x2F;月</strong>）· <code>qwen3.8-max</code>（Agentic 第二）· <code>deepseek-v4-pro</code>（53.20）· <code>glm-5.3-flash</code>（57.5，6.0x）</li>
-<li><strong><code>glm-5.3</code> 是唯一「评分 + 性价比」双高项</strong>：Agentic Go 内第一（59.10）、智能 59.51 仅次 <code>kimi-k3</code>，$200 档仍为 20.0x。<code>kimi-k3</code> 智能第一但仅 490 次&#x2F;月，<strong>不适合批量</strong>。</li>
+<li>备选：<code>glm-5.4</code>（新一代旗舰，198 次&#x2F;5h）· <code>kimi-k3</code>（智能第一，490 次&#x2F;月）· <code>qwen3.8-max</code>（Agentic 第二）· <code>minimax-m4</code>（$15）</li>
 </ul>
 <h3 id="Sonnet（主力开发）"><a href="#Sonnet（主力开发）" class="headerlink" title="Sonnet（主力开发）"></a>Sonnet（主力开发）</h3><p>职责：主力开发 · 编写代码 · 修改代码 · 重构 · 测试</p>
 <ul>
-<li><strong>推荐：<code>kimi-k3.1-pro</code></strong>（1M，6.0x，<strong>$2&#x2F;$10 低于 K3</strong>）</li>
-<li>备选：<code>glm-5.3-flash</code> · <code>minimax-m3</code> · <code>qwen3.7-plus</code></li>
-<li><code>kimi-k3.1-pro</code> 的 API 月额度为 $60，是当前 <strong>1M 上下文 + 6.0x + 前沿推理</strong>的最优组合；Kimi K2.7 Code 已自 Go 下架，Zen 侧仍可单独调用。</li>
+<li><strong>推荐：<code>kimi-k3.1-pro</code></strong>（1M，6.0x，588 次&#x2F;5h）</li>
+<li>备选：<code>minimax-m4</code>（1M &#x2F; 262K 输出，$15）· <code>glm-5.3-flash</code> · <code>minimax-m3</code> · <code>qwen3.7-plus</code></li>
 </ul>
 <h3 id="Haiku（快速辅助）"><a href="#Haiku（快速辅助）" class="headerlink" title="Haiku（快速辅助）"></a>Haiku（快速辅助）</h3><p>职责：搜索 · 总结 · 代码浏览 · 日志分析</p>
 <ul>
-<li><strong>推荐：<code>mimo-v2.6-flash</code></strong>（6.0x，1.05M，<strong>150,500 次&#x2F;月</strong>）</li>
-<li>备选：<code>longcat-2.5</code>（6.0x，57,000 次&#x2F;月，图片理解）· <code>glm-5.3-flash</code>（6.0x，多模态）· <code>hy3</code>（6.0x）· <code>claude-haiku-5-5</code>（1.5x）· <code>muse-spark-1.2/1.3</code>（6.0x，<strong>训练条款 + 地区限制</strong>）· <code>hungerg-free</code>（免费）</li>
-<li>截图&#x2F;图像理解用 <code>glm-5.3-flash</code>（多模态）或 <code>deepseek-v4.1-flash</code>（视觉理解）。</li>
+<li><strong>推荐：<code>hy4-flash</code></strong>（<strong>$100，60,700 次&#x2F;5h，1M</strong>）</li>
+<li>备选：<code>mimo-v2.6-flash</code>（$60，30,100 次&#x2F;5h）· <code>longcat-2.5</code>（$60，11,400 次&#x2F;5h，图片理解）· <code>glm-5.3-flash</code>（多模态）· <code>claude-haiku-5-5</code>（$15）</li>
 </ul>
 <h3 id="Claude-Code-最终推荐"><a href="#Claude-Code-最终推荐" class="headerlink" title="Claude Code 最终推荐"></a>Claude Code 最终推荐</h3><blockquote>
-<p><strong>Fable</strong> → <code>glm-5.3-flash</code>（1M，6.0x）｜<strong>Opus</strong> → <code>glm-5.3</code>（1M，20.0x）｜<strong>Sonnet</strong> → <code>kimi-k3.1-pro</code>（1M，6.0x）｜<strong>Haiku</strong> → <code>mimo-v2.6-flash</code>（1.05M，6.0x）</p>
+<p><strong>Fable</strong> → <code>glm-5.3-flash</code>（1M，6.0x）｜<strong>Opus</strong> → <code>glm-5.3</code>（1M，20.0x）｜<strong>Sonnet</strong> → <code>kimi-k3.1-pro</code>（1M，6.0x）｜<strong>Haiku</strong> → <code>hy4-flash</code>（1M，10.0x，60,700 次&#x2F;5h）</p>
 </blockquote>
-<h2 id="oh-my-opencode-slim-Agent-模型配置"><a href="#oh-my-opencode-slim-Agent-模型配置" class="headerlink" title="oh-my-opencode-slim Agent 模型配置"></a>oh-my-opencode-slim Agent 模型配置</h2><p>完整 Agent：Orchestrator · Oracle · Librarian · Explorer · Designer · Fixer · Council</p>
-<h3 id="Orchestrator（编排者）"><a href="#Orchestrator（编排者）" class="headerlink" title="Orchestrator（编排者）"></a>Orchestrator（编排者）</h3><p>职责：总体规划 · Agent 调度 · 工作流控制 · 长链路执行</p>
-<ul>
-<li><strong>推荐：<code>glm-5.3-flash</code></strong> ｜ 备选：<code>kimi-k3</code>（智能第一）· <code>kimi-k3.1-pro</code>（6.0x）· <code>step-5-preview</code></li>
+<h2 id="oh-my-opencode-slim-Agent-模型配置"><a href="#oh-my-opencode-slim-Agent-模型配置" class="headerlink" title="oh-my-opencode-slim Agent 模型配置"></a>oh-my-opencode-slim Agent 模型配置</h2><h3 id="Orchestrator（编排者）"><a href="#Orchestrator（编排者）" class="headerlink" title="Orchestrator（编排者）"></a>Orchestrator（编排者）</h3><ul>
+<li><strong>推荐：<code>glm-5.3-flash</code></strong> ｜ 备选：<code>glm-5.4</code> · <code>kimi-k3</code> · <code>step-5</code></li>
 </ul>
-<h3 id="Oracle（神谕者）"><a href="#Oracle（神谕者）" class="headerlink" title="Oracle（神谕者）"></a>Oracle（神谕者）</h3><p>职责：深度推理 · 架构分析 · 复杂问题决策 · 技术评审</p>
-<ul>
-<li><strong>推荐：<code>glm-5.3</code></strong> ｜ 备选：<code>kimi-k3</code>（智能第一）· <code>qwen3.8-max</code>（Agentic 第二）· <code>deepseek-v4-pro</code> · <code>glm-5.3-flash</code></li>
-<li><code>glm-5.3</code>：智能 59.51 + Agentic 59.10 双高，编码&#x2F;安全专项旗舰；$200 档 13,200 次&#x2F;月。<code>kimi-k3</code> 智能 Go 内第一（59.70）但仅 490 次&#x2F;月。<code>qwen3.8-max</code> Agentic 58.40。</li>
+<h3 id="Oracle（神谕者）"><a href="#Oracle（神谕者）" class="headerlink" title="Oracle（神谕者）"></a>Oracle（神谕者）</h3><ul>
+<li><strong>推荐：<code>glm-5.3</code></strong> ｜ 备选：<code>glm-5.4</code> · <code>kimi-k3</code> · <code>qwen3.8-max</code> · <code>minimax-m4</code></li>
 </ul>
-<h3 id="Librarian（图书管理员）"><a href="#Librarian（图书管理员）" class="headerlink" title="Librarian（图书管理员）"></a>Librarian（图书管理员）</h3><p>职责：文档检索 · MCP 查询 · API 查询 · 知识整理</p>
-<ul>
-<li><strong>推荐：MiMo-V2.6-Flash（6.0x，1.05M）</strong> ｜ 备选：Hy3（6.0x）· GLM-5.3-Flash（1M 上下文）· Claude Haiku 5.5 · MiniMax M3 · LongCat 2.5</li>
+<h3 id="Librarian（图书管理员）"><a href="#Librarian（图书管理员）" class="headerlink" title="Librarian（图书管理员）"></a>Librarian（图书管理员）</h3><ul>
+<li><strong>推荐：<code>hy4-flash</code>（$100，60,700 次&#x2F;5h）</strong> ｜ 备选：<code>mimo-v2.6-flash</code> · <code>glm-5.3-flash</code> · <code>minimax-m3</code></li>
 </ul>
-<h3 id="Explorer（探索者）"><a href="#Explorer（探索者）" class="headerlink" title="Explorer（探索者）"></a>Explorer（探索者）</h3><p>职责：浏览项目 · 搜索代码 · 阅读日志 · 收集信息</p>
-<ul>
-<li><strong>推荐：MiMo-V2.6-Flash</strong> ｜ 备选：Hy3 · GLM-5.3-Flash（1M 上下文）· MiniMax M3 · <code>hungerg-free</code>（免费）</li>
+<h3 id="Explorer（探索者）"><a href="#Explorer（探索者）" class="headerlink" title="Explorer（探索者）"></a>Explorer（探索者）</h3><ul>
+<li><strong>推荐：<code>hy4-flash</code></strong> ｜ 备选：<code>mimo-v2.6-flash</code> · <code>longcat-2.5</code> · <code>glm-5.3-flash</code></li>
 </ul>
-<h3 id="Designer（设计师）"><a href="#Designer（设计师）" class="headerlink" title="Designer（设计师）"></a>Designer（设计师）</h3><p>职责：系统设计 · API 设计 · 数据结构设计 · 前端设计 · 架构草案</p>
-<ul>
-<li><strong>推荐：<code>kimi-k3.1-pro</code></strong> ｜ 备选：<code>glm-5.3-flash</code> · <code>minimax-m3</code></li>
+<h3 id="Designer（设计师）"><a href="#Designer（设计师）" class="headerlink" title="Designer（设计师）"></a>Designer（设计师）</h3><ul>
+<li><strong>推荐：<code>kimi-k3.1-pro</code></strong> ｜ 备选：<code>minimax-m4</code> · <code>glm-5.3-flash</code> · <code>minimax-m3</code></li>
 </ul>
-<h3 id="Fixer（修复者）"><a href="#Fixer（修复者）" class="headerlink" title="Fixer（修复者）"></a>Fixer（修复者）</h3><p>职责：编写代码 · 修复 Bug · 重构 · 编写测试</p>
-<ul>
-<li><strong>推荐：Kimi K3.1 Pro</strong> ｜ 备选：MiniMax M3 · GLM-5.3-Flash</li>
+<h3 id="Fixer（修复者）"><a href="#Fixer（修复者）" class="headerlink" title="Fixer（修复者）"></a>Fixer（修复者）</h3><ul>
+<li><strong>推荐：<code>kimi-k3.1-pro</code></strong> ｜ 备选：<code>minimax-m4</code> · <code>minimax-m3</code> · <code>glm-5.3-flash</code></li>
 </ul>
-<h3 id="Council（评议会）"><a href="#Council（评议会）" class="headerlink" title="Council（评议会）"></a>Council（评议会）</h3><p>职责：多模型投票 · 架构评审 · 风险评估 · 决策仲裁</p>
-<p><strong>质量优先</strong></p>
+<h3 id="Council（评议会）"><a href="#Council（评议会）" class="headerlink" title="Council（评议会）"></a>Council（评议会）</h3><p><strong>质量优先</strong></p>
 <blockquote>
-<p><code>kimi-k3</code> ＋ <code>glm-5.3</code> ＋ <code>kimi-k3.1-pro</code><br>（<code>kimi-k3</code> 智能第一，覆盖最高质量决策；<code>glm-5.3</code> 评分双高；<code>kimi-k3.1-pro</code> 承担日常开发。⚠️ <code>kimi-k3</code> 仅 490 次&#x2F;月，Council 席位不宜高频调用。）</p>
+<p><code>kimi-k3</code> ＋ <code>glm-5.3</code> ＋ <code>kimi-k3.1-pro</code></p>
 </blockquote>
 <p><strong>平衡模式</strong></p>
 <blockquote>
-<p><code>glm-5.3-flash</code> ＋ <code>kimi-k3.1-pro</code> ＋ <code>minimax-m3</code><br>（全部 $60 额度模型，性价比最优。）</p>
+<p><code>glm-5.3-flash</code> ＋ <code>kimi-k3.1-pro</code> ＋ <code>glm-5.4</code></p>
 </blockquote>
 <p><strong>省额度模式</strong></p>
 <blockquote>
-<p>MiMo-V2.6-Flash ＋ Hy3 ＋ GLM-5.3-Flash<br>（全部 $60 额度 + 高请求数模型，MiMo 以 1.05M 上下文优先。）</p>
+<p><code>hy4-flash</code> ＋ <code>mimo-v2.6-flash</code> ＋ <code>glm-5.3-flash</code></p>
 </blockquote>
 <h3 id="oh-my-opencode-slim-最终推荐"><a href="#oh-my-opencode-slim-最终推荐" class="headerlink" title="oh-my-opencode-slim 最终推荐"></a>oh-my-opencode-slim 最终推荐</h3><p><strong>质量优先</strong></p>
 <blockquote>
-<p><strong>Orchestrator</strong> → <code>glm-5.3-flash</code>（1M，6.0x）｜<strong>Oracle</strong> → <code>glm-5.3</code>（1M，20.0x）｜<strong>Librarian</strong> → <code>mimo-v2.6-flash</code>（1.05M，6.0x）｜<strong>Explorer</strong> → <code>mimo-v2.6-flash</code>（1.05M，6.0x）｜<strong>Designer</strong> → <code>kimi-k3.1-pro</code>（1M，6.0x）｜<strong>Fixer</strong> → <code>kimi-k3.1-pro</code>（1M，6.0x）<br><strong>Council</strong>：<code>kimi-k3</code> ＋ <code>glm-5.3</code> ＋ <code>kimi-k3.1-pro</code></p>
+<p><strong>Orchestrator</strong> → <code>glm-5.3-flash</code>｜<strong>Oracle</strong> → <code>glm-5.3</code>｜<strong>Librarian</strong> → <code>hy4-flash</code>｜<strong>Explorer</strong> → <code>hy4-flash</code>｜<strong>Designer</strong> → <code>kimi-k3.1-pro</code>｜<strong>Fixer</strong> → <code>kimi-k3.1-pro</code><br><strong>Council</strong>：<code>kimi-k3</code> ＋ <code>glm-5.3</code> ＋ <code>kimi-k3.1-pro</code></p>
 </blockquote>
 <p><strong>平衡模式</strong></p>
 <blockquote>
-<p><strong>Orchestrator</strong> → <code>glm-5.3-flash</code>（1M，6.0x）｜<strong>Oracle</strong> → <code>glm-5.3</code>（1M，20.0x）｜<strong>Librarian</strong> → <code>mimo-v2.6-flash</code>（1.05M，6.0x）｜<strong>Explorer</strong> → <code>mimo-v2.6-flash</code>（1.05M，6.0x）｜<strong>Designer</strong> → <code>kimi-k3.1-pro</code>（1M，6.0x）｜<strong>Fixer</strong> → <code>kimi-k3.1-pro</code>（1M，6.0x）<br><strong>Council</strong>：<code>glm-5.3-flash</code> ＋ <code>kimi-k3.1-pro</code> ＋ <code>minimax-m3</code></p>
+<p><strong>Orchestrator</strong> → <code>glm-5.3-flash</code>｜<strong>Oracle</strong> → <code>glm-5.3</code>｜<strong>Librarian</strong> → <code>hy4-flash</code>｜<strong>Explorer</strong> → <code>hy4-flash</code>｜<strong>Designer</strong> → <code>minimax-m4</code>｜<strong>Fixer</strong> → <code>minimax-m4</code><br><strong>Council</strong>：<code>glm-5.3-flash</code> ＋ <code>kimi-k3.1-pro</code> ＋ <code>minimax-m3</code></p>
 </blockquote>
-<h2 id="FreeBSD-Linux-Docker-Rust-推荐方案"><a href="#FreeBSD-Linux-Docker-Rust-推荐方案" class="headerlink" title="FreeBSD &#x2F; Linux &#x2F; Docker &#x2F; Rust 推荐方案"></a>FreeBSD &#x2F; Linux &#x2F; Docker &#x2F; Rust 推荐方案</h2><p>适用于：FreeBSD 系统维护 · Linux 运维 · Docker · Kubernetes · Rust 开发 · Go 开发 · 网络设备配置 · 大型项目重构</p>
-<p><strong>推荐：Claude Code</strong></p>
+<h2 id="FreeBSD-Linux-Docker-Rust-推荐方案"><a href="#FreeBSD-Linux-Docker-Rust-推荐方案" class="headerlink" title="FreeBSD &#x2F; Linux &#x2F; Docker &#x2F; Rust 推荐方案"></a>FreeBSD &#x2F; Linux &#x2F; Docker &#x2F; Rust 推荐方案</h2><p><strong>Claude Code</strong></p>
 <blockquote>
-<p><strong>Fable</strong> → <code>glm-5.3-flash</code>（1M，6.0x）｜<strong>Opus</strong> → <code>glm-5.3</code>（1M，20.0x）｜<strong>Sonnet</strong> → <code>kimi-k3.1-pro</code>（1M，6.0x）｜<strong>Haiku</strong> → <code>mimo-v2.6-flash</code>（1.05M，6.0x）</p>
+<p><strong>Fable</strong> → <code>glm-5.3-flash</code>｜<strong>Opus</strong> → <code>glm-5.3</code>｜<strong>Sonnet</strong> → <code>kimi-k3.1-pro</code>｜<strong>Haiku</strong> → <code>hy4-flash</code></p>
 </blockquote>
 <p><strong>oh-my-opencode-slim</strong></p>
 <blockquote>
-<p><strong>Orchestrator</strong> → <code>glm-5.3-flash</code>（1M，6.0x）｜<strong>Oracle</strong> → <code>glm-5.3</code>（1M，20.0x）｜<strong>Librarian</strong> → <code>mimo-v2.6-flash</code>（1.05M，6.0x）｜<strong>Explorer</strong> → <code>mimo-v2.6-flash</code>（1.05M，6.0x）｜<strong>Designer</strong> → <code>kimi-k3.1-pro</code>（1M，6.0x）｜<strong>Fixer</strong> → <code>kimi-k3.1-pro</code>（1M，6.0x）<br><strong>Council</strong>：<code>kimi-k3</code> ＋ <code>glm-5.3</code> ＋ <code>kimi-k3.1-pro</code></p>
+<p><strong>Orchestrator</strong> → <code>glm-5.3-flash</code>｜<strong>Oracle</strong> → <code>glm-5.3</code>｜<strong>Librarian</strong> → <code>hy4-flash</code>｜<strong>Explorer</strong> → <code>hy4-flash</code>｜<strong>Designer</strong> → <code>kimi-k3.1-pro</code>｜<strong>Fixer</strong> → <code>kimi-k3.1-pro</code><br><strong>Council</strong>：<code>kimi-k3</code> ＋ <code>glm-5.3</code> ＋ <code>kimi-k3.1-pro</code></p>
 </blockquote>
 <h2 id="使用原则"><a href="#使用原则" class="headerlink" title="使用原则"></a>使用原则</h2><ul>
-<li><strong>70% 日常开发</strong>：<code>kimi-k3.1-pro</code>（6.0x，$60，1M）；复杂任务切 <code>glm-5.3-flash</code>（6.0x，多模态 + 1M）</li>
-<li><strong>15% 架构设计与推理</strong>：<code>glm-5.3-flash</code>（智能 57.5，6.0x，1M）；评分第一梯队（<code>glm-5.3</code>、<code>kimi-k3</code>）留作关键决策</li>
-<li><strong>10% 搜索与日志分析</strong>：<strong>MiMo-V2.6-Flash（6.0x，1.05M）</strong> &#x2F; <strong>GLM-5.3-Flash（6.0x，多模态，1M）</strong> &#x2F; Hy3（6.0x）&#x2F; LongCat 2.5（6.0x，图片理解）&#x2F; Claude Haiku 5.5（1.5x，低价快速）；免费补充用 <code>hungerg-free</code></li>
-<li><strong>5% 疑难问题（谨慎使用）</strong>：Kimi K3（智能最高）&#x2F; <strong>GLM-5.3（Agentic 第一、编码&#x2F;安全专项）</strong> &#x2F; DeepSeek V4 Pro（53.20，$15）<ul>
-<li>$15 档模型性价比 1.5x，仅在 <code>glm-5.3-flash</code> &#x2F; <code>kimi-k3.1-pro</code> 无法解决时使用。<strong>DeepSeek 双雄注意错峰</strong>：工作日 UTC 01:00–04:00 与 06:00–10:00（北京 9:00–12:00、14:00–18:00）单价 ×2；<strong>周末全天按空闲价</strong>。</li>
+<li><strong>70% 日常开发</strong>：<code>kimi-k3.1-pro</code>（6.0x，$60，1M）&#x2F; <code>minimax-m4</code>（1.5x，$15，262K 输出）；复杂任务切 <code>glm-5.3-flash</code></li>
+<li><strong>15% 架构设计与推理</strong>：<code>glm-5.3-flash</code>（57.5，6.0x）；<code>glm-5.3</code>（59.51&#x2F;59.10）&#x2F; <code>glm-5.4</code> 留作关键决策</li>
+<li><strong>10% 搜索与日志分析</strong>：<code>hy4-flash</code>（$100，60,700 次&#x2F;5h）&#x2F; <code>mimo-v2.6-flash</code>（$60）&#x2F; <code>longcat-2.5</code>（图片理解）&#x2F; <code>claude-haiku-5-5</code></li>
+<li><strong>5% 疑难问题（谨慎）</strong>：<code>kimi-k3</code>（490 次&#x2F;月）&#x2F; <code>glm-5.3</code>（Agentic 第一）&#x2F; <code>qwen3.8-max</code><ul>
+<li><strong>DeepSeek 注意错峰</strong>：工作日 UTC 01:00–04:00、06:00–10:00 单价 ×2；<strong>周末全天空闲价</strong>。</li>
 </ul>
 </li>
-<li><strong>结构化决策 &#x2F; 向量检索</strong>：decision 与 embedding 模型按量等价（$10 档），不需 coding agent 会话头，适合 RAG &#x2F; memory provider &#x2F; 脚本直接调用。</li>
+<li><strong>结构化决策 &#x2F; 向量检索</strong>：decision &#x2F; embedding 按量等价（$10 档），无需会话头。</li>
 </ul>
 <h2 id="最终结论"><a href="#最终结论" class="headerlink" title="最终结论"></a>最终结论</h2><p><strong>Claude Code</strong></p>
 <blockquote>
-<p><strong>Fable</strong> → <code>glm-5.3-flash</code>（1M，6.0x）｜<strong>Opus</strong> → <code>glm-5.3</code>（1M，20.0x）｜<strong>Sonnet</strong> → <code>kimi-k3.1-pro</code>（1M，6.0x）｜<strong>Haiku</strong> → <code>mimo-v2.6-flash</code>（1.05M，6.0x）</p>
+<p><strong>Fable</strong> → <code>glm-5.3-flash</code>｜<strong>Opus</strong> → <code>glm-5.3</code>｜<strong>Sonnet</strong> → <code>kimi-k3.1-pro</code>｜<strong>Haiku</strong> → <code>hy4-flash</code></p>
 </blockquote>
 <p><strong>oh-my-opencode-slim</strong></p>
 <blockquote>
-<p><strong>Orchestrator</strong> → <code>glm-5.3-flash</code>（1M，6.0x）｜<strong>Oracle</strong> → <code>glm-5.3</code>（1M，20.0x）｜<strong>Librarian</strong> → <code>mimo-v2.6-flash</code>（1.05M，6.0x）｜<strong>Explorer</strong> → <code>mimo-v2.6-flash</code>（1.05M，6.0x）｜<strong>Designer</strong> → <code>kimi-k3.1-pro</code>（1M，6.0x）｜<strong>Fixer</strong> → <code>kimi-k3.1-pro</code>（1M，6.0x）<br><strong>Council</strong>：<code>kimi-k3</code> ＋ <code>glm-5.3</code> ＋ <code>kimi-k3.1-pro</code></p>
+<p><strong>Orchestrator</strong> → <code>glm-5.3-flash</code>｜<strong>Oracle</strong> → <code>glm-5.3</code>｜<strong>Librarian</strong> → <code>hy4-flash</code>｜<strong>Explorer</strong> → <code>hy4-flash</code>｜<strong>Designer</strong> → <code>kimi-k3.1-pro</code>｜<strong>Fixer</strong> → <code>kimi-k3.1-pro</code><br><strong>Council</strong>：<code>kimi-k3</code> ＋ <code>glm-5.3</code> ＋ <code>kimi-k3.1-pro</code></p>
 </blockquote>
 <h2 id="Command-Code-GOAT-套餐（竞品参考）"><a href="#Command-Code-GOAT-套餐（竞品参考）" class="headerlink" title="Command Code GOAT 套餐（竞品参考）"></a>Command Code GOAT 套餐（竞品参考）</h2><blockquote>
-<p>竞品逐模型对比详见 <a href="/model-intel/ai-subscription-tiers/">$10 &#x2F; $20 档订阅横向对比</a>。以下为用 GOAT 跑 Claude Code &#x2F; oh-my-opencode-slim 的速查。</p>
+<p>竞品逐模型对比详见 <a href="/model-intel/ai-subscription-tiers/">$10 &#x2F; $20 档订阅横向对比</a>。</p>
 </blockquote>
 <h3 id="套餐与额度"><a href="#套餐与额度" class="headerlink" title="套餐与额度"></a>套餐与额度</h3><table>
 <thead>
@@ -1731,36 +1755,36 @@
 </tr>
 <tr>
 <td>每周限额</td>
-<td><strong>逐模型 50%</strong>（$15 → $7.5；$200 → $100）</td>
+<td><strong>逐模型 50%</strong></td>
 <td><strong>Up to $50</strong></td>
 </tr>
 <tr>
 <td>每月限额</td>
-<td><strong>按模型分档 $15 &#x2F; $20 &#x2F; $30 &#x2F; $60 &#x2F; $100 &#x2F; $200</strong>（+ 6 款 $10 decision&#x2F;embedding + 4 款免费）</td>
+<td><strong>文本 6 档 $15 &#x2F; $20 &#x2F; $30 &#x2F; $60 &#x2F; $100 &#x2F; $200</strong>（+ 6 款 $10 decision&#x2F;embedding + 2 款免费）</td>
 <td><strong>按模型分档 $10 ~ $100</strong>（套餐级 Up to $100）</td>
 </tr>
 <tr>
 <td>模型数</td>
-<td><strong>30 款文本 + 6 款 decision&#x2F;embedding &#x3D; 36 ID</strong>（API 实测）</td>
-<td><strong>GOAT 76 款</strong>（All plans 107；<strong>网关 API 105 &#x3D; CLI 1.93.5 目录 105</strong>；Deals 3 &#x2F; Free 2）</td>
+<td><strong>31 款文本 + 6 款 decision&#x2F;embedding &#x3D; 37 ID</strong></td>
+<td><strong>GOAT 82 款</strong>（All plans 113；<strong>网关 API 111 &#x2F; CLI 1.94.0 目录 107</strong>；Deals 4 &#x2F; Free 3）</td>
 </tr>
 <tr>
 <td>免费模型</td>
-<td>无内置（达限额后<strong>不自动回落</strong>，需手动切换 Zen <code>-free</code> 独立端点：<strong>10 款 + Big Pickle</strong>）</td>
-<td><strong>在线 2 款</strong>：<code>recursive/flint-v1.0:free</code>（262K）、<code>stealth/glyph-cluster:free</code>（<strong>每日 1,000 请求上限</strong>）</td>
+<td>无内置（不自动回落；Zen <code>-free</code> 11 款 + Big Pickle）</td>
+<td><strong>3 款</strong>：<code>flint-v1.1:free</code>、<code>beam-contributor:free</code>、<code>glyph-cluster:free</code>（各 1,000 次&#x2F;日）</td>
 </tr>
 <tr>
 <td>套餐档位</td>
-<td><strong>Go $10</strong>（Go 生态内 Teams $20·成员 &#x2F; Plus $40 属升档选项）</td>
-<td><strong>Go $1（credits $10；5h $2 &#x2F; 周 $5）&#x2F; GOAT $10（Up to $100）&#x2F; Pro $20（Up to $110）&#x2F; Provider $15 PAYG &#x2F; Max 10× $100（$150）&#x2F; Max 20× $200（$300）&#x2F; Team Pro $40 &#x2F; Enterprise $5,000+</strong></td>
+<td><strong>Go $10</strong>（Teams $20·成员 &#x2F; Plus $40）</td>
+<td><strong>Go $1 &#x2F; GOAT $10 &#x2F; Pro $20 &#x2F; Provider $15 &#x2F; Max 10× $100 &#x2F; Max 20× $200 &#x2F; Team Pro $40 &#x2F; Enterprise $5,000+</strong></td>
 </tr>
 <tr>
 <td>独占模型</td>
-<td><strong>无</strong>（Go 侧 API 36 ID，含 decision&#x2F;embedding）</td>
-<td><strong>GLM-5.3 FlashX</strong>、<strong>Qwen 3.8 Omni Flash</strong>、GPT-5.6 Sol &#x2F; Terra、Gemini 3.6&#x2F;3.7&#x2F;3.8 Flash、DS V4 Flash Fast &#x2F; V4.1 Flash Fast &#x2F; Ultrafast、<strong>Step 3.5 &#x2F; 3.7 Flash</strong>、<strong>GLM-5.2 Fast</strong>、<strong>Claude Haiku 4.5</strong>、Inkling &#x2F; Inkling Small &#x2F; <strong>Inkling 2 Mini</strong>、Fugu Ultra、Muse Wonder 1.0、<strong>Ornith 1.5 122B</strong>、<strong>Jev</strong> 等（Go 未上架）</td>
+<td><strong>无</strong>（含 decision&#x2F;embedding）</td>
+<td><strong>GLM-5.4 &#x2F; MiniMax M4 &#x2F; Ergo 1.0 &#x2F; SubQ Savant 1.4 &#x2F; Inkling 2 Small &#x2F; GLM-5.3 FlashX &#x2F; Qwen 3.8 Omni Flash &#x2F; Qwen 3.8 Max Prime &#x2F; DS V4 Flash Fast &#x2F; V4.1 Flash Fast &#x2F; Step 3.x Flash &#x2F; Jev</strong> 等</td>
 </tr>
 </tbody></table>
-<h3 id="两平台额度取向（谁更慷慨）"><a href="#两平台额度取向（谁更慷慨）" class="headerlink" title="两平台额度取向（谁更慷慨）"></a>两平台额度取向（谁更慷慨）</h3><table>
+<h3 id="两平台额度取向"><a href="#两平台额度取向" class="headerlink" title="两平台额度取向"></a>两平台额度取向</h3><table>
 <thead>
 <tr>
 <th>方向</th>
@@ -1769,26 +1793,25 @@
 </thead>
 <tbody><tr>
 <td><strong>GOAT 更大方</strong></td>
-<td>GLM-5.3 Flash（$100 vs Go $60）、Hy3（$70 vs $60）、DS V4 Flash Fast（$20）&#x2F; V4.1 Flash Fast（$60）（Go 未上架）</td>
+<td>GLM-5.3 Flash（$100 vs Go $60）、Hy3（$70 vs $60）、$15 档统一 $20（Kimi K3 &#x2F; Grok &#x2F; DS V4 Pro &#x2F; GPT-5.6&#x2F;6 Luna &#x2F; Claude Haiku 5.5 &#x2F; MiMo Pro &#x2F; Step 5）</td>
 </tr>
 <tr>
 <td><strong>Go 更大方</strong></td>
-<td><strong>GLM-5.3（$200 vs GOAT $70，2.86 倍）</strong>、<strong>Kimi K3.1 Pro（$60 vs $20，3 倍）</strong>、Muse Spark Contributor（$60 vs $20）、Qwen3.7 Plus（$60 vs $33）、Hy4（$60 vs $20）、Hy4 Preview（$30 vs $20）、MiMo V2.6 Flash（$60 vs $20）、MiMo V2.6 Pro（$15 vs $20 — GOAT 略高）</td>
+<td><strong>GLM-5.3（$200 vs $70）</strong>、<strong>Kimi K3.1 Pro（$60 vs $20）</strong>、<strong>Hy4 Flash（$100 vs $15）</strong>、Muse Contributor（$60 vs $20）、Hy4（$60 vs $20）、Qwen3.7 Plus（$60 vs $33）、MiMo V2.6 Flash（$60 vs $20）</td>
 </tr>
 <tr>
 <td><strong>持平</strong></td>
-<td><strong>DeepSeek V4.1 Flash</strong>：GOAT <strong>$100</strong> &#x2F; Go <strong>$100</strong>；<strong>MiniMax M3.1 Flash</strong>：两侧 $20（Kimi K2.7 Code 已自 Go 下架，仅 GOAT 保留 $60）</td>
+<td>DeepSeek V4.1 Flash（$100）、MiniMax M3.1 Flash（$20）</td>
 </tr>
 </tbody></table>
 <h3 id="GOAT-特色功能"><a href="#GOAT-特色功能" class="headerlink" title="GOAT 特色功能"></a>GOAT 特色功能</h3><ul>
-<li><strong>思考强度调节</strong>：内置 <code>/effort [level]</code> + 全局 <code>effort</code> &#x2F; 逐模型 <code>reasoningEffort</code>（low→max，<strong>按模型支持</strong>）。</li>
-<li><strong>Provider API</strong>：OpenAI <code>/v1/chat/completions</code> + Anthropic <code>/v1/messages</code> + <strong>OpenAI Responses（自 CLI v1.55.0 起）</strong>——<strong>与 OpenCode Go 的 API 能力已对齐</strong>。<strong>除 Command Code Go 计划外全部计划有 API 访问</strong>；模型命名 <code>provider/model-slug</code>；流式 usage 自动回传；错误码含 403 <code>upgrade_required</code> 与 422 <code>cmd_zdr_no_providers</code>。</li>
-<li><strong>Deals（<code>/docs/resources/pricing-limits</code>，8 条）</strong>：提额 6 条（<code>deepseek-v4.1-flash</code>、<code>glm-5.3-flash</code>、<code>ling-3.1-flash</code>、<code>ling-3.1-flash-1019</code>、<code>glm-5.3</code>、<code>minimax-m3</code> 2× usage）+ 免费 2 条（<code>glyph-cluster:free</code>、<code>flint-v1.0:free</code>，各 1,000 次&#x2F;日）。</li>
-<li><strong>地理限制</strong>：<strong>GPT-5.6 Luna（OpenAI）与 Gemini 3.7 &#x2F; 3.8 Flash（Google）在中国大陆不可用</strong>。</li>
-<li><strong>⚠️ 额度是”共享单池”</strong>：低额度模型按比例消耗更多 credits，<strong>不可把各模型额度简单相加</strong>；滚动窗口按套餐级额度同比切分。</li>
-<li><strong>开源仍未兑现</strong>（页面口径 “later this month”）。</li>
+<li><strong>思考强度调节</strong>：<code>/effort [level]</code> + 全局 <code>effort</code> &#x2F; 逐模型 <code>reasoningEffort</code>。</li>
+<li><strong>Provider API</strong>：Chat Completions + Responses + Messages；模型命名 <code>provider/model-slug</code>；403 <code>upgrade_required</code> &#x2F; 422 <code>cmd_zdr_no_providers</code>。</li>
+<li><strong>Deals（4 条徽章，Pricing &amp; Limits 实列 9 条）</strong>：提额 6 条（<code>deepseek-v4.1-flash</code>、<code>glm-5.3-flash</code>、<code>ling-3.1-flash</code>、<code>ling-3.1-flash-1019</code>、<code>glm-5.3</code>、<code>minimax-m3</code> 2×）+ 免费 3 条（<code>glyph-cluster:free</code>、<code>flint-v1.1:free</code>、<code>beam-contributor:free</code>）。</li>
+<li><strong>地理限制</strong>：GPT-5.6 Luna、Gemini 3.7 &#x2F; 3.8 Flash 在中国大陆不可用。</li>
+<li><strong>额度共享单池</strong>，逐模型额度不可相加。</li>
 </ul>
-<h3 id="用-GOAT-模型替代-Go-角色（Claude-Code-四层）"><a href="#用-GOAT-模型替代-Go-角色（Claude-Code-四层）" class="headerlink" title="用 GOAT 模型替代 Go 角色（Claude Code 四层）"></a>用 GOAT 模型替代 Go 角色（Claude Code 四层）</h3><table>
+<h3 id="用-GOAT-模型替代-Go-角色"><a href="#用-GOAT-模型替代-Go-角色" class="headerlink" title="用 GOAT 模型替代 Go 角色"></a>用 GOAT 模型替代 Go 角色</h3><table>
 <thead>
 <tr>
 <th>层</th>
@@ -1797,32 +1820,32 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Fable（总规划）</td>
-<td><strong><code>glm-5.3-flash</code>（$60）</strong></td>
-<td><strong>GPT-5.6 Sol</strong>（$20，60.9）或 GLM-5.2（GOAT $70）</td>
+<td>Fable</td>
+<td><code>glm-5.3-flash</code>（$60）</td>
+<td>GPT-5.6 Sol（$20）或 GLM-5.4（$15）</td>
 </tr>
 <tr>
-<td>Opus（深度推理）</td>
-<td><strong><code>glm-5.3</code>（$200）</strong></td>
-<td><strong>GPT-5.6 Sol</strong> &#x2F; Grok 4.7（$20）</td>
+<td>Opus</td>
+<td><code>glm-5.3</code>（$200）</td>
+<td>GPT-5.6 Sol &#x2F; Grok 4.7</td>
 </tr>
 <tr>
-<td>Sonnet（主力开发）</td>
-<td><strong><code>kimi-k3.1-pro</code>（$60）</strong></td>
-<td><strong>Kimi K3.1 Pro</strong>（GOAT $20）或 Kimi K2.7 Code（$60）</td>
+<td>Sonnet</td>
+<td><code>kimi-k3.1-pro</code>（$60）</td>
+<td>Kimi K3.1 Pro（$20）或 GLM-5.4</td>
 </tr>
 <tr>
-<td>Haiku（快速辅助）</td>
-<td>MiMo-V2.6-Flash（$60）</td>
-<td><strong>DeepSeek V4 Flash</strong>（$60）或 <strong>GLM-5.3-Flash</strong>（$100，多模态）</td>
+<td>Haiku</td>
+<td><code>hy4-flash</code>（$100）</td>
+<td>Tencent Hy4 Flash（$15）或 DeepSeek V4 Flash（$60）</td>
 </tr>
 </tbody></table>
 <h3 id="一句话建议"><a href="#一句话建议" class="headerlink" title="一句话建议"></a>一句话建议</h3><blockquote>
-<p>需要<strong>国产模型大额度</strong>（MiMo-V2.6-Flash &#x2F; Muse Spark &#x2F; GLM-5.3 &#x2F; Kimi K3.1 Pro）留 Go；需要<strong>新旗舰开放度 + 高额 GLM-5.3-Flash &#x2F; DeepSeek</strong> 或 <strong>GOAT 的独占模型</strong>选 GOAT。</p>
+<p>需要<strong>国产大额度</strong>（Hy4 Flash &#x2F; GLM-5.3 &#x2F; Kimi K3.1 Pro &#x2F; Muse）留 Go；需要<strong>新旗舰开放度 + 独占模型</strong>（GLM-5.4 &#x2F; MiniMax M4 &#x2F; Ergo &#x2F; SubQ &#x2F; Inkling 2 Small）选 GOAT。</p>
 </blockquote>
 <hr>
 <blockquote>
-<p><strong>附注</strong>：Go 使用限制为 <strong>月度美元上限 + 比例窗口</strong>（5h &#x3D; 20%、周 &#x3D; 50%、月 &#x3D; 100%），文本模型按 <strong>$15 &#x2F; $20 &#x2F; $30 &#x2F; $60 &#x2F; $100 &#x2F; $200</strong> 分档，decision &#x2F; embedding 为 <strong>$10</strong>（Plus $40 &#x2F; Teams $15）；<strong>Plus 放大 2x &#x2F; 3x &#x2F; 4x，上限 4x</strong>；<strong>Teams 恒为 Go + $5</strong>。调用量排名数据更新至 <strong>2026-11-30</strong>（完整榜见 <a href="/model-intel/opencode-model-usage-ranking/">OpenCode 模型调用量排名</a>）；详细价格数据见 <a href="/model-intel/opencode-go-pricing-comparison/">OpenCode Go 定价与性价比测算</a> 与 <a href="/model-intel/china-llm-api-vs-openrouter-pricing/">国产大模型官方 API vs OpenRouter 价格对比</a>；行业动态见 <a href="/model-intel/ai-weekly-roundup/">AI 大模型一周汇总</a>；竞品逐模型额度对比见 <a href="/model-intel/ai-subscription-tiers/">$10 &#x2F; $20 档订阅横向对比</a>。</p>
+<p><strong>附注</strong>：Go 文本 6 档 <strong>$15 &#x2F; $20 &#x2F; $30 &#x2F; $60 &#x2F; $100 &#x2F; $200</strong>，decision &#x2F; embedding <strong>$10</strong>（Plus $40 &#x2F; Teams $15）；<strong>Plus 放大 2x &#x2F; 3x &#x2F; 4x，上限 4x</strong>；<strong>Teams &#x3D; Go + $5</strong>。数据更新至 <strong>2026-12-05</strong>；完整榜见 <a href="/model-intel/opencode-model-usage-ranking/">OpenCode 模型调用量排名</a>；价格见 <a href="/model-intel/opencode-go-pricing-comparison/">OpenCode Go 定价与性价比测算</a> 与 <a href="/model-intel/china-llm-api-vs-openrouter-pricing/">国产大模型官方 API vs OpenRouter 价格对比</a>；行业动态见 <a href="/model-intel/ai-weekly-roundup/">AI 大模型一周汇总</a>；竞品对比见 <a href="/model-intel/ai-subscription-tiers/">$10 &#x2F; $20 档订阅横向对比</a>。</p>
 </blockquote>
 
       </div>
