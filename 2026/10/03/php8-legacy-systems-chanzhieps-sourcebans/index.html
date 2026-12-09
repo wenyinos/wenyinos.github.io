@@ -162,7 +162,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E4%B8%83%E3%80%81%E9%99%84%E4%BA%8C%EF%BC%9AchanzhiEPS-%E7%9A%84-PHP-8-4-%E7%A7%BB%E6%A4%8D"><span class="nav-number">1.</span> <span class="nav-text">十七、附二：chanzhiEPS 的 PHP 8.4+ 移植</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%9B%9B%EF%BC%9ASourceBans-%E7%9A%84%E4%B8%A4%E4%B8%AA%E7%A9%BA%E5%80%BC%E4%B8%8E-ID-%E8%AF%AD%E4%B9%89%E5%9D%91"><span class="nav-number">2.</span> <span class="nav-text">附四：SourceBans++ 的两个空值与 ID 语义坑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E4%BA%94%EF%BC%9Aranzhi-%E6%8D%A2%E5%89%8D%E7%AB%AF%E5%BC%95%E6%93%8E%EF%BC%9A%E4%B8%A4%E6%AC%A1%E5%B0%9D%E8%AF%95%E4%B8%8E%E4%B8%80%E6%AC%A1%E5%BD%BB%E5%BA%95%E5%9B%9E%E6%BB%9A"><span class="nav-number">3.</span> <span class="nav-text">附五：ranzhi 换前端引擎：两次尝试与一次彻底回滚</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">4.</span> <span class="nav-text">总结</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E4%B8%83%E3%80%81%E9%99%84%E4%BA%8C%EF%BC%9AchanzhiEPS-%E7%9A%84-PHP-8-4-%E7%A7%BB%E6%A4%8D"><span class="nav-number">1.</span> <span class="nav-text">十七、附二：chanzhiEPS 的 PHP 8.4+ 移植</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%9B%9B%EF%BC%9ASourceBans-%E7%9A%84%E4%B8%A4%E4%B8%AA%E7%A9%BA%E5%80%BC%E4%B8%8E-ID-%E8%AF%AD%E4%B9%89%E5%9D%91"><span class="nav-number">2.</span> <span class="nav-text">附四：SourceBans++ 的两个空值与 ID 语义坑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E4%BA%94%EF%BC%9Aranzhi-%E6%8D%A2%E5%89%8D%E7%AB%AF%E5%BC%95%E6%93%8E%EF%BC%9A%E4%B8%A4%E6%AC%A1%E5%B0%9D%E8%AF%95%E4%B8%8E%E4%B8%80%E6%AC%A1%E5%BD%BB%E5%BA%95%E5%9B%9E%E6%BB%9A"><span class="nav-number">3.</span> <span class="nav-text">附五：ranzhi 换前端引擎：两次尝试与一次彻底回滚</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%85%AD%EF%BC%9Aranzhi-v4-2-2%E2%80%94%E2%80%94119-%E6%9D%A1%E5%AE%A1%E6%9F%A5%E6%8A%A5%E5%91%8A%E7%9A%84%E6%A0%B8%E5%AE%9E%E4%B8%8E%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA"><span class="nav-number">4.</span> <span class="nav-text">附六：ranzhi v4.2.2——119 条审查报告的核实与安全加固</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">5.</span> <span class="nav-text">总结</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -177,18 +177,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">65</span>
+          <span class="site-state-item-count">66</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">8</span>
+        <span class="site-state-item-count">9</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">194</span>
+        <span class="site-state-item-count">197</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -313,6 +313,15 @@
 <li><strong>回滚要做完整</strong>：代码回滚不等于回滚完。数据库结构、测试数据和分支都要一起回，否则「看起来回滚了」下次还会踩同一坑。</li>
 </ul>
 <p>具体的坑也留几条：源码包无 <code>.git</code> 会让构建脚本的 <code>git rev-parse HEAD</code> 失败，临时 <code>git init</code> 可解；<code>css::import</code> 只拼 <code>?v=4.2.1</code>，CSS 改动永远命中旧缓存，要改导入函数识别已有 query；<code>.row</code> 负 margin + <code>.page-content</code> padding 会造成全站横向溢出 30px；表单转换器只认精确 <code>table-form</code> 类名，带 <code>w-p60</code> 的 57~60 个文件全被漏掉——批量转换要按「匹配到就转、匹配不上要报数」做，不能静默跳过。</p>
+<h2 id="附六：ranzhi-v4-2-2——119-条审查报告的核实与安全加固"><a href="#附六：ranzhi-v4-2-2——119-条审查报告的核实与安全加固" class="headerlink" title="附六：ranzhi v4.2.2——119 条审查报告的核实与安全加固"></a>附六：ranzhi v4.2.2——119 条审查报告的核实与安全加固</h2><p>一份 119 条问题的代码审查报告摆在面前，第一件事是核实哪些是真的。</p>
+<p><strong>先证伪。</strong> R1 说 <code>commonModel::tidyMOney()</code> 拼写错、订单页必然 500，实测是误报：<code>app/sys/common/model.php:1375</code> 是 <code>tidyMoney</code>，PHP 方法名不区分大小写，<code>tidyMOney()</code> 能正常调用。R2「订单被插入两次」也要按实际执行路径复核。报告里的「严重」项先抽验代码，能省掉一批白干。</p>
+<p><strong>A+B 档完整修复</strong>：<code>cash/trade/control.php</code> 的 <code>$i + 1;</code> 改 <code>$i++;</code>（fee 不再覆盖主记录）；crm 三处导出的 <code>nextDate</code> 不再错拷 <code>contactedDate</code>；invoice 税额改服务端按 <code>amount × taxRate / 100</code> 重算、用户提交的 <code>taxAmount</code> 忽略；注入修复；随后把认证、CSRF、SSO、XSS、权限、安装器这些剩余项全部处理。</p>
+<p><strong>v4.2.2 发布</strong>：数据库变更只写进安装脚本 <code>db/ranzhi.sql</code>（InnoDB、索引、password 字段，含存量库 ALTER SQL），没有部署 SQL 就不该凭空写升级脚本。三个提交拆分：<code>6833754</code> 全 Web 安装 + InnoDB schema、<code>b33c096</code> 安全加固与运行修复、<code>4362883</code> 版本与文档；tag <code>v4.2.2</code>。</p>
+<p>两个具体的坑：</p>
+<ul>
+<li><strong>安装器的表名前缀替换会误伤索引名</strong>：给 <code>cash_trade</code> 加的索引名 <code>type_date</code> 带下划线，被安装器「表名前缀替换」正则当成表名替换，建表在第 28 张失败。正则只该匹配 <code>CREATE/DROP TABLE</code> 后面的表名，不能扫所有标识符；</li>
+<li><strong>PHP 语法验证走 podman php8.5 镜像</strong>，本机没有 PHP CLI；CSRF&#x2F;password_hash&#x2F;系统性 XSS 属于 C 档，要么整体做要么明确不做，别做一半。</li>
+</ul>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>这两个案例和 Discuz、Delphi 的坑高度重合，但有两件事更突出：</p>
 <ul>
 <li><strong>改老系统之前先核对文档</strong>——chanzhiEPS 的旧文档有 8 处事实错误，按文档直接动手会白干半天；</li>

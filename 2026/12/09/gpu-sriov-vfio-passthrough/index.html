@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#4a2c82" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2d2140" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon/wenyin-logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/icon/favicon.ico">
+  <link rel="mask-icon" href="/images/icon/wenyin-logo.png" color="#4a2c82">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="想在 Fedora 的 KVM 里直通集成显卡，查了一圈资料才发现核显其实支持 SR-IOV：一个物理功能（PF）可以切出多个虚拟功能（VF），分给不同虚拟机。但系统自带的 i915 驱动没把这个能力开出来。 这篇记录一次完整的验证过程：从硬件能力探测、换驱动、改启动参数，到确认 VF 能创建，最后按承诺完整回滚。全程不创建虚拟机，只验证能力。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="集显也能 SR-IOV：i915-sriov-dkms 的完整验证与回滚">
+<meta property="og:url" content="https://wiki.wenyinos.com/2026/12/09/gpu-sriov-vfio-passthrough/index.html">
+<meta property="og:site_name" content="玟茵开源社区知识库">
+<meta property="og:description" content="想在 Fedora 的 KVM 里直通集成显卡，查了一圈资料才发现核显其实支持 SR-IOV：一个物理功能（PF）可以切出多个虚拟功能（VF），分给不同虚拟机。但系统自带的 i915 驱动没把这个能力开出来。 这篇记录一次完整的验证过程：从硬件能力探测、换驱动、改启动参数，到确认 VF 能创建，最后按承诺完整回滚。全程不创建虚拟机，只验证能力。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-08T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-08T16:00:00.000Z">
+<meta property="article:author" content="WenYin Open Source Community">
+<meta property="article:tag" content="fedora">
+<meta property="article:tag" content="i915">
+<meta property="article:tag" content="kvm">
+<meta property="article:tag" content="sriov">
+<meta property="article:tag" content="vfio">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://wiki.wenyinos.com/2026/12/09/gpu-sriov-vfio-passthrough/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://wiki.wenyinos.com/2026/12/09/gpu-sriov-vfio-passthrough/","path":"2026/12/09/gpu-sriov-vfio-passthrough/","title":"集显也能 SR-IOV：i915-sriov-dkms 的完整验证与回滚"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>集显也能 SR-IOV：i915-sriov-dkms 的完整验证与回滚 | 玟茵开源社区知识库</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">玟茵开源社区知识库</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">WenYin Open Source Wiki</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-模型情报"><a href="/model-intel/" rel="section"><i class="fa fa-flask fa-fw"></i>模型情报</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-投稿"><a href="/submission/" rel="section"><i class="fa fa-paper-plane fa-fw"></i>投稿</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E6%9F%A5%E7%A1%AC%E4%BB%B6%EF%BC%9A7-%E4%B8%AA-VF-%E6%98%AF%E7%9C%9F%E5%AE%9E%E5%AD%98%E5%9C%A8%E7%9A%84"><span class="nav-number">1.</span> <span class="nav-text">一、先查硬件：7 个 VF 是真实存在的</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E9%A9%B1%E5%8A%A8%E4%B8%8D%E6%94%AF%E6%8C%81%EF%BC%9A%E5%86%99-sysfs-%E7%9B%B4%E6%8E%A5%E8%A2%AB%E6%8B%92"><span class="nav-number">2.</span> <span class="nav-text">二、驱动不支持：写 sysfs 直接被拒</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%8D%A2-i915-sriov-dkms"><span class="nav-number">3.</span> <span class="nav-text">三、换 i915-sriov-dkms</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%90%AF%E5%8A%A8%E5%8F%82%E6%95%B0%E4%B8%8E-initramfs"><span class="nav-number">4.</span> <span class="nav-text">四、启动参数与 initramfs</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E9%87%8D%E5%90%AF%E5%90%8E%E9%AA%8C%E8%AF%81"><span class="nav-number">5.</span> <span class="nav-text">五、重启后验证</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%AE%8C%E6%95%B4%E5%9B%9E%E6%BB%9A"><span class="nav-number">6.</span> <span class="nav-text">六、完整回滚</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E8%B8%A9%E8%BF%87%E7%9A%84%E5%9D%91"><span class="nav-number">7.</span> <span class="nav-text">七、踩过的坑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">8.</span> <span class="nav-text">总结</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="WenYin Open Source Community"
+      src="/images/icon/wenyin-logo.png">
+  <p class="site-author-name" itemprop="name">WenYin Open Source Community</p>
+  <div class="site-description" itemprop="description">Open source community for developing open software.</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">66</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">9</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">197</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/WenYin-Community" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;WenYin-Community" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://wiki.wenyinos.com/2026/12/09/gpu-sriov-vfio-passthrough/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/icon/wenyin-logo.png">
+      <meta itemprop="name" content="WenYin Open Source Community">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="玟茵开源社区知识库">
+      <meta itemprop="description" content="Open source community for developing open software.">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="集显也能 SR-IOV：i915-sriov-dkms 的完整验证与回滚 | 玟茵开源社区知识库">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          集显也能 SR-IOV：i915-sriov-dkms 的完整验证与回滚
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-09 00:00:00" itemprop="dateCreated datePublished" datetime="2026-12-09T00:00:00+08:00">2026-12-09</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E7%B3%BB%E7%BB%9F/" itemprop="url" rel="index"><span itemprop="name">系统</span></a>
+        </span>
+    </span>
+
+  
+<span class="post-meta-item">
+  <span class="post-meta-item-icon">
+    <i class="far fa-user"></i>
+  </span>
+  <span class="post-meta-item-text">作者</span>
+  <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">学姐大人</span></span>
+</span>
+
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>想在 Fedora 的 KVM 里直通集成显卡，查了一圈资料才发现核显其实支持 SR-IOV：一个物理功能（PF）可以切出多个虚拟功能（VF），分给不同虚拟机。但系统自带的 i915 驱动没把这个能力开出来。</p>
+<p>这篇记录一次完整的验证过程：从硬件能力探测、换驱动、改启动参数，到确认 VF 能创建，最后按承诺完整回滚。全程不创建虚拟机，只验证能力。</p>
+<span id="more"></span>
+
+<h2 id="一、先查硬件：7-个-VF-是真实存在的"><a href="#一、先查硬件：7-个-VF-是真实存在的" class="headerlink" title="一、先查硬件：7 个 VF 是真实存在的"></a>一、先查硬件：7 个 VF 是真实存在的</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> /sys/class/net/*/device/sriov_totalvfs 2&gt;/dev/null</span><br><span class="line"><span class="built_in">cat</span> /sys/bus/pci/devices/0000:00:02.0/sriov_totalvfs</span><br><span class="line"><span class="built_in">cat</span> /sys/bus/pci/devices/0000:00:02.0/sriov_numvfs</span><br><span class="line"><span class="built_in">cat</span> /sys/bus/pci/devices/0000:00:02.0/sriov_vf_device</span><br></pre></td></tr></table></figure>
+
+<p>实测结果：<code>sriov_totalvfs = 7</code>、<code>sriov_numvfs = 0</code>、<code>sriov_vf_device = 9a49</code>（VF 与 PF 同 ID，i915 的 VF 设计如此）、<code>sriov_drivers_autoprobe = 1</code>。</p>
+<p>启动日志里还有一行关键信息：<code>VF BAR 0 ... contains BAR 0 for feature ...</code>——说明固件已经把 VF 的 BAR 资源预留好了。<strong>硬件和固件这一层是通的</strong>。</p>
+<h2 id="二、驱动不支持：写-sysfs-直接被拒"><a href="#二、驱动不支持：写-sysfs-直接被拒" class="headerlink" title="二、驱动不支持：写 sysfs 直接被拒"></a>二、驱动不支持：写 sysfs 直接被拒</h2><p>直接启用：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> 1 &gt; /sys/bus/pci/devices/0000:00:02.0/sriov_numvfs</span><br></pre></td></tr></table></figure>
+
+<p>报错：<code>i915 0000:00:02.0: driver does not support SR-IOV configuration via sysfs</code>。</p>
+<p>这说明问题不在权限，是当前内核的 i915 驱动没有实现 <code>sriov_configure</code> 回调。PCI core 有能力、硬件有能力，驱动这一层断了。</p>
+<h2 id="三、换-i915-sriov-dkms"><a href="#三、换-i915-sriov-dkms" class="headerlink" title="三、换 i915-sriov-dkms"></a>三、换 i915-sriov-dkms</h2><p>社区方案是 <code>i915-sriov-dkms</code>：基于 i915 源码打补丁的 DKMS 模块。它替换的仍是 i915 代码，桌面表现不变。这点很重要，因为 11 代酷睿上 <code>xe</code> 驱动会让桌面明显卡顿，不能为了 SR-IOV 把整个显示栈换掉。</p>
+<p>先做前置检查：</p>
+<ul>
+<li>内核版本 <code>7.3.8-300.fc45.x86_64</code>；</li>
+<li>Secure Boot 关闭（否则 DKMS 模块签名过不了）；</li>
+<li>构建依赖齐全（<code>dwarves</code> 缺失通常不阻塞）；</li>
+<li>rescue 和两个旧内核都在，可回滚。</li>
+</ul>
+<p>构建与安装：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 源码放 /home/zemi/MyWork/i915-sriov-dkms</span></span><br><span class="line">dkms build i915-sriov-dkms/2026.11.26 -k 7.3.8-300.fc45.x86_64</span><br><span class="line">dkms install i915-sriov-dkms/2026.11.26 -k 7.3.8-300.fc45.x86_64</span><br></pre></td></tr></table></figure>
+
+<p>构建耗时 4 分 19 秒、exit 0。产物确认：<code>i915 driver with SR-IOV support</code>（版本 <code>2026.11.26-sriov</code>，160 个 sriov 符号）。<code>depmod</code> 要选中 <code>updates/</code> 下的版本，而不是内核自带的那份。</p>
+<h2 id="四、启动参数与-initramfs"><a href="#四、启动参数与-initramfs" class="headerlink" title="四、启动参数与 initramfs"></a>四、启动参数与 initramfs</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># /etc/default/grub 的 GRUB_CMDLINE_LINUX 追加</span></span><br><span class="line">intel_iommu=on i915.enable_guc=3 i915.max_vfs=7 module_blacklist=xe</span><br><span class="line"></span><br><span class="line">grub2-mkconfig -o /boot/grub2/grub.cfg</span><br><span class="line"><span class="comment"># 备份原 initramfs 后重建</span></span><br><span class="line">dracut -f --kver 7.3.8-300.fc45.x86_64</span><br></pre></td></tr></table></figure>
+
+<p>几个参数的用途：</p>
+<ul>
+<li><code>intel_iommu=on</code>：IOMMU 必须开，VF 才能分给虚拟机；</li>
+<li><code>i915.enable_guc=3</code>：启用 GuC 提交 + HuC 固件；</li>
+<li><code>i915.max_vfs=7</code>：允许创建最多 7 个 VF；</li>
+<li><code>module_blacklist=xe</code>：防止 xe 抢先加载。</li>
+</ul>
+<p><strong><code>enable_guc=3</code> 要求 GuC 和 HuC 固件都齐全</strong>，缺 HuC 会导致新 i915 初始化失败。重启前先检查 <code>/lib/firmware/i915/</code> 下的固件文件。</p>
+<h2 id="五、重启后验证"><a href="#五、重启后验证" class="headerlink" title="五、重启后验证"></a>五、重启后验证</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> /sys/bus/pci/devices/0000:00:02.0/sriov_numvfs   <span class="comment"># 0</span></span><br><span class="line"><span class="built_in">echo</span> 1 &gt; /sys/bus/pci/devices/0000:00:02.0/sriov_numvfs</span><br><span class="line"><span class="built_in">cat</span> /sys/bus/pci/devices/0000:00:02.0/sriov_numvfs   <span class="comment"># 1</span></span><br><span class="line">lspci | grep -i vga</span><br></pre></td></tr></table></figure>
+
+<p>结果：写入成功，VF <code>0000:00:02.1</code> 出现，PF <code>0000:00:02.0</code> 仍由 i915 正常驱动。再确认加载的模块是 DKMS 版：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">modinfo i915 | grep -E <span class="string">&#x27;version|filename&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>日志里出现 <code>You are using the i915-sriov-dkms module with SR-IOV support</code> 就对了。</p>
+<p>到这一步，SR-IOV 能力验证完成。<strong>没有创建任何虚拟机</strong>，VF 也回滚到 0。</p>
+<h2 id="六、完整回滚"><a href="#六、完整回滚" class="headerlink" title="六、完整回滚"></a>六、完整回滚</h2><p>验证完要把机器恢复原状，不能把实验状态留在 host：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 移除 DKMS 模块</span></span><br><span class="line">dkms remove i915-sriov-dkms/2026.11.26 --all</span><br><span class="line"><span class="comment"># 2. 恢复启动参数（删掉那四个参数）</span></span><br><span class="line"><span class="comment"># 3. 重建 initramfs</span></span><br><span class="line">dracut -f --kver 7.3.8-300.fc45.x86_64</span><br><span class="line">grub2-mkconfig -o /boot/grub2/grub.cfg</span><br></pre></td></tr></table></figure>
+
+<p>重启后确认：运行中的 i915 是 <code>kernel/.../i915.ko.xz</code>（原版，description 是 “Intel Graphics”、无 version 字段）、<code>i915.max_vfs</code> 参数不存在、<code>/proc/cmdline</code> 里 SR-IOV 相关参数全部移除。只保留 <code>/home/zemi/MyWork/i915-sriov-dkms</code> 源码目录，下次要用不用重新下载。</p>
+<h2 id="七、踩过的坑"><a href="#七、踩过的坑" class="headerlink" title="七、踩过的坑"></a>七、踩过的坑</h2><ul>
+<li><strong>i915 的 SR-IOV 不能靠 sysfs 直接开</strong>：硬件有 7 个 VF，但驱动没实现 <code>sriov_configure</code>，写 <code>sriov_numvfs</code> 必然报「driver does not support」；</li>
+<li><strong><code>.ko.xz</code> 要用 <code>xzcat</code> 检查</strong>：用 <code>zcat</code> 读压缩内核模块得到 0 字节，会误判成「模块没有 SR-IOV 符号」，结论整个作废；</li>
+<li><strong><code>enable_guc=3</code> 缺 HuC 固件会初始化失败</strong>：重启前先看 <code>/lib/firmware/i915/</code>；</li>
+<li><strong><code>xe</code> 在 11 代上桌面卡顿</strong>：SR-IOV 只能走 i915 + DKMS，不能图省事换 xe；</li>
+<li><strong>改启动参数&#x2F;initramfs 前确认 rescue 与旧内核可回滚</strong>：这是唯一能让机器起不来的操作；</li>
+<li><strong>验证完按承诺回滚</strong>：把 host 恢复到未启用状态，只留源码。</li>
+</ul>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>集显 SR-IOV 的链路是：<strong>硬件有 VF → 固件预留 BAR → 驱动实现 <code>sriov_configure</code></strong>。三步缺一不可。前两步本机都满足，卡在第三步，所以用 DKMS 版 i915 补上。</p>
+<p>这类改内核模块&#x2F;启动参数的实验，最重要的不是「能不能成功」，是「能不能干净回滚」。先确认 rescue、备份 initramfs，再动手。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/fedora/" rel="tag"># fedora</a>
+              <a href="/tags/kvm/" rel="tag"># kvm</a>
+              <a href="/tags/sriov/" rel="tag"># sriov</a>
+              <a href="/tags/i915/" rel="tag"># i915</a>
+              <a href="/tags/vfio/" rel="tag"># vfio</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/05/project-docs-site-rebuild/" rel="prev" title="把上游文档站从 0.2.x 重建到当前版：Docusaurus 与文档审计">
+                  <i class="fa fa-angle-left"></i> 把上游文档站从 0.2.x 重建到当前版：Docusaurus 与文档审计
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">WenYin Open Source Community</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/pisces/" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
