@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="维护一个「跟着上游走、又带自己改动」的分支，最容易低估的不是冲突数量，而是上游顺手把你依赖的基础设施也改了。 这个月的一次上游同步可以当样本：5231 个文件、+21.6 万 &#x2F; −61.1 万，看着吓人，但真正与本分支有交集的只有约 80 个文件、11 个内容冲突。冲突一个下午就解完了，剩下的时间全花在「上游把测试框架整个换掉」这件事上。 这篇按这次的实际顺序记一遍。">
+    <meta name="description" content="维护一个「跟着上游走、又带自己改动」的分支，最容易低估的是上游顺手把你依赖的基础设施也改了。 这个月的一次上游同步可以当样本：5231 个文件、+21.6 万 &#x2F; −61.1 万，看着吓人，但真正与本分支有交集的只有约 80 个文件、11 个内容冲突。冲突一个下午就解完了，剩下的时间全花在「上游把测试框架整个换掉」这件事上。 这篇按这次的实际顺序记一遍。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="维护一个上游分支：每次同步大版本要动哪些地方">
 <meta property="og:url" content="https://wiki.wenyinos.com/2026/10/31/maintaining-a-fork-across-upstream-releases/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="维护一个「跟着上游走、又带自己改动」的分支，最容易低估的不是冲突数量，而是上游顺手把你依赖的基础设施也改了。 这个月的一次上游同步可以当样本：5231 个文件、+21.6 万 &#x2F; −61.1 万，看着吓人，但真正与本分支有交集的只有约 80 个文件、11 个内容冲突。冲突一个下午就解完了，剩下的时间全花在「上游把测试框架整个换掉」这件事上。 这篇按这次的实际顺序记一遍。">
+<meta property="og:description" content="维护一个「跟着上游走、又带自己改动」的分支，最容易低估的是上游顺手把你依赖的基础设施也改了。 这个月的一次上游同步可以当样本：5231 个文件、+21.6 万 &#x2F; −61.1 万，看着吓人，但真正与本分支有交集的只有约 80 个文件、11 个内容冲突。冲突一个下午就解完了，剩下的时间全花在「上游把测试框架整个换掉」这件事上。 这篇按这次的实际顺序记一遍。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-30T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-10-30T16:00:00.000Z">
@@ -279,7 +279,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>维护一个「跟着上游走、又带自己改动」的分支，最容易低估的不是冲突数量，而是<strong>上游顺手把你依赖的基础设施也改了</strong>。</p>
+    <div class="post-body" itemprop="articleBody"><p>维护一个「跟着上游走、又带自己改动」的分支，最容易低估的是<strong>上游顺手把你依赖的基础设施也改了</strong>。</p>
 <p>这个月的一次上游同步可以当样本：<strong>5231 个文件、+21.6 万 &#x2F; −61.1 万</strong>，看着吓人，但真正与本分支有交集的只有约 80 个文件、<strong>11 个内容冲突</strong>。冲突一个下午就解完了，剩下的时间全花在「上游把测试框架整个换掉」这件事上。</p>
 <p>这篇按这次的实际顺序记一遍。</p>
 <span id="more"></span>
@@ -309,36 +309,36 @@
 <td>一下午能解完</td>
 </tr>
 </tbody></table>
-<p>如果交集只有 80 个文件，就<strong>不要</strong>去做「全部 rebase 重放」——那是几千个文件的工作量。用 <code>git merge</code> 把这个上游版本整体合进来，只处理交集部分。</p>
-<p>顺带一句：改动行数是<strong>负数</strong>（−61.1 万），说明上游删得比加得多。<strong>删除比新增更容易伤到你</strong>——删掉的文件可能是你分支里还在用的东西。</p>
+<p>如果交集只有 80 个文件，就<strong>不要</strong>去做「全部 rebase 重放」，那是几千个文件的工作量。用 <code>git merge</code> 把这个上游版本整体合进来，只处理交集部分。</p>
+<p>顺带一句：改动行数是<strong>负数</strong>（−61.1 万），说明上游删得比加得多。<strong>删除比新增更容易伤到你</strong>，删掉的文件可能是你分支里还在用的东西。</p>
 <h2 id="二、冲突好解，难的是「基础设施被换掉」"><a href="#二、冲突好解，难的是「基础设施被换掉」" class="headerlink" title="二、冲突好解，难的是「基础设施被换掉」"></a>二、冲突好解，难的是「基础设施被换掉」</h2><p>11 个冲突按常规处理：保留本分支的策略常量、品牌改动和自有发布链路，其余跟上游走。真正花时间的是三类「不算冲突但照样让你跑不起来」的变化。</p>
 <p><strong>① 测试命令直接消失。</strong></p>
-<p>上游删掉了 <code>test:unit</code> &#x2F; <code>test:unit:affected</code>，连 <code>scripts/run-affected-unit-tests.mjs</code> 一起删了，改成 <code>test:engineering</code> 系列，并且——<strong>不再自动发现 <code>packages/**/test</code></strong>，改由 <code>scripts/engineering-test-files.json</code> 这个显式清单管理。</p>
-<p>后果很直接：本分支为了保住自己的策略和品牌断言而写的那些测试，<strong>不在清单里就等于从来没跑过</strong>。表现是「按新命令跑，全绿通过」——但你的测试一条都没执行。</p>
+<p>上游删掉了 <code>test:unit</code> &#x2F; <code>test:unit:affected</code>，连 <code>scripts/run-affected-unit-tests.mjs</code> 一起删了，改成 <code>test:engineering</code> 系列，并且<strong>不再自动发现 <code>packages/**/test</code></strong>，改由 <code>scripts/engineering-test-files.json</code> 这个显式清单管理。</p>
+<p>后果很直接：本分支为了保住自己的策略和品牌断言而写的那些测试，<strong>不在清单里就等于从来没跑过</strong>。表现是「按新命令跑，全绿通过」，但你的测试一条都没执行。</p>
 <p>修法是逐个确认本分支新增的测试文件，手动登记进清单。这一步没有报错提示，只能靠自己数。</p>
 <p><strong>② API 改名。</strong></p>
 <p><code>readRequestVerificationConfig</code> 变成 <code>readValidatedRequestVerificationConfig</code>，还新增了 <code>ApiError</code> 类型。这种改名在 TypeScript 里会明确报错，好办；要小心的是<strong>只是行为变了、签名没变</strong>的那类。</p>
 <p><strong>③ 新增功能插进了你改过的位置。</strong></p>
-<p>上游在桌面更新流程里新增了 <code>verifyWindowsAuthenticodeSignature</code>，而这正是本分支「更新只走自有 Release」的改造点。合并时不显式保住 <code>checkSelfHostedRelease</code> 的分流，上游那套判断就会把你的分流顶掉——<strong>编译能过、类型也对，只是行为悄悄变回上游的</strong>。</p>
+<p>上游在桌面更新流程里新增了 <code>verifyWindowsAuthenticodeSignature</code>，而这正是本分支「更新只走自有 Release」的改造点。合并时不显式保住 <code>checkSelfHostedRelease</code> 的分流，上游那套判断就会把你的分流顶掉，<strong>编译能过、类型也对，只是行为悄悄变回上游的</strong>。</p>
 <p>这类「语义冲突」比文本冲突危险得多，只能靠合并后逐处复核改过的文件。</p>
 <h2 id="三、旧测试：删一部分，改一部分"><a href="#三、旧测试：删一部分，改一部分" class="headerlink" title="三、旧测试：删一部分，改一部分"></a>三、旧测试：删一部分，改一部分</h2><p>上游既然重构了测试，本分支原有的测试自然有一批不兼容。这次共 13 个，分两类处理：</p>
 <p><strong>按上游退役删掉（9 个）</strong>：</p>
 <ul>
 <li>7 个 UI 测试依赖 <code>@testing-library/react</code>，而上游把这个依赖移除了；</li>
-<li>1 个测的是「厂商更新链路」的就绪状态，而本分支已经明确关闭了那条链路——测的对象不存在了；</li>
+<li>1 个测的是「厂商更新链路」的就绪状态，而本分支已经明确关闭了那条链路，测的对象不存在了；</li>
 <li>1 个的旧断言假设「渲染进程自己判断 stale」，上游改成「由 Main 判断」，断言前提已经不成立。</li>
 </ul>
 <p><strong>改断言后保留（4 个）</strong>：仍然有效的实现测试，按上游新行为逐个改。</p>
 <p>关键判断：<strong>「不兼容」不等于「该删」</strong>。依赖被移除了、被测对象被关了，这是真该删；只是行为变了，就该改断言留下。</p>
-<p>还有一条顺序上的讲究：如果一款文件同时是「上游删除、本地修改」，<strong>先保留本地版本，统一验证完再按退役逐批清理</strong>。一次性按上游删，会把本分支的策略覆盖丢光，而且丢了你也不知道——因为测试也一起没了。</p>
+<p>还有一条顺序上的讲究：如果一款文件同时是「上游删除、本地修改」，<strong>先保留本地版本，统一验证完再按退役逐批清理</strong>。一次性按上游删，会把本分支的策略覆盖丢光，而且丢了你也不知道，因为测试也一起没了。</p>
 <h2 id="四、拿不到日志时，怎么记遗留"><a href="#四、拿不到日志时，怎么记遗留" class="headerlink" title="四、拿不到日志时，怎么记遗留"></a>四、拿不到日志时，怎么记遗留</h2><p>发布这次没全绿：<code>Build Linux-rpm-arm64</code> 这个 job 失败。</p>
 <p><code>gh run view --log-failed</code> 拉日志超时，只能定位到「失败发生在容器内 <code>pnpm install</code> 阶段」，后面的打包、校验、收集产物全是 skipped。根因没查到。</p>
 <p>这种时候的处理原则是：<strong>不猜，写清楚边界</strong>。</p>
 <ul>
-<li>Release 说明不能写「Linux x64 与 arm64 均可用」——资产里确实缺 arm64 的 rpm；</li>
+<li>Release 说明不能写「Linux x64 与 arm64 均可用」，资产里确实缺 arm64 的 rpm；</li>
 <li>遗留条目要写清「哪一步失败、卡在哪个阶段、为什么没继续查、下轮怎么补」。</li>
 </ul>
-<p>比”我以为只是网络抖动”要好得多：下一个看这条记录的人（通常是三个月后的自己）能直接接着查。</p>
+<p>比”我以为只是网络抖动”要好得多：下一个看这条记录的人通常是三个月后的自己，他能直接接着查。</p>
 <h2 id="五、一条给下次的检查清单"><a href="#五、一条给下次的检查清单" class="headerlink" title="五、一条给下次的检查清单"></a>五、一条给下次的检查清单</h2><p>同步完成后，除了「测试全绿」，还要确认这几件事：</p>
 <ol>
 <li><strong>测试真的跑了</strong>——新框架若是显式清单制，先数一遍本分支的测试有没有登记；</li>
@@ -350,7 +350,7 @@
 <h2 id="六、仓库搬家：组织迁移后的权限与徽章"><a href="#六、仓库搬家：组织迁移后的权限与徽章" class="headerlink" title="六、仓库搬家：组织迁移后的权限与徽章"></a>六、仓库搬家：组织迁移后的权限与徽章</h2><p>把主仓和两个发布源仓（Scoop manifest、Homebrew cask）一起迁到组织名下，踩到的都不是代码问题。</p>
 <ul>
 <li><strong><code>gh</code> 没有 <code>transfer</code> 子命令</strong>：仓库转移只能走 GitHub API；</li>
-<li><strong>迁移后跨仓推送立刻 403</strong>：<code>Permission to &lt;org&gt;/scoop-zedg.git denied to &lt;user&gt;</code>——fine-grained PAT 的授权绑定在旧仓库上，无法跨组织。解法不是重新签发 PAT，而是把更新逻辑搬进发布源仓库自身（<code>update-manifest.yml</code> &#x2F; <code>update-cask.yml</code>，各用自身 <code>GITHUB_TOKEN</code>），主仓只负责触发；</li>
+<li><strong>迁移后跨仓推送立刻 403</strong>：<code>Permission to &lt;org&gt;/scoop-zedg.git denied to &lt;user&gt;</code>——fine-grained PAT 的授权绑定在旧仓库上，无法跨组织。解法是把更新逻辑搬进发布源仓库自身（<code>update-manifest.yml</code> &#x2F; <code>update-cask.yml</code>，各用自身 <code>GITHUB_TOKEN</code>），主仓只负责触发；</li>
 <li><strong>组织 Verified 徽章要求 Website 与已验证域名一致</strong>：只验证了根域 <code>example.com</code>，组织 Website 却填 <code>https://www.example.com/</code>，徽章不出现；改成根域后 <code>is_verified:true</code>；</li>
 <li><strong>迁移后要全仓搜旧路径</strong>：README、docs、workflow 里的仓库地址、<code>rebrand.py</code> 的常量、release notes 生成器、rpm spec 的 URL——漏一处就会在下次发布时 404；</li>
 <li><strong>Secrets 不会跟着仓库转移</strong>：迁移后要逐项确认 workflow 引用的 secret 仍存在；残留的旧 secret 条目可以留，但没人读，容易误判。</li>
@@ -366,18 +366,18 @@
 <li>会话键新增 <code>zai_cn</code>&#x2F;<code>session_revision</code>&#x2F;<code>linked_bigmodel</code>；</li>
 <li>codingPlan 必须提供 <code>loadOAuthAccountMaterial</code>。</li>
 </ul>
-<p>测试只能按新契约逐类重写。最后 204 个文件 &#x2F; 1524 个用例全绿，但这一步没有任何捷径——<strong>上游删测试 ≠ 你的测试可以删</strong>，凡是被删掉的目录里测过、而你分支还依赖的行为，都得在新框架下重新表达。</p>
+<p>测试只能按新契约逐类重写。最后 204 个文件 &#x2F; 1524 个用例全绿，但这一步没有任何捷径，<strong>上游删测试 ≠ 你的测试可以删</strong>，凡是被删掉的目录里测过、而你分支还依赖的行为，都得在新框架下重新表达。</p>
 <p>几个具体坑：</p>
 <ul>
 <li><strong>匿名工单用例拿不到 token、列表为空</strong>：上游把匿名身份迁到凭据键 <code>zcodefeedbackaccesstoken</code>，<code>list()</code> 无 token 直接返回空且不发请求；mock 只认旧键 <code>zcodefeedbackclientid</code>，<code>saveIfAbsent</code> 也不落盘。另外 <code>list()</code> 不显式设 method，mock 里 <code>init?.method === &quot;GET&quot;</code> 永远不成立，要改成 <code>!init?.method || init?.method === &quot;GET&quot;</code>；</li>
-<li><strong>合并后 lint 告警从 84 跳到 539</strong>：不是代码回归，而是上游新增了 <code>.oxlintrc.json</code> 的 React Hooks override，首次全仓扫描集中暴露。对照基线树确认 0 error 即可；</li>
+<li><strong>合并后 lint 告警从 84 跳到 539</strong>：上游新增了 <code>.oxlintrc.json</code> 的 React Hooks override，首次全仓扫描集中暴露，可以排除代码回归。对照基线树确认 0 error 即可；</li>
 <li><strong>品牌文案 43 处遗留</strong>：上游新文案写的是原品牌名，跑一遍 <code>apply-brand-naming.py --write</code>，复检干净即可；</li>
 <li><strong>批量改写测试的脚本自身会出错</strong>：<code>engineering-test-files.json</code> 合并后括号与排序被破坏，JSON 解析失败。批量改文件后先校验结构；</li>
 <li><strong>缺 macOS 产物时，补发不如全量重发</strong>：上一个版本 release 只出 10 个资产（macOS job 被取消），补发工作流也未必一次成功；最终放弃补发、全量重发下一个版本，12 个资产齐全，旧版转 draft；</li>
 <li><strong>pre-push 钩子找不到 pnpm</strong>：<code>git push</code> 报 exit 127，因为 pnpm 在 <code>~/.local/share/pnpm</code>、不在 hook 的 PATH。<code>PATH=&quot;$HOME/.local/share/pnpm:$PATH&quot; git push</code> 即可，不必改钩子；</li>
 <li><strong>两个 workflow 并发推 main 必然非快进</strong>：定时统计 workflow 在另一个 workflow 运行期间推了 README，后者 push 报 <code>! [rejected] HEAD -&gt; main (fetch first)</code>。checkout 要 <code>fetch-depth: 0</code>，push 前 <code>git fetch</code> + <code>git rebase</code>；而每次全量重写的清单文件必然冲突，rebase 时采用本次生成版本继续。</li>
 </ul>
-<h2 id="八、跨大版本迁移-fork：不要合并已分叉的主分支"><a href="#八、跨大版本迁移-fork：不要合并已分叉的主分支" class="headerlink" title="八、跨大版本迁移 fork：不要合并已分叉的主分支"></a>八、跨大版本迁移 fork：不要合并已分叉的主分支</h2><p>另一个 fork 停在 1.4.7，定制只有 6 个提交，而上游主分支比它多 180 个提交——两条历史早就分叉了。这种情况下「把定制分支合并回上游主干」是个伪需求：</p>
+<h2 id="八、跨大版本迁移-fork：不要合并已分叉的主分支"><a href="#八、跨大版本迁移-fork：不要合并已分叉的主分支" class="headerlink" title="八、跨大版本迁移 fork：不要合并已分叉的主分支"></a>八、跨大版本迁移 fork：不要合并已分叉的主分支</h2><p>另一个 fork 停在 1.4.7，定制只有 6 个提交，而上游主分支比它多 180 个提交，两条历史早就分叉了。这种情况下「把定制分支合并回上游主干」是个伪需求：</p>
 <ul>
 <li>合并会把 180 个上游提交与 6 个定制提交揉成一个巨大的 merge commit，以后再跟上游就永远要解这一坨；</li>
 <li>正确做法是<strong>基于上游目标 tag 新建分支，再把定制提交 cherry-pick 过来</strong>。6 个提交里 1 个因为上游已包含同一修复、应用后无改动，确认后跳过。</li>
@@ -386,29 +386,29 @@
 <ul>
 <li><strong>配置键会跨 crate 搬家</strong>：1.5.0 把 <code>hbb_common::config::keys::OPTION_*</code> 移到了 <code>base</code> crate，cherry-pick 后代码编译失败。改用文件已导入的 <code>keys::...</code>，行为不变，单独补一个适配提交。</li>
 <li><strong>Release 全平台失败但没有任何编译错误</strong>：唯一非成功作业是 iOS <code>cancelled</code>（iOS 需要额外签名，发布步骤本来就被注释掉）。把 iOS job 设为 <code>if: False</code> 直接跳过，重推 tag 后全作业成功。</li>
-<li><strong>删主分支不会减小仓库体积</strong>：本地对象从 90M 压到 33M，GitHub 仍显示 76MB——被删分支的提交仍是当前分支的祖先，对象仍被引用；只有重写历史才能回收，而重写会丢掉上游完整历史，不值得。</li>
+<li><strong>删主分支不会减小仓库体积</strong>：本地对象从 90M 压到 33M，GitHub 仍显示 76MB——被删分支的提交仍是当前分支的祖先，对象仍被引用。只有重写历史才能回收，而重写会丢掉上游完整历史，不值得。</li>
 <li><strong><code>gh</code> 会默认解析到 upstream</strong>：本地同时配了 fork 与 upstream 时，所有查询要显式 <code>-R &lt;your-fork&gt;</code>，否则看到的是上游的 CI 状态。</li>
 <li><strong>rebase 不会改发布参数</strong>：上游新版本把发布步骤写成 <code>prerelease: true</code>，rebase 后依然如此。每次同步后都要逐项核对 <code>draft</code>&#x2F;<code>prerelease</code>。</li>
 <li><strong>定时 workflow 会自动建分支</strong>：推送后 origin 多出一个 <code>auto-update-*</code> 分支，是依赖更新任务创建的，不属于定制分支，删掉即可。</li>
 </ul>
-<p><strong>本机验证不了就写清楚</strong>：RustDesk 需要 <code>vcpkg</code> 与 <code>libyuv</code>，本机没有，只能核对符号、导入路径与 diff，把编译验证交给 Release CI——这条限制要写进记录，避免下一个人误以为本地能跑。</p>
+<p><strong>本机验证不了就写清楚</strong>：RustDesk 需要 <code>vcpkg</code> 与 <code>libyuv</code>，本机没有，只能核对符号、导入路径与 diff，把编译验证交给 Release CI，这条限制要写进记录，避免下一个人误以为本地能跑。</p>
 <h2 id="九、同步前的三个确认：真有新提交、机器人在建分支、失败是噪音"><a href="#九、同步前的三个确认：真有新提交、机器人在建分支、失败是噪音" class="headerlink" title="九、同步前的三个确认：真有新提交、机器人在建分支、失败是噪音"></a>九、同步前的三个确认：真有新提交、机器人在建分支、失败是噪音</h2><p>fork 跟久了会发现，「同步」这个动作本身也需要先验证。</p>
-<p><strong>先确认上游真的有新提交。</strong> 一次例行同步，<code>upstream/master</code> 仍停在四天前的 <code>669bbe36</code>，和上次合并的提交完全相同——再执行一遍合并只会得到「无新提交、无冲突」的空跑。更隐蔽的是 upstream 引用失效：fetch 后引用异常，直接比较分叉会误判有&#x2F;无新提交，要先重建 tracking 引用再判断。</p>
-<p><strong>定时机器人会把你删掉的分支重新建出来。</strong> RustDesk 的 <code>auto-update-webpki-roots</code> 分支删一次，下周一 03:00 UTC 的 workflow 又推一次——它每周跑 <code>cargo update -p webpki-roots</code> 后强推并开 PR。删分支治不了，要么禁用 workflow 的定时触发，要么接受它存在。这轮把 <code>webpki-roots</code> 1.0.11 升到 1.0.12（只改 <code>Cargo.lock</code>）后快进合并进 <code>stable</code>，但<strong>已发布的 tag 仍指向旧提交</strong>，新根证书没进 1.5.3 的产物——要么移 tag 重跑一个半小时的完整构建，要么留到 1.5.4 自动带上，二选一没有中间路。</p>
+<p><strong>先确认上游真的有新提交。</strong> 一次例行同步，<code>upstream/master</code> 仍停在四天前的 <code>669bbe36</code>，和上次合并的提交完全相同，再执行一遍合并只会得到「无新提交、无冲突」的空跑。更隐蔽的是 upstream 引用失效：fetch 后引用异常，直接比较分叉会误判有&#x2F;无新提交，要先重建 tracking 引用再判断。</p>
+<p><strong>定时机器人会把你删掉的分支重新建出来。</strong> RustDesk 的 <code>auto-update-webpki-roots</code> 分支删一次，下周一 03:00 UTC 的 workflow 又推一次，它每周跑 <code>cargo update -p webpki-roots</code> 后强推并开 PR。删分支治不了，要么禁用 workflow 的定时触发，要么接受它存在。这轮把 <code>webpki-roots</code> 1.0.11 升到 1.0.12（只改 <code>Cargo.lock</code>）后快进合并进 <code>stable</code>，但<strong>已发布的 tag 仍指向旧提交</strong>，新根证书没进 1.5.3 的产物——要么移 tag 重跑一个半小时的完整构建，要么留到 1.5.4 自动带上，二选一没有中间路。</p>
 <p><strong>持续失败的 Nightly 是噪音，但要确认它真的不影响产物。</strong> 每天在 <code>stable</code> 上挂的 <code>Flutter Nightly Build</code> 实际已关闭 <code>upload-artifact</code>，产物与它无关；要「zero failure 的绿盘子」就得禁用它的定时触发——这属于仓库设置变更，得先确认。</p>
-<p>顺带一条版本判断：上游 main 每天都有提交、pre-release 也常出，但流水线只跟 stable tag——<code>main</code> 有提交不等于要发版，<code>v1.31.0-pre</code> 也不会自动构建。<strong>版本判定只认 stable tag，其余都只是参考。</strong></p>
-<h2 id="十、跟上游的协议信号：请求头、额度口径与结论落盘"><a href="#十、跟上游的协议信号：请求头、额度口径与结论落盘" class="headerlink" title="十、跟上游的协议信号：请求头、额度口径与结论落盘"></a>十、跟上游的协议信号：请求头、额度口径与结论落盘</h2><p>代理类项目跟上游，大部分提交是噪音——客户端功能、IDE 插件、CI 脚本都不影响协议。真正要盯的只有四类信号：<strong>认证、模型、请求头、会话队列</strong>。</p>
+<p>顺带一条版本判断：上游 main 每天都有提交、pre-release 也常出，但流水线只跟 stable tag，<code>main</code> 有提交不等于要发版，<code>v1.31.0-pre</code> 也不会自动构建。<strong>版本判定只认 stable tag，其余都只是参考。</strong></p>
+<h2 id="十、跟上游的协议信号：请求头、额度口径与结论落盘"><a href="#十、跟上游的协议信号：请求头、额度口径与结论落盘" class="headerlink" title="十、跟上游的协议信号：请求头、额度口径与结论落盘"></a>十、跟上游的协议信号：请求头、额度口径与结论落盘</h2><p>代理类项目跟上游，大部分提交是噪音，客户端功能、IDE 插件、CI 脚本都不影响协议。真正要盯的只有四类信号：<strong>认证、模型、请求头、会话队列</strong>。</p>
 <p>这一轮两轮对比（一次隔两天）就碰到两个真信号：</p>
 <ul>
-<li><strong>新增 <code>x-deveco-agent</code> 请求头</strong>，以及 <code>lang</code> 从固定值改成跟随客户端语言（新增 <code>client-language.ts</code>）。代理不补这两个头，出站请求就和官方 CLI 不一致——而「和官方不一致」本身就是风控风险；</li>
+<li><strong>新增 <code>x-deveco-agent</code> 请求头</strong>，以及 <code>lang</code> 从固定值改成跟随客户端语言（新增 <code>client-language.ts</code>）。代理不补这两个头，出站请求就和官方 CLI 不一致，而「和官方不一致」本身就是风控风险；</li>
 <li><strong>额度口径从 token quota 改成 credit balance</strong>（<code>022f71a0e</code>）。如果代理的用量统计还按 token 算，和上游的余额展示就对不上。</li>
 </ul>
 <p>两个判断原则：</p>
 <ol>
 <li><strong>别按提交标题跟进</strong>。45 个提交里可能只有 1 个落到 <code>session/llm/request.ts</code>，其余全是客户端层。逐项核对认证&#x2F;模型&#x2F;端点&#x2F;exit-queue，再决定「无需更新」；</li>
-<li><strong>别照搬上游的并发实现</strong>。上游这轮给 token 刷新加了写锁、并发刷新复用、auth.json watcher；代理自己已有单飞（single-flight）和冷却逻辑，直接抄会变成双重重试甚至互锁——要「映射语义」，不是复制代码。</li>
+<li><strong>别照搬上游的并发实现</strong>。上游这轮给 token 刷新加了写锁、并发刷新复用、auth.json watcher；代理自己已有单飞（single-flight）和冷却逻辑，直接抄会变成双重重试甚至互锁，要「映射语义」，不是复制代码。</li>
 </ol>
-<p>最后一条最容易被忽略：<strong>分析结论要落盘</strong>。这次 12-04 的分析在「## 四、结论」标题处中断了，没有正文——下一轮看到这份记录，根本不知道「要不要补两个头、要不要发 1.5.3」。<strong>只有过程没有结论的调研，等于没做。</strong></p>
+<p>最后一条最容易被忽略：<strong>分析结论要落盘</strong>。这次 12-04 的分析在「## 四、结论」标题处中断了，没有正文，下一轮看到这份记录，根本不知道「要不要补两个头、要不要发 1.5.3」。<strong>只有过程没有结论的调研，等于没做。</strong></p>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>跟着上游走的分支，维护成本不在「解冲突」，在这三件事：</p>
 <ul>
 <li><strong>上游会改你的基础设施</strong>——测试怎么跑、怎么发现，比业务代码更影响你；</li>

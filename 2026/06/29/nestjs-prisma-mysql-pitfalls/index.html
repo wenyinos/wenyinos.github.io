@@ -282,13 +282,13 @@
     <div class="post-body" itemprop="articleBody"><p>本文汇总多个中后台系统（OA、进销存、ERP 类）开发过程中积累的服务端踩坑记录，技术栈为 NestJS + Prisma + MySQL 8 + Redis。内容集中在<strong>参数校验、并发事务、序列化、数据库结构管理与安全</strong>五个方向。</p>
 <span id="more"></span>
 
-<h2 id="一、参数校验：静默剔除是最隐蔽的敌人"><a href="#一、参数校验：静默剔除是最隐蔽的敌人" class="headerlink" title="一、参数校验：静默剔除是最隐蔽的敌人"></a>一、参数校验：静默剔除是最隐蔽的敌人</h2><p><code>ValidationPipe({ whitelist: true })</code> 会把<strong>没有挂 class-validator 装饰器的 DTO 字段静默剔除</strong>——接口不报错，参数却全部丢失：</p>
+<h2 id="一、参数校验：静默剔除是最隐蔽的敌人"><a href="#一、参数校验：静默剔除是最隐蔽的敌人" class="headerlink" title="一、参数校验：静默剔除是最隐蔽的敌人"></a>一、参数校验：静默剔除是最隐蔽的敌人</h2><p><code>ValidationPipe({ whitelist: true })</code> 会把<strong>没有挂 class-validator 装饰器的 DTO 字段静默剔除</strong>，接口不报错，参数却全部丢失：</p>
 <figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 以下字段的装饰器缺失或不全时，参数会被静默丢掉</span></span><br><span class="line"><span class="keyword">export</span> <span class="keyword">class</span> <span class="title class_">BatchStockPageDto</span> &#123;</span><br><span class="line">  <span class="meta">@IsOptional</span>() <span class="meta">@IsInt</span>()</span><br><span class="line">  <span class="attr">goodsId</span>?: <span class="built_in">number</span>;</span><br><span class="line"></span><br><span class="line">  <span class="meta">@IsOptional</span>() <span class="meta">@IsNumber</span>()   <span class="comment">// 注意：布尔类用 @IsNumber 而非 @IsInt</span></span><br><span class="line">  <span class="attr">onlyAvailable</span>?: <span class="built_in">number</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>同源问题还有：</p>
 <ul>
-<li><strong>查询 DTO 写成 <code>interface</code> 不走管道</strong>：query 参数保持字符串类型，直接传给 Prisma 的 <code>take</code> 导致 500——查询 DTO 必须是 <code>class</code>；</li>
-<li><strong>数字字段缺 <code>@Min(0)</code></strong>：出库单数量传 <code>-100</code>，审核后库存反向增加、绕过负库存校验——DTO 要加下界，审核入口还应按单据方向复验符号；</li>
+<li><strong>查询 DTO 写成 <code>interface</code> 不走管道</strong>：query 参数保持字符串类型，直接传给 Prisma 的 <code>take</code> 导致 500，查询 DTO 必须是 <code>class</code>；</li>
+<li><strong>数字字段缺 <code>@Min(0)</code></strong>：出库单数量传 <code>-100</code>，审核后库存反向增加、绕过负库存校验，DTO 要加下界，审核入口还应按单据方向复验符号；</li>
 <li><strong>分页参数缺边界</strong>：<code>limit=0</code>、深分页要加 <code>@Min(1)</code> &#x2F; <code>@Max(10000)</code>。</li>
 </ul>
 <h2 id="二、并发与事务：从”双跑入账”到-CAS"><a href="#二、并发与事务：从”双跑入账”到-CAS" class="headerlink" title="二、并发与事务：从”双跑入账”到 CAS"></a>二、并发与事务：从”双跑入账”到 CAS</h2><p><strong>审核并发双跑</strong>是最严重的一类事故：状态检查放在事务开头、落标记却无条件 update，同单并发请求会导致库存只扣一次、而账户&#x2F;积分&#x2F;流水入账两次；跨单并发则丢失更新导致超卖。</p>
@@ -300,16 +300,16 @@
 <li><strong>扣卡 TOCTOU</strong>：余量校验与扣减之间无事务&#x2F;行锁，<code>quantity = quantity - $1</code> 无 <code>WHERE quantity &gt;= $1</code> 守卫 → 并发&#x2F;双击超扣成负。修复：同事务 + 预占守卫；</li>
 <li><strong>单号并发生成撞唯一约束</strong>：原用”当日实例数 +1”，删除记录后新号撞上残留旧号。改为 <code>max(序号)+1</code> + 6 位随机 + 查重重试；</li>
 <li><strong>流水号在事务内用原子 increment</strong>：<code>findFirst</code> 后单条原子 <code>increment</code>，靠 InnoDB 行锁串行化，实测并发 4 次得 4&#x2F;5&#x2F;6&#x2F;7 无重复无空洞；</li>
-<li><strong>自研 SQLite 适配层”UPDATE 后按原 WHERE 回查”极脆弱</strong>：WHERE 含状态谓词时更新后回查失败，出现”UPDATE 已执行但流水未动”的静默半执行——根治方案是改用 <code>UPDATE ... RETURNING id</code>。</li>
+<li><strong>自研 SQLite 适配层”UPDATE 后按原 WHERE 回查”极脆弱</strong>：WHERE 含状态谓词时更新后回查失败，出现”UPDATE 已执行但流水未动”的静默半执行，根治方案是改用 <code>UPDATE ... RETURNING id</code>。</li>
 </ul>
 <h2 id="三、序列化陷阱"><a href="#三、序列化陷阱" class="headerlink" title="三、序列化陷阱"></a>三、序列化陷阱</h2><ul>
 <li><strong>Prisma Decimal 序列化成字符串</strong>：<code>Float → Decimal</code> 后报文从 <code>1200</code> 变成 <code>&quot;1200.00&quot;</code>，<code>el-input-number</code> 等数字组件直接异常。在全局 <code>transform.interceptor.ts</code> 加 <code>normalizeDecimals()</code> 统一还原；</li>
 <li><strong><code>COUNT(*)</code> 返回 BigInt</strong>：JSON 序列化直接崩，报表接口报错；</li>
-<li><strong>业务错误走 HTTP 200 + <code>code!==0</code> 时响应体 <code>data</code> 被丢弃</strong>：前端拿不到错误详情里的数字（如信用超额的各项金额），只能正则解析后端文案——正确做法是给错误对象补 <code>data</code> 字段。</li>
+<li><strong>业务错误走 HTTP 200 + <code>code!==0</code> 时响应体 <code>data</code> 被丢弃</strong>：前端拿不到错误详情里的数字（如信用超额的各项金额），只能正则解析后端文案，正确做法是给错误对象补 <code>data</code> 字段。</li>
 </ul>
 <h2 id="四、数据库结构管理"><a href="#四、数据库结构管理" class="headerlink" title="四、数据库结构管理"></a>四、数据库结构管理</h2><ul>
 <li><strong>富文本列建成 <code>varchar(191)</code></strong>（约 60 汉字）存不下正文，seed 数据直接 P2000 报错。注意 <code>TEXT</code> 列<strong>不能有默认值</strong>，须在代码里显式赋值；</li>
-<li><strong>MySQL 列名大小写不敏感</strong>：<code>userId</code> 与 <code>userid</code> 同时出现报重复列，迁移中途失败（踩了两次）——命名上刻意避开（如统一用 <code>uid</code>&#x2F;<code>userCode</code>）；</li>
+<li><strong>MySQL 列名大小写不敏感</strong>：<code>userId</code> 与 <code>userid</code> 同时出现报重复列，迁移中途失败（踩了两次），命名上刻意避开（如统一用 <code>uid</code>&#x2F;<code>userCode</code>）；</li>
 <li><strong><code>prisma migrate dev</code> 在无建库权限的账号下不可用</strong>（无法创建 shadow database），正确流程是：</li>
 </ul>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">prisma migrate diff --from-schema-datasource --to-schema-datamodel --script</span><br><span class="line"><span class="comment"># 落进 prisma/migrations/ 后</span></span><br><span class="line">prisma migrate deploy &amp;&amp; prisma generate</span><br></pre></td></tr></table></figure>
@@ -322,7 +322,7 @@
 <li><strong>SQL 列名拼接注入</strong>：多处 INSERT&#x2F;UPDATE 把客户端 JSON 的键名直接拼进 SQL 标识符（表名有白名单、列名没有）。修复：建列名白名单注册表，白名单外的键静默丢弃并告警；</li>
 <li><strong>跨租户越权</strong>：<code>distributor_id</code> 全取自 query&#x2F;body，从不与会话中的租户比对；不传参时 WHERE 为空直接返回全部数据。原则：租户维度一律取自会话，客户端传参只做校验；</li>
 <li><strong>路由前缀判断 bug</strong>：<code>pathname.startsWith(&#39;/api/distributor&#39;)</code> 会意外放行 <code>/api/distributors</code>（复数形式）；</li>
-<li><strong>审计绕过</strong>：日志落库判断用了含 query 的完整 URL，请求带 <code>?/auth/login</code> 即不落库——应使用 <code>req.path</code>；</li>
+<li><strong>审计绕过</strong>：日志落库判断用了含 query 的完整 URL，请求带 <code>?/auth/login</code> 即不落库，应使用 <code>req.path</code>；</li>
 <li><strong><code>@Roles</code> 漏挂</strong>：报表接口缺角色限制，任何登录用户可读财务汇总；扫描脚本只匹配方法级装饰器会漏掉类级 <code>@Roles(&#39;admin&#39;)</code>；</li>
 <li><strong>时间安全比较</strong>：内部令牌判断用 <code>===</code>（非常量时间）→ 应改 <code>crypto.timingSafeEqual</code>；</li>
 <li><strong>验证码的”人类可读、机器不可提取”</strong>：SVG 验证码曾在文本节点中明文包含答案（正则秒解，PoC 100% 破解）→ 改七段数码管<strong>几何绘制</strong>（无文本节点）+ 安全随机数。</li>

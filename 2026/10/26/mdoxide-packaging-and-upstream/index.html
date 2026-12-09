@@ -281,26 +281,26 @@
     <div class="post-body" itemprop="articleBody"><blockquote>
 <p>本文是《<a href="/2026/10/26/desktop-editor-ime-export-performance/">自己写的编辑器卡在哪</a>》的续篇，记录打包 CI、桌面集成与跟上游大版本同步的经验。</p>
 </blockquote>
-<h2 id="八、打包与-CI-的四个坑"><a href="#八、打包与-CI-的四个坑" class="headerlink" title="八、打包与 CI 的四个坑"></a>八、打包与 CI 的四个坑</h2><p><strong><code>Cargo.lock</code> 没提交，CI 直接失败。</strong> 功能提交只带了 <code>Cargo.toml</code> 和源码，CI 用 <code>cargo check --locked</code>，报 <code>the lock file needs to be updated but --locked was passed</code>。锁文件是仓库产物，必须一起提交；提交前本地先跑一次 <code>--locked</code> 验证自洽。</p>
+<h2 id="八、打包与-CI-的四个坑"><a href="#八、打包与-CI-的四个坑" class="headerlink" title="八、打包与 CI 的四个坑"></a>八、打包与 CI 的四个坑</h2><p><strong><code>Cargo.lock</code> 没提交，CI 直接失败。</strong> 功能提交只带了 <code>Cargo.toml</code> 和源码，CI 用 <code>cargo check --locked</code>，报 <code>the lock file needs to be updated but --locked was passed</code>。锁文件是仓库产物，必须一起提交。提交前本地先跑一次 <code>--locked</code> 验证自洽。</p>
 <p><strong>NSIS 的相对路径基准是「脚本所在目录」。</strong> 不是仓库根。<code>File</code>&#x2F;<code>OutFile</code> 写成 <code>target/release/mdoxide.exe</code> 会找不到，要写成 <code>..\..\target\release\mdoxide.exe</code>。</p>
 <p><strong>Windows runner 没有 <code>makensis</code>。</strong> release workflow 里要先装（Chocolatey），否则 Windows 包永远出不来。</p>
 <p><strong>Dependabot 会把「工具链版本的 ref」当成 action 版本升级。</strong> <code>dtolnay/rust-toolchain@1.92.0</code> 指的是 <strong>Rust 版本</strong>（由 <code>rust-toolchain.toml</code> 固定），Dependabot 却把它当 action 版本提到 <code>1.120.0</code>，必然失败 → 加 ignore 规则。</p>
-<p>另外一条经验：版本号从 tag 里取时别混入 <code>v</code> 前缀；本地残留的旧 tag 要先删再重新指向当前发布提交，否则 release workflow 一直是「没有新 tag」。</p>
+<p>另外一条经验：版本号从 tag 里取时别混入 <code>v</code> 前缀。本地残留的旧 tag 要先删再重新指向当前发布提交，否则 release workflow 一直是「没有新 tag」。</p>
 <h2 id="九、附：桌面集成的另外两处"><a href="#九、附：桌面集成的另外两处" class="headerlink" title="九、附：桌面集成的另外两处"></a>九、附：桌面集成的另外两处</h2><p>同一个月的两个桌面问题，性质类似，一起记。</p>
-<p><strong>Wayland 下窗口能力是空的。</strong> 想让小工具固定在角落、置顶、不在任务栏出现——在 winit 的 Wayland 后端里，<code>set_visible</code>、<code>set_outer_position</code>、<code>set_window_level</code> <strong>全是空实现</strong>（源码注释直接写 “Not possible on Wayland.”），<code>set_minimized(true)</code> 也无法取消。要做全功能得自己写 layer-shell 后端（估 800–1500 行新代码，且 GNOME 不实现该协议），实际选择是<strong>继续走 XWayland</strong>。</p>
+<p><strong>Wayland 下窗口能力是空的。</strong> 想让小工具固定在角落、置顶、不在任务栏出现，在 winit 的 Wayland 后端里，<code>set_visible</code>、<code>set_outer_position</code>、<code>set_window_level</code> <strong>全是空实现</strong>（源码注释直接写 “Not possible on Wayland.”），<code>set_minimized(true)</code> 也无法取消。要做全功能得自己写 layer-shell 后端（估 800–1500 行新代码，且 GNOME 不实现该协议），实际选择是<strong>继续走 XWayland</strong>。</p>
 <p><strong>X11 下任务栏也不会自己让开。</strong> KWin 不会因为窗口是 Utility 就跳过任务栏，而 winit 的 X11 后端又没有 <code>skip_taskbar</code> 接口（只有 Windows 有）。只能自己发 EWMH 消息：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">_NET_WM_STATE_SKIP_TASKBAR</span><br><span class="line">_NET_WM_STATE_SKIP_PAGER</span><br></pre></td></tr></table></figure>
 
-<p>要注意<strong>窗口还没被窗口管理器接管时，这两条消息会被丢弃</strong>——发送后要回读 <code>_NET_WM_STATE</code> 确认，失败就重试（实践里最多重试 10 次、约 5 秒）。</p>
+<p>要注意<strong>窗口还没被窗口管理器接管时，这两条消息会被丢弃</strong>，发送后要回读 <code>_NET_WM_STATE</code> 确认，失败就重试（实践里最多重试 10 次、约 5 秒）。</p>
 <p><strong>KDE 维护两套 MIME 关联文件。</strong> 系统设置里改默认应用，一切换页面就回滚、双击文件还是老程序打开。原因是：KCM 和右键菜单只写 <code>~/.config/mimeapps.list</code>，而<strong>运行时优先读 <code>~/.config/kde-mimeapps.list</code></strong>，系统级 <code>/usr/share/applications/kde-mimeapps.list</code> 又提供了默认值。三份文件叠在一起，只改 GUI 那份永远不生效。</p>
-<p>定位方法很实用：<strong>把默认指向一个无界面的测试应用，看谁被真正拉起</strong>——由此确定运行时到底读的是哪份配置。</p>
-<p>还有一层：<strong>「直接关联」优先于「父 MIME 继承」</strong>。一个 desktop 同时声明 <code>text/plain;text/markdown;text/x-markdown</code> 时，去重后目标 MIME 只剩继承关系，强度低于另一个直接声明它的应用——表现就是「设了默认却打不开」。</p>
+<p>定位方法很实用：<strong>把默认指向一个无界面的测试应用，看谁被真正拉起</strong>，由此确定运行时到底读的是哪份配置。</p>
+<p>还有一层：<strong>「直接关联」优先于「父 MIME 继承」</strong>。一个 desktop 同时声明 <code>text/plain;text/markdown;text/x-markdown</code> 时，去重后目标 MIME 只剩继承关系，强度低于另一个直接声明它的应用，表现就是「设了默认却打不开」。</p>
 <h2 id="十、从「能用」到「耐用」：0-5-到-0-6-补的几道关"><a href="#十、从「能用」到「耐用」：0-5-到-0-6-补的几道关" class="headerlink" title="十、从「能用」到「耐用」：0.5 到 0.6 补的几道关"></a>十、从「能用」到「耐用」：0.5 到 0.6 补的几道关</h2><p>前九个方向解决的是「能不能用」，后面几个版本补的是「用久了会不会坏」。</p>
 <p><strong>重载入口只能有一个。</strong> 文件被外部修改时，编辑器有磁盘监听、窗口聚焦、手动刷新三个触发点。多个入口各自读盘，会互相覆盖未保存内容。做法是收敛成 <code>replace_from_disk</code> 单一入口，并用 <code>revision</code> 门控缓存：内容版本没变就不重建 AST。</p>
-<p><strong>启动恢复要收敛，写入要增量。</strong> 恢复流程原来会重建整份文档再比较，大文件下启动明显变慢；改成只回放差异，并给 AST 设 64 MB 上限，超限就退化为纯文本视图，避免恢复时把内存打满。</p>
-<p><strong>持久化要「耐久」而不是「写了」。</strong> 直接从内存写文件，进程在写一半时崩溃就是半个 JSON。做法是 tmp + rename 原子写、配置保留 <code>.bak</code>、<code>RecoveryWriter</code> 后台串行写；索引更新加 400 ms debounce 且只跑一个 worker，否则每次按键都触发一次索引重建。</p>
+<p><strong>启动恢复要收敛，写入要增量。</strong> 恢复流程原来会重建整份文档再比较，大文件下启动明显变慢。改成只回放差异，并给 AST 设 64 MB 上限，超限就退化为纯文本视图，避免恢复时把内存打满。</p>
+<p><strong>持久化要「耐久」而不是「写了」。</strong> 直接从内存写文件，进程在写一半时崩溃就是半个 JSON。做法是 tmp + rename 原子写、配置保留 <code>.bak</code>、<code>RecoveryWriter</code> 后台串行写。索引更新加 400 ms debounce 且只跑一个 worker，否则每次按键都触发一次索引重建。</p>
 <p><strong>正文所有权要收敛到 <code>Document</code>。</strong> 早期 <code>Tab</code> 直接持有 <code>content</code>，渲染、保存、恢复各自拿 <code>&amp;mut</code>，借用冲突只能靠拆字段绕。0.6.5 把正文收进 <code>Document</code>，<code>state.rs</code> 按职责拆分，<code>Tab</code> 只留 id 与元数据。</p>
-<p><strong>安全边界要显式写出来。</strong> 代码执行、HTML 预览、终端嵌入都是「能跑任意内容」的入口，默认关闭，开启时给出明确提示；AST 大小上限同时防住恶意深层嵌套。</p>
+<p><strong>安全边界要显式写出来。</strong> 代码执行、HTML 预览、终端嵌入都是「能跑任意内容」的入口，默认关闭，开启时给出明确提示。AST 大小上限同时防住恶意深层嵌套。</p>
 <p><strong>主题要跟系统走，但不能每次启动都覆盖用户选择。</strong> 从本机 Zed 主题文件读出 <code>duskfox-blurred</code> 的色号，窗口 <code>with_transparent(true)</code> + 全透明 <code>clear_color</code>，再由 KWin 的模糊窗口规则补上背景模糊，观感接近 Zed。配置里加 <code>language_explicit</code>：旧配置没有该字段时每次启动跟随系统区域设置，用户手动选过语言后才固定。</p>
 <p>几个只在重构时才会遇到的坑：</p>
 <ul>
@@ -310,8 +310,8 @@
 <li><strong>TextEdit 的状态会在右键菜单动作前被 move</strong>：菜单编辑后状态丢失。统一在菜单处理结束后再保存状态。</li>
 <li><strong>改了行高&#x2F;主题，测试还写死旧值</strong>：断言行高 20px、主题循环没包含 Duskfox，CI 直接红。测试要引用 <code>FIXED_LINE_HEIGHT</code> 常量，主题循环跟着枚举走。</li>
 </ul>
-<p><strong>构建策略也要认账</strong>：release 二进制 51 MB、xz 压到 18.3 MB，刚好达 ≤20 MB；15 MB &#x2F; 36 万行文档后台加载不阻塞 UI、峰值 RSS 约 564 MB。<code>cargo clean</code> 一次清掉 16121 个文件 &#x2F; 10.1 GiB 之后，规则改成「不在本机构建或跑测试，全部走 GitHub Actions」——本地只做 <code>cargo check</code> 与格式化。</p>
-<h2 id="十一、跟上游大版本同步：不能-merge，只能按行为重写"><a href="#十一、跟上游大版本同步：不能-merge，只能按行为重写" class="headerlink" title="十一、跟上游大版本同步：不能 merge，只能按行为重写"></a>十一、跟上游大版本同步：不能 merge，只能按行为重写</h2><p>编辑器后来对齐了一次上游（Ferrite v0.3.1）。两边从共同基点之后各走了 376 &#x2F; 397 个提交，src 差异 212 个文件、+145,476&#x2F;−21,054 行——<strong>直接 merge 或 cherry-pick 都不可行</strong>，只能挑选可移植的行为逐项重写。</p>
+<p><strong>构建策略也要认账</strong>：release 二进制 51 MB、xz 压到 18.3 MB，刚好达 ≤20 MB。15 MB &#x2F; 36 万行文档后台加载不阻塞 UI、峰值 RSS 约 564 MB。<code>cargo clean</code> 一次清掉 16121 个文件 &#x2F; 10.1 GiB 之后，规则改成「不在本机构建或跑测试，全部走 GitHub Actions」，本地只做 <code>cargo check</code> 与格式化。</p>
+<h2 id="十一、跟上游大版本同步：不能-merge，只能按行为重写"><a href="#十一、跟上游大版本同步：不能-merge，只能按行为重写" class="headerlink" title="十一、跟上游大版本同步：不能 merge，只能按行为重写"></a>十一、跟上游大版本同步：不能 merge，只能按行为重写</h2><p>编辑器后来对齐了一次上游（Ferrite v0.3.1）。两边从共同基点之后各走了 376 &#x2F; 397 个提交，src 差异 212 个文件、+145,476&#x2F;−21,054 行，<strong>直接 merge 或 cherry-pick 都不可行</strong>，只能挑选可移植的行为逐项重写。</p>
 <p>先写一份「可移植项清单」，按 P0&#x2F;P1&#x2F;P2 分级，每项标注「直接移植 &#x2F; 改造后移植 &#x2F; 只借鉴 &#x2F; 不移植」。红线项（视频 WebView、多窗口、多实例、LSP、拼写检查、各平台安装器）明确不碰，避免把上游的架构假设带进来。</p>
 <p><strong>P0 数据安全，9 项全做：</strong></p>
 <ul>
@@ -323,12 +323,12 @@
 <li>引用块编辑前缀、Split 撤销交错、退出&#x2F;全关保存全部标签、恢复与自动保存清理。</li>
 </ul>
 <p><strong>P1 21 项，除「统一 Rope」外全做</strong>：Tab&#x2F;Shift+Tab 缩进、标签右键菜单、Alt+Z 换行、Ctrl+Shift+R 重载、Unicode 大小写折叠搜索、设置防抖落盘、连续输入合并撤销；frontmatter 属性卡片、预览锁定、渲染&#x2F;分屏查找滚动、系统 Emoji 回退、损坏配置改名备份、本地链接与图片按文档目录解析、剪贴板图片写入 <code>assets/</code>；<code>&lt;details&gt;/&lt;summary&gt;</code> 与 <code>&lt;div align&gt;</code> 的 AST&#x2F;渲染、可导航块注册表 + 块光标、设置搜索逐行匹配控件、渲染视图独立字体、文件树活动行高亮。</p>
-<p>还有一个打开策略的收口：<code>open_file_smart</code> 在创建标签前只读前 8KB，判定为二进制就交给系统默认应用并弹 toast，返回 <code>Result&lt;Option&lt;usize&gt;&gt;</code>；6 个调用点（打开&#x2F;拖放&#x2F;快速切换&#x2F;CLI&#x2F;文件树&#x2F;二次实例）全部跟着改。</p>
+<p>还有一个打开策略的收口：<code>open_file_smart</code> 在创建标签前只读前 8KB，判定为二进制就交给系统默认应用并弹 toast，返回 <code>Result&lt;Option&lt;usize&gt;&gt;</code>。6 个调用点（打开&#x2F;拖放&#x2F;快速切换&#x2F;CLI&#x2F;文件树&#x2F;二次实例）全部跟着改。</p>
 <p><strong>P2 是锦上添花</strong>：Mermaid 第二波（<code>fa:fa-*</code>、多索引 <code>linkStyle</code>、<code>%% @pos</code>、<code>autonumber</code>）、图表 popup viewer（0.5–3.0×、双轴拖动）、完整 gitGraph（commit&#x2F;branch&#x2F;cherry-pick&#x2F;三种布局）、Nerd Font 私用区回退、Linux 主选区、原生系统标题栏、运行时统计模块。</p>
 <p>这一轮新增 24 个回归测试。几个只在「跨分支移植」时才会踩的坑：</p>
 <ul>
 <li><strong>旧依赖会在最新 stable 编译器上编译失败</strong>：CI 报 never-type 推断错误，源头是 <code>rfd 0.14 → ashpd 0.8.1</code>；升级 <code>rfd 0.17</code> 即解。</li>
-<li><strong>撤销合并的范围过宽会破坏历史语义</strong>：连续输入合并成一次撤销后，测试失败——合并逻辑覆盖到了非 Raw 编辑路径，必须限定作用域。</li>
+<li><strong>撤销合并的范围过宽会破坏历史语义</strong>：连续输入合并成一次撤销后，测试失败，合并逻辑覆盖到了非 Raw 编辑路径，必须限定作用域。</li>
 <li><strong>计划文档「勾选即完成」不是完成证据</strong>：两项被标已完成，实际一个仍直接返回二进制错误、另一个只有说明没有 fixture；校验器连续 13 次判未闭环，补实现才过。</li>
 <li><strong>tag 同名但指向不同提交</strong>：上游 <code>v0.2.7</code>–<code>v0.3.1</code> 与本项目同名，<code>git fetch --tags</code> 会拒绝覆盖；对比只用 <code>upstream/master</code>，或把上游 tag 抓到独立命名空间。</li>
 <li><strong>gitGraph 用 <code>split(&quot;id:&quot;)</code> 解析会错</strong>：带引号的值和重复 <code>tag:</code> 都解析不对，要重写属性解析器并补测试。</li>
@@ -338,30 +338,30 @@
 <h2 id="十二、告警清零与两个自动工具的坑"><a href="#十二、告警清零与两个自动工具的坑" class="headerlink" title="十二、告警清零与两个自动工具的坑"></a>十二、告警清零与两个自动工具的坑</h2><p><strong>编译告警从 33 条清到 0</strong>，顺手净删了 374 行死代码——MarkText 化改造时留下的孤儿函数（<code>lsp_status_bar_text</code>、logo 纹理三件套之类）、egui 0.34 的 deprecated API 迁移、测试专用方法加 <code>#[cfg(test)]</code> 门控。清零本身不难，难的是忍住「顺手重构」的冲动：只删告警直接指向的死代码，其余不动。</p>
 <p>这一步引出两个自动工具的坑，都跟「跨平台」有关：</p>
 <ul>
-<li><strong><code>cargo fix</code> 会在 Linux 上「修坏」Windows</strong>：它把只在 Windows 分支使用的变量改名加下划线、去掉 <code>mut</code>——Linux 编译确实更干净了，但 Windows job 用原名直接编译失败。正解是 <code>#[cfg_attr(not(windows), allow(unused_variables))]</code> 表达「仅 Windows 使用」，<strong>不要让自动工具碰条件编译的名字</strong>；</li>
+<li><strong><code>cargo fix</code> 会在 Linux 上「修坏」Windows</strong>：它把只在 Windows 分支使用的变量改名加下划线、去掉 <code>mut</code>，Linux 编译确实更干净了，但 Windows job 用原名直接编译失败。正解是 <code>#[cfg_attr(not(windows), allow(unused_variables))]</code> 表达「仅 Windows 使用」，<strong>不要让自动工具碰条件编译的名字</strong>；</li>
 <li><strong>CI 的 <code>cancelled</code> 不是失败</strong>：新推送排队时会自动取消正在跑的 job，第一次看到 Windows job 变灰还以为测试挂了。判断依据只有 job 的 conclusion 字段，不是颜色。</li>
 </ul>
-<p>另一个小坑：<code>#[test]</code> 只能用于自由函数，写进 <code>impl</code> 块里直接编译错误——测试统一放文件末尾的 <code>#[cfg(test)] mod tests</code>。</p>
+<p>另一个小坑：<code>#[test]</code> 只能用于自由函数，写进 <code>impl</code> 块里直接编译错误。测试统一放文件末尾的 <code>#[cfg(test)] mod tests</code>。</p>
 <h2 id="十三、把-MarkText-的特性搬过来：34-项差距与-12-项落地"><a href="#十三、把-MarkText-的特性搬过来：34-项差距与-12-项落地" class="headerlink" title="十三、把 MarkText 的特性搬过来：34 项差距与 12 项落地"></a>十三、把 MarkText 的特性搬过来：34 项差距与 12 项落地</h2><p>编辑器跟上游比功能，很容易陷入「看到缺什么就补什么」的散点模式。这次先把差距做成清单：基于 marktext <code>0.24.0-dev</code>（<code>95a14e5c</code>）的 Muya 块&#x2F;控件清单和近 30 个 feat 提交，逐项对照本分支现状，输出 34 项差异——渲染 4 项、编辑器交互 13 项、桌面 17 项，每项写清上游实现、本分支状态、优先级、实施要点。</p>
-<p>清单本身先抓出一个乌龙：初版断言「代码块语言选择器缺失」，实际本分支早就有 ComboBox，只是文档没写——<strong>调研结论也要对照代码复核，不能只凭印象</strong>。</p>
-<p>第一批只挑了 12 项，都是「上游有、实现路径清楚」的：脚注渲染（comrak 已经解析了，渲染层却走 fallback——要按首次引用顺序编号、文末补定义块）、上标&#x2F;描述列表、表格棋盘插入（6×8 悬浮棋盘，行列夹紧 2–20 &#x2F; 1–12）、标题 chevron 折叠、折叠全部&#x2F;展开全部、slash 菜单（<code>^[/、]\S*$</code> 触发，12 类块候选）、Emoji <code>:prefix</code> 补全、复制为 HTML、图片悬停工具、图片 <code>width</code> 字段 + 拖拽手柄、GitHub slug 锚点、设置搜索纳入快捷键。</p>
+<p>清单本身先抓出一个乌龙：初版断言「代码块语言选择器缺失」，实际本分支早就有 ComboBox，只是文档没写，<strong>调研结论也要对照代码复核，不能只凭印象</strong>。</p>
+<p>第一批只挑了 12 项，都是「上游有、实现路径清楚」的：脚注渲染（comrak 已经解析了，渲染层却走 fallback，要按首次引用顺序编号、文末补定义块）、上标&#x2F;描述列表、表格棋盘插入（6×8 悬浮棋盘，行列夹紧 2–20 &#x2F; 1–12）、标题 chevron 折叠、折叠全部&#x2F;展开全部、slash 菜单（<code>^[/、]\S*$</code> 触发，12 类块候选）、Emoji <code>:prefix</code> 补全、复制为 HTML、图片悬停工具、图片 <code>width</code> 字段 + 拖拽手柄、GitHub slug 锚点、设置搜索纳入快捷键。</p>
 <p>几个坑值得单独记：</p>
 <ul>
 <li><strong>块级 <code>&lt;img&gt;</code> 不是 <code>HtmlInline</code></strong>：独立一行 <code>&lt;img ...&gt;</code> 在 comrak 里解析成 <code>HtmlBlock</code>，转换层只处理 <code>HtmlInline</code> 就永远找不到 Image 节点。测试报的是「找不到」而不是「解析错」，方向很容易查歪；</li>
 <li><strong>折叠隐藏块要真正不占高度</strong>：只隐藏内容、不把高度和块间距清 0，滚动范围会偏大、4 个折叠测试全挂；折叠状态一变还要让视口高度缓存失效（<code>fold_signature</code>）；</li>
-<li><strong>取消链接缺列号</strong>：<code>MarkdownNode</code> 没保留内联链接的列号，无法精确定位 <code>[text](url)</code> 里的 URL，只能列为「要改 AST」的阻塞项——<strong>AST 里没存的信息，UI 层再聪明也补不回来</strong>；</li>
+<li><strong>取消链接缺列号</strong>：<code>MarkdownNode</code> 没保留内联链接的列号，无法精确定位 <code>[text](url)</code> 里的 URL，只能列为「要改 AST」的阻塞项，<strong>AST 里没存的信息，UI 层再聪明也补不回来</strong>；</li>
 <li><strong>图片缩放要动公共 AST</strong>：<code>Image</code> 节点原本没有 width 字段，新增字段属于公共结构变更，要先列授权项再做。</li>
 </ul>
-<p>这批做完发 v0.8.5：12 项特性、9 个提交、20 个新测试，4 平台 6 个包。剩下 20 多项留在清单里，按「用户真的会用」排序，不按「上游有」排序——不然永远在追一个别人的待办列表。</p>
+<p>这批做完发 v0.8.5：12 项特性、9 个提交、20 个新测试，4 平台 6 个包。剩下 20 多项留在清单里，按「用户真的会用」排序，不按「上游有」排序，不然永远在追一个别人的待办列表。</p>
 <h2 id="十四、跟上游实验分支：两项修复的行为级移植"><a href="#十四、跟上游实验分支：两项修复的行为级移植" class="headerlink" title="十四、跟上游实验分支：两项修复的行为级移植"></a>十四、跟上游实验分支：两项修复的行为级移植</h2><p>上游 Ferrite 的 <code>0.3.2-experimental</code> 分支比 master 多跑了几个提交，其中两个是真正的代码修复：<code>ae244cf</code>（表格换行行距）和 <code>5c61329</code>（换行行光标保持 + <code>materialize_text</code>）。这两个都值得跟，但都不能 cherry-pick。</p>
-<p>原因是 <code>5c61329</code> 的换行行 Up&#x2F;Down 依赖上游的 <code>TextBuffer</code>，而本项目的 raw 编辑器是自研的 <code>MDOxideEditor</code>——补丁落地了也编译不过。只能按行为重写，改 13 个文件、+300&#x2F;−71，补 5 个测试。</p>
+<p>原因是 <code>5c61329</code> 的换行行 Up&#x2F;Down 依赖上游的 <code>TextBuffer</code>，而本项目的 raw 编辑器是自研的 <code>MDOxideEditor</code>。补丁落地了也编译不过。只能按行为重写，改 13 个文件、+300&#x2F;−71，补 5 个测试。</p>
 <p>两个修复的具体做法：</p>
 <ul>
-<li><strong>表格墨迹溢出</strong>：只复用 <code>table_cell_layout_job</code> 测量再加 2px 余量不够——中文和斜体字形的 <code>mesh_bounds</code> 会超出 logical box，下一行直接盖上来。新增 <code>table_cell_galley_height</code>，把墨迹高度计入行高；</li>
+<li><strong>表格墨迹溢出</strong>：只复用 <code>table_cell_layout_job</code> 测量再加 2px 余量不够，中文和斜体字形的 <code>mesh_bounds</code> 会超出 logical box，下一行直接盖上来。新增 <code>table_cell_galley_height</code>，把墨迹高度计入行高；</li>
 <li><strong>换行行光标漂移</strong>：没有真实行断点时，Up&#x2F;Down 会按估算跳错行。渲染时从 galley 提取 <code>WrapInfo.row_starts</code>，按断点查行号，同时记住行内像素 x，上下移动才不飘。</li>
 </ul>
-<p>发 v0.8.6 时老问题又演了一遍：<code>Cargo.toml</code>、<code>Cargo.lock</code>、NSIS 三处版本号必须同步，漏一处发布产物就版本不一致；CI 这次一次通过（Linux + Windows，15m49s），6 个包齐全。</p>
-<p>顺带记两条环境性的：<code>/home/zemi/MyWork/marktext</code> 目录已经不存在了，之前 34 项特性差异文档的比对源要重新 clone；CI 排队 20 分钟以上是常态，不要当成卡死重推——新推送会把旧 run 取消掉，最后只看最新提交的结论。</p>
+<p>发 v0.8.6 时老问题又演了一遍：<code>Cargo.toml</code>、<code>Cargo.lock</code>、NSIS 三处版本号必须同步，漏一处发布产物就版本不一致。CI 这次一次通过（Linux + Windows，15m49s），6 个包齐全。</p>
+<p>顺带记两条环境性的：<code>/home/zemi/MyWork/marktext</code> 目录已经不存在了，之前 34 项特性差异文档的比对源要重新 clone；CI 排队 20 分钟以上是常态，不要当成卡死重推，新推送会把旧 run 取消掉，最后只看最新提交的结论。</p>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>这一段的主线是「从能用到耐用」：打包链路要能稳定出包、桌面集成要能站在系统那一侧、跟上游同步要按行为重写而不是 merge。</p>
 <ul>
 <li><strong>打包</strong>：锁文件、NSIS 路径基准、Windows runner 的工具安装，三个都可能让发布直接失败；</li>

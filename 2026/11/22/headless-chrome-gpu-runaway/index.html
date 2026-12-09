@@ -282,9 +282,9 @@
 <p>下面是我从头查到尾的过程：真凶藏在进程树的第二层，而且「关闭」这个动作本身也是坏的。</p>
 <span id="more"></span>
 
-<h2 id="一、症状与第一层误判"><a href="#一、症状与第一层误判" class="headerlink" title="一、症状与第一层误判"></a>一、症状与第一层误判</h2><p>用户侧的观察是「agent-browser 退不出去且持续消耗 CPU」。直接看主进程：PID 95820 只有 0.1%，Chrome 主进程 95840 也才 0.4%——<strong>顶层进程的 CPU 数字会骗人</strong>。</p>
+<h2 id="一、症状与第一层误判"><a href="#一、症状与第一层误判" class="headerlink" title="一、症状与第一层误判"></a>一、症状与第一层误判</h2><p>用户侧的观察是「agent-browser 退不出去且持续消耗 CPU」。直接看主进程：PID 95820 只有 0.1%，Chrome 主进程 95840 也才 0.4%。<strong>顶层进程的 CPU 数字会骗人</strong>。</p>
 <p>按进程树往下翻一层才看到真凶：Chrome 的 GPU 子进程（<code>--type=gpu-process</code>，PID 104231）占用 <strong>508% CPU、21 个线程</strong>。</p>
-<p>一个量化证据让它无可辩驳：该进程实际存活 2 分 05 秒，却消耗了 680 秒 CPU（用户态 626.9s + 内核态 53.2s）——<strong>5.4 倍于真实时长</strong>，这是死循环的特征，不是「正常的忙」。</p>
+<p>一个量化证据让它无可辩驳：该进程实际存活 2 分 05 秒，却消耗了 680 秒 CPU（用户态 626.9s + 内核态 53.2s），<strong>5.4 倍于真实时长</strong>，这是死循环的特征，不是「正常的忙」。</p>
 <p>方法本身值得记：<code>ps</code> 看百分比不够，要读 <code>/proc/&lt;pid&gt;/stat</code> 里的累计 CPU 时间，和进程实际存活时间对比。比值远大于 1（且持续增长）就是失控。</p>
 <h2 id="二、为什么-GPU-进程会死循环"><a href="#二、为什么-GPU-进程会死循环" class="headerlink" title="二、为什么 GPU 进程会死循环"></a>二、为什么 GPU 进程会死循环</h2><p>这台机器没有独显直通，Chrome 用 SwiftShader 做软件渲染（<code>--use-angle=swiftshader-webgl --enable-unsafe-swiftshader</code>）。打开重动画页面时：</p>
 <ol>
@@ -295,20 +295,20 @@
 <p>每一轮都烧一遍满载 CPU，所以累计 CPU 时间远超存活时间。</p>
 <h2 id="三、为什么「关闭」也关不掉"><a href="#三、为什么「关闭」也关不掉" class="headerlink" title="三、为什么「关闭」也关不掉"></a>三、为什么「关闭」也关不掉</h2><p>三个因素叠在一起：</p>
 <ul>
-<li><code>--headless=new --ozone-platform=headless</code> <strong>从头到尾没有窗口</strong>——用户想「关窗口」根本没有可关的东西；</li>
-<li>daemon 的原生父进程退出后，被 reparent 到 <code>systemd --user</code>（PID 1374），<strong>不是任何上层应用</strong>——关掉上层应用不会回收它；</li>
-<li>Chrome 的优雅关闭要等 GPU 进程确认退出，而 GPU 进程正满载死循环、不响应关闭消息；<code>close</code> 命令又只有 <code>--all</code> &#x2F; <code>--session</code>，<strong>没有 <code>--force</code> &#x2F; <code>--timeout</code></strong>——只能干等。</li>
+<li><code>--headless=new --ozone-platform=headless</code> <strong>从头到尾没有窗口</strong>，用户想「关窗口」根本没有可关的东西；</li>
+<li>daemon 的原生父进程退出后，被 reparent 到 <code>systemd --user</code>（PID 1374），<strong>不是任何上层应用</strong>，关掉上层应用不会回收它；</li>
+<li>Chrome 的优雅关闭要等 GPU 进程确认退出，而 GPU 进程正满载死循环、不响应关闭消息；<code>close</code> 命令又只有 <code>--all</code> &#x2F; <code>--session</code>，<strong>没有 <code>--force</code> &#x2F; <code>--timeout</code></strong>，只能干等。</li>
 </ul>
 <h2 id="四、处置与预防"><a href="#四、处置与预防" class="headerlink" title="四、处置与预防"></a>四、处置与预防</h2><p><strong>正常路径</strong>：显式执行 <code>agent-browser close --all</code>，会话关闭、端口释放、<code>/tmp/agent-browser-chrome-*</code> 自动清理。</p>
 <p><strong>卡死时的强杀顺序</strong>（顺序很重要）：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">pkill -f <span class="string">&quot;agent-browser-chrome&quot;</span>   <span class="comment"># 先杀 chrome 子进程</span></span><br><span class="line">pkill -f <span class="string">&quot;agent-browser-linux-x64&quot;</span> <span class="comment"># 再杀主进程</span></span><br></pre></td></tr></table></figure>
 
-<p>顺序反了会留下孤儿 GPU 进程继续烧 CPU——主进程死了，GPU 进程不会跟着退。</p>
+<p>顺序反了会留下孤儿 GPU 进程继续烧 CPU，主进程死了，GPU 进程不会跟着退。</p>
 <p><strong>两个不要误杀的细节</strong>：关闭后残留的 <code>chrome_crashpad_handler</code> 要先查 PPID 与 cmdline 归属（可能属于 QQ 或别的应用），不要盲目 kill；重渲染页面从源头加 <code>--disable-gpu</code>，避免软件 WebGL 压满 CPU。</p>
 <h2 id="五、把结论固化下来"><a href="#五、把结论固化下来" class="headerlink" title="五、把结论固化下来"></a>五、把结论固化下来</h2><p>这类「环境特定」的故障，修完就忘是常态。值得把排查过程写进工具自己的文档：</p>
 <ul>
 <li>详细内容放独立的 <code>LOCAL-TROUBLESHOOTING.md</code>（症状、三层根因、排查命令、处置与预防），主 <code>SKILL.md</code> 只加几行指引——<strong>不要把长文塞进 discovery stub</strong>；</li>
-<li>注意：改技能目录里的文件会让 <code>.skill-lock.json</code> 的 <code>skillFolderHash</code> 与内容不一致，下次技能 CLI 更新可能提示本地修改或直接覆盖——独立文档要在更新后补回；</li>
+<li>注意：改技能目录里的文件会让 <code>.skill-lock.json</code> 的 <code>skillFolderHash</code> 与内容不一致，下次技能 CLI 更新可能提示本地修改或直接覆盖，独立文档要在更新后补回；</li>
 <li>顺手修正记忆里的误判（比如「父进程是某上层应用」），否则下次排查会从错误的父节点开始。</li>
 </ul>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>headless Chrome「退不出去」的排查，三层各有一条教训：</p>
@@ -317,7 +317,7 @@
 <li><strong>根因</strong>：无 GPU 环境下软件渲染重动画页面，会触发 GPU 进程崩溃-重启循环；</li>
 <li><strong>收尾</strong>：headless daemon 被 systemd 收养、close 无 force 语义时，强杀要按「子进程 → 主进程」的顺序，并确认没有孤儿。</li>
 </ul>
-<p>最后一句：<strong>「关不掉」本身就是一个 bug 报告</strong>——如果一个工具没有提供强制退出的路径，排障文档里就要写清楚手动收尾的命令，否则每个用户都要重新踩一遍。</p>
+<p>最后一句：<strong>「关不掉」本身就是一个 bug 报告</strong>。如果一个工具没有提供强制退出的路径，排障文档里就要写清楚手动收尾的命令，否则每个用户都要重新踩一遍。</p>
 
     </div>
 

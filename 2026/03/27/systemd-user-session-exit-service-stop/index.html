@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="用户会话退出导致的级联服务停止TL;DR: 用户 wenyinos (UID 1002) 注销 SSH&#x2F;图形会话导致其 systemd user 实例停止，所有用户级服务（ZeroClaw、CLI Proxy API）被级联终止。解决方案：启用 loginctl enable-linger。  问题分析">
+    <meta name="description" content="用户会话退出导致的级联服务停止TL;DR: 用户 wenyinos (UID 1002) 注销 SSH&#x2F;图形会话导致其 systemd user 实例停止，所有用户级服务（ZeroClaw、CLI Proxy API）被级联终止。解决方案是启用 loginctl enable-linger。  问题分析">
 <meta property="og:type" content="article">
 <meta property="og:title" content="用户会话退出导致的级联服务停止">
 <meta property="og:url" content="https://wiki.wenyinos.com/2026/03/27/systemd-user-session-exit-service-stop/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="用户会话退出导致的级联服务停止TL;DR: 用户 wenyinos (UID 1002) 注销 SSH&#x2F;图形会话导致其 systemd user 实例停止，所有用户级服务（ZeroClaw、CLI Proxy API）被级联终止。解决方案：启用 loginctl enable-linger。  问题分析">
+<meta property="og:description" content="用户会话退出导致的级联服务停止TL;DR: 用户 wenyinos (UID 1002) 注销 SSH&#x2F;图形会话导致其 systemd user 实例停止，所有用户级服务（ZeroClaw、CLI Proxy API）被级联终止。解决方案是启用 loginctl enable-linger。  问题分析">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-03-26T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-03-26T16:00:00.000Z">
@@ -276,9 +276,9 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="用户会话退出导致的级联服务停止"><a href="#用户会话退出导致的级联服务停止" class="headerlink" title="用户会话退出导致的级联服务停止"></a>用户会话退出导致的级联服务停止</h1><p><strong>TL;DR</strong>: 用户 <code>wenyinos</code> (UID 1002) 注销 SSH&#x2F;图形会话导致其 systemd user 实例停止，所有用户级服务（ZeroClaw、CLI Proxy API）被级联终止。解决方案：启用 <code>loginctl enable-linger</code>。</p>
+    <div class="post-body" itemprop="articleBody"><h1 id="用户会话退出导致的级联服务停止"><a href="#用户会话退出导致的级联服务停止" class="headerlink" title="用户会话退出导致的级联服务停止"></a>用户会话退出导致的级联服务停止</h1><p><strong>TL;DR</strong>: 用户 <code>wenyinos</code> (UID 1002) 注销 SSH&#x2F;图形会话导致其 systemd user 实例停止，所有用户级服务（ZeroClaw、CLI Proxy API）被级联终止。解决方案是启用 <code>loginctl enable-linger</code>。</p>
 <hr>
-<h2 id="问题分析"><a href="#问题分析" class="headerlink" title="问题分析"></a>问题分析</h2><h3 id="根本原因"><a href="#根本原因" class="headerlink" title="根本原因"></a>根本原因</h3><p>所有服务运行在用户 <code>wenyinos</code> (UID 1002) 的 systemd user 实例 (<code>user@1002.service</code>) 下，当该用户注销会话时，Linux 默认终止其所有进程和服务。</p>
+<h2 id="问题分析"><a href="#问题分析" class="headerlink" title="问题分析"></a>问题分析</h2><h3 id="根本原因"><a href="#根本原因" class="headerlink" title="根本原因"></a>根本原因</h3><p>所有服务运行在用户 <code>wenyinos</code> (UID 1002) 的 systemd user 实例 (<code>user@1002.service</code>) 下，该用户注销会话后，Linux 默认终止其所有进程和服务。</p>
 <h3 id="关键证据链"><a href="#关键证据链" class="headerlink" title="关键证据链"></a>关键证据链</h3><p>日志显示标准的 <strong>Systemd User Session Shutdown</strong> 流程：</p>
 <ol>
 <li><p><strong>业务服务停止</strong></p>

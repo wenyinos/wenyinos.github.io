@@ -297,7 +297,7 @@
 <li>AI 应用开发 ≠ 调模型、写 Prompt，本质是<strong>产品级 AI 能力的交付</strong>。</li>
 <li>四层结构要分清：模型与算法（能力来源）→ AI 应用（能力封装）→ AI 系统（权限、流程、日志、监控、兜底）→ 业务场景。</li>
 <li>企业真正的瓶颈通常不在模型，而在应用设计：Prompt、上下文、数据、流程控制。</li>
-<li>“能上线”的标准不是效果好，而是：<strong>可评估、成本可控、故障可兜底、有人能维护</strong>。</li>
+<li>“能上线”的标准是<strong>可评估、成本可控、故障可兜底、有人能维护</strong>。</li>
 </ul>
 <h2 id="三、Python"><a href="#三、Python" class="headerlink" title="三、Python"></a>三、Python</h2><ul>
 <li>区分”脚本代码”与”工程代码”：边界清晰、异常有策略、配置不写死、可测试。</li>
@@ -309,10 +309,10 @@
 <li>Tensor 与计算图：动态图意味着什么，它对调试和部署的影响分别是什么。</li>
 <li>训练流程的四个要素：数据管道、损失、优化器、显存。</li>
 <li>工程上真正常踩的：显存泄漏（图没断开）、忘记 <code>no_grad</code>、DataLoader 多进程问题、随机种子不可复现。</li>
-<li>调优的第一步不是调超参，而是<strong>先定位瓶颈</strong>（数据、算力还是显存）。</li>
+<li>调优的第一步是<strong>先定位瓶颈</strong>（数据、算力还是显存）。</li>
 </ul>
 <h2 id="五、Transformer"><a href="#五、Transformer" class="headerlink" title="五、Transformer"></a>五、Transformer</h2><ul>
-<li>用工程语言解释 Self-Attention：它不是”算权重”，而是”信息路由”。</li>
+<li>用工程语言解释 Self-Attention：它是”信息路由”。</li>
 <li>三个必答的”为什么”：为什么要除以 <code>√d</code>、为什么要多头、为什么需要位置编码。</li>
 <li>Encoder-only &#x2F; Decoder-only &#x2F; Encoder-Decoder 的取舍，落到”你的场景需要什么”。</li>
 <li>Masked Attention 在训练与推理中的角色不同，别混着讲。</li>
@@ -355,7 +355,7 @@
 <li>工程型岗位的成长潜力</li>
 <li>是否值得占用一次技术面名额</li>
 </ol>
-<p><strong>风险信号</strong>：只说”风口&#x2F;好找工作”；把工作理解为”接个 API 写个聊天框”；排斥数据清洗、评估、上线后维护这类脏活。</p>
+<p><strong>风险信号</strong>：只说”风口&#x2F;好找工作”。把工作理解为”接个 API 写个聊天框”。排斥数据清洗、评估和上线后维护这类脏活。</p>
 <h2 id="十一、几条通用答题原则"><a href="#十一、几条通用答题原则" class="headerlink" title="十一、几条通用答题原则"></a>十一、几条通用答题原则</h2><ul>
 <li><strong>先给结论，再给依据</strong>——面试官的时间比你想的少。</li>
 <li>讲<strong>取舍</strong>比讲方案值钱：为什么不用另一种，你在权衡什么。</li>

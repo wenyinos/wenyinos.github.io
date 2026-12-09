@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="本文是《桌面环境与输入法合集》的续篇，记录 KDE 主题圆角、GTK 主题移植、Winamp 皮肤格式与 Plasma 壁纸组件的坑。  KDE 主题的窗口圆角：mask-* 不是外形改 Aurorae 窗口装饰时常会误以为 mask-* 是「窗口外形遮罩」，其实在 Plasma 6.8 &#x2F; KDecoration3 里：  mask-* 经 KSvg::FrameSvg::mask(">
+    <meta name="description" content="本文是《桌面环境与输入法合集》的续篇，记录 KDE 主题圆角、GTK 主题移植、Winamp 皮肤格式，以及 Plasma 壁纸组件的坑。  KDE 主题的窗口圆角：mask-* 不是外形改 Aurorae 窗口装饰时常会误以为 mask-* 是「窗口外形遮罩」，其实在 Plasma 6.8 &#x2F; KDecoration3 里：  mask-* 经 KSvg::FrameSvg::mas">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Plasma 主题、壁纸与 Winamp 皮肤">
 <meta property="og:url" content="https://wiki.wenyinos.com/2023/06/27/plasma-theme-wallpaper-skins/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="本文是《桌面环境与输入法合集》的续篇，记录 KDE 主题圆角、GTK 主题移植、Winamp 皮肤格式与 Plasma 壁纸组件的坑。  KDE 主题的窗口圆角：mask-* 不是外形改 Aurorae 窗口装饰时常会误以为 mask-* 是「窗口外形遮罩」，其实在 Plasma 6.8 &#x2F; KDecoration3 里：  mask-* 经 KSvg::FrameSvg::mask(">
+<meta property="og:description" content="本文是《桌面环境与输入法合集》的续篇，记录 KDE 主题圆角、GTK 主题移植、Winamp 皮肤格式，以及 Plasma 壁纸组件的坑。  KDE 主题的窗口圆角：mask-* 不是外形改 Aurorae 窗口装饰时常会误以为 mask-* 是「窗口外形遮罩」，其实在 Plasma 6.8 &#x2F; KDecoration3 里：  mask-* 经 KSvg::FrameSvg::mas">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2023-06-26T16:00:00.000Z">
 <meta property="article:modified_time" content="2023-06-26T16:00:00.000Z">
@@ -279,7 +279,7 @@
     
     
     <div class="post-body" itemprop="articleBody"><blockquote>
-<p>本文是《<a href="/2023/06/27/desktop-environment-and-ime/">桌面环境与输入法合集</a>》的续篇，记录 KDE 主题圆角、GTK 主题移植、Winamp 皮肤格式与 Plasma 壁纸组件的坑。</p>
+<p>本文是《<a href="/2023/06/27/desktop-environment-and-ime/">桌面环境与输入法合集</a>》的续篇，记录 KDE 主题圆角、GTK 主题移植、Winamp 皮肤格式，以及 Plasma 壁纸组件的坑。</p>
 </blockquote>
 <h2 id="KDE-主题的窗口圆角：mask-不是外形"><a href="#KDE-主题的窗口圆角：mask-不是外形" class="headerlink" title="KDE 主题的窗口圆角：mask-* 不是外形"></a>KDE 主题的窗口圆角：<code>mask-*</code> 不是外形</h2><p>改 Aurorae 窗口装饰时常会误以为 <code>mask-*</code> 是「窗口外形遮罩」，其实在 Plasma 6.8 &#x2F; KDecoration3 里：</p>
 <ul>
@@ -288,7 +288,7 @@
 <li><strong>最大化窗口本来就不绘制圆角</strong>，截最大化窗口无法验证圆角，必须用非最大化窗口实测；</li>
 <li>底部 4px 圆角肉眼看起来像直角，要用 XML 精确解析 + 高分辨率像素验证，不能靠截图目测。</li>
 </ul>
-<p>还有一个几何约束：<strong>圆角半径不能超过边框厚度</strong>。想把底角从 4px 加到 12px，必须同步把 <code>BorderBottom</code> 从 4 加到 12、<code>PaddingBottom</code> 相应减小、底边条加厚——否则窗口底部会多出一条深色边。改之前先想清楚视觉代价。</p>
+<p>还有一个几何约束：<strong>圆角半径不能超过边框厚度</strong>。想把底角从 4px 加到 12px，必须同步把 <code>BorderBottom</code> 从 4 加到 12、<code>PaddingBottom</code> 相应减小、底边条加厚，否则窗口底部会多出一条深色边。改之前先想清楚视觉代价。</p>
 <p>另外，4 个 <code>look-and-feel/*/contents/defaults</code> 里的 <code>library=org.kde.kwin.aurorae</code> 在 Plasma 6.8 已过时，实际插件是 <code>org.kde.kwin.aurorae.v2</code>。因为本机 <code>kwinrc</code> 早已是 v2 值，所以<strong>不报错、静默失效</strong>，只有重装主题才会把旧值写回。</p>
 <h2 id="GTK-主题在-FreeBSD-上的安装脚本"><a href="#GTK-主题在-FreeBSD-上的安装脚本" class="headerlink" title="GTK 主题在 FreeBSD 上的安装脚本"></a>GTK 主题在 FreeBSD 上的安装脚本</h2><p>把 Linux 上的 <code>install.sh</code> 直接搬到 FreeBSD 会立刻失败：bash 数组、<code>[[ ]]</code>、<code>sed -i</code> 需要扩展名、<code>&amp;&gt;</code> 重定向，FreeBSD 的 sh 和 BSD sed 都不认。做法是另写一个 POSIX <code>sh</code> 脚本，自包含编译与安装：</p>
 <ul>
@@ -306,7 +306,7 @@
 </ul>
 <p>所以「BMP 转 SVG 以获得高分辨率」这条路在运行时收益为零。可行的做法是：<strong>生成 SVG 母版用做源资产，离线渲染 1x&#x2F;2x PNG 装进 <code>.wsz</code></strong>，布局保留原皮肤的绘制风格、控件位置重排到 Winamp 标准坐标。</p>
 <p>另一个容易误判的地方是「旧皮肤过时了」。Audacious 对缺失的位图有不少兜底：<code>balance</code> 可以由 <code>volume</code> 代替、<code>nums_ex</code> 由 <code>numbers</code> 代替、<code>eq_ex</code> 可选。先读加载器规则再决定清理，否则会把 95 个还能用的皮肤全删掉。转换完的验收也很直接：所有 PNG 能被 GdkPixbuf 解码、尺寸符合 Winamp 2.x 规范、日志里没有 <code>Skin does not contain</code> &#x2F; <code>Unable to load skin</code>。</p>
-<h2 id="Plasma-壁纸组件：开机后当日壁纸不切换"><a href="#Plasma-壁纸组件：开机后当日壁纸不切换" class="headerlink" title="Plasma 壁纸组件：开机后当日壁纸不切换"></a>Plasma 壁纸组件：开机后当日壁纸不切换</h2><p>一个 Bing 壁纸 plasmoid 的怪现象：开机后当日壁纸<strong>能自动下载</strong>，但桌面不切换，必须右键「刷新今日壁纸」；跨午夜&#x2F;开机时序下更明显。</p>
+<h2 id="Plasma-壁纸组件：开机后当日壁纸不切换"><a href="#Plasma-壁纸组件：开机后当日壁纸不切换" class="headerlink" title="Plasma 壁纸组件：开机后当日壁纸不切换"></a>Plasma 壁纸组件：开机后当日壁纸不切换</h2><p>Bing 壁纸 plasmoid 出现了一个怪现象：开机后当日壁纸<strong>能自动下载</strong>，但桌面不切换，必须右键「刷新今日壁纸」；跨午夜&#x2F;开机时序下更明显。</p>
 <p><strong>根因有两层，第一层很隐蔽。</strong> <code>Plasma5Support.DataSource</code> 的 <code>executable</code> 引擎对<strong>相同命令的 source 去重</strong>：开机时第一次 <code>find</code> 还没返回，下载回调又去连 <code>listArchiveFiles()</code>，第二次连接被引擎静默吞掉——第二个 <code>find</code> 从未执行，文件列表永远缺今日文件。日志时序可以实锤：下载回调 12:04:28.059，首次 find 返回 12:04:28.076，第二次 find 从未出现。同一调用里的 <code>disconnect + connect</code> 也会被合并，别指望「断开再连」能绕过去。</p>
 <p>第二层是重试语义：开机瞬间网络未就绪导致下载失败后，<code>lastDownloadDate</code> 已经被置位，当天不再尝试——一次失败锁死一整天。</p>
 <p><strong>修复思路</strong>：</p>

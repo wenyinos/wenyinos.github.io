@@ -275,7 +275,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>接手一个项目的文档站，最常见的错觉是「文档能打开就没问题」。实际打开一看：站点主体还是 0.2.x 的内容，changelog 只更新到 v0.2.8，中文页是逐行复制的英文错误——而代码已经跑到 0.7.x 了。</p>
+          <p>接手一个项目的文档站，最常见的错觉是「文档能打开就没问题」。实际打开一看：站点主体还是 0.2.x 的内容，changelog 只更新到 v0.2.8，中文页是逐行复制的英文错误，而代码已经跑到 0.7.x 了。</p>
 <p>这篇记的是给 PicoClaw 重建文档站的过程：从只读的上游仓库搬出来、以代码为事实源重新定基线、把配置字段全部对齐，最后部署到 GitHub Pages。</p>
           <!--noindex-->
             <div class="post-button">
@@ -463,7 +463,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>NsCDE 是一套 CDE 风格的桌面，底座是 FVWM——一个 X11 时代的窗口管理器。它的交互面板、对话框、工具全靠 FvwmScript 写成：39 个脚本、26,724 行、660 个控件。想让这套东西活在 Wayland 上，直觉方案是「fork 合成器」或「Xwayland 转译」，但这次走了第三条路：<strong>换一个原生 Wayland 合成器当宿主，FvwmScript 的代码一行不改</strong>。</p>
+          <p>NsCDE 是一套 CDE 风格的桌面，底座是 FVWM，一个 X11 时代的窗口管理器。它的交互面板、对话框、工具全靠 FvwmScript 写成：39 个脚本、26,724 行、660 个控件。想让这套东西活在 Wayland 上，直觉方案是「fork 合成器」或「Xwayland 转译」，但这次走了第三条路：<strong>换一个原生 Wayland 合成器当宿主，FvwmScript 的代码一行不改</strong>。</p>
 <p>这篇记的是方向判断和落地时踩的坑。X11 遗产迁移到 Wayland 的文章很多，但「怎么让一堆无法重写的旧脚本继续跑」这个角度，参考资料几乎没有。</p>
           <!--noindex-->
             <div class="post-button">
@@ -557,8 +557,8 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>「笔记发出去没流量」是个被说烂的话题。与其再写一篇经验帖，不如做一个小工具：输入标题、正文、标签，直接给出评分、合规风险和改稿建议。</p>
-<p>这次把它做成了一个能在两个 Skill 市场上架的完整作品。真正花时间的不是写代码，是<strong>把「好笔记」拆成可打分的维度</strong>，以及<strong>让建议具体到能直接抄</strong>。</p>
+          <p>「笔记发出去没流量」是个被说烂的话题。与其再写一篇经验帖，不如做一个小工具：输入标题、正文和标签，直接给出评分、合规风险和改稿建议。</p>
+<p>这次把它做成了一个完整作品，能在两个 Skill 市场上架。真正花时间的不是写代码，是<strong>把「好笔记」拆成可打分的维度</strong>，以及<strong>让建议具体到能直接抄</strong>。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/11/24/vertical-scenario-ai-skill/#more" rel="contents">
@@ -839,7 +839,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>给一个从没做过简体中文的开源项目补翻译，看起来是「把英文换成中文」的体力活。实际做下来，<strong>难的是术语一致性、格式校验和 PR 的可审查性</strong>——764 条词条，翻错一条可能只是一个词，但术语不统一会让整个配置界面读起来像三个人分别翻的。</p>
+          <p>给一个从没做过简体中文的开源项目补翻译，看起来是「把英文换成中文」的体力活。实际做下来，<strong>难的是术语一致性、格式校验和 PR 的可审查性</strong>。764 条词条，翻错一条可能只是一个词，但术语不统一会让整个配置界面读起来像三个人分别翻的。</p>
 <p>这篇以 Wayfire（基于 wlroots 的 Wayland 合成器）为例，记一遍完整流程。它原本只有罗马尼亚语一种翻译，45 个 <code>.po</code>、764 条词条（去重 721 条）。</p>
           <!--noindex-->
             <div class="post-button">
@@ -1027,7 +1027,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>把一套 Linux 上的 clash&#x2F;mihomo 管理脚本移植到 FreeBSD，最麻烦的不是 shell 语法（虽然也够麻烦），而是<strong>大家默认「Linux 能跑的 TUN，FreeBSD 也能跑」</strong>。我也这么以为，结果 mihomo 在 FreeBSD 上的两条原生路径都是死的，折腾到最后只能换后端。</p>
+          <p>把一套 Linux 上的 clash&#x2F;mihomo 管理脚本移植到 FreeBSD，最麻烦的是<strong>大家默认「Linux 能跑的 TUN，FreeBSD 也能跑」</strong>，shell 语法虽然也够麻烦。我也这么以为，结果 mihomo 在 FreeBSD 上的两条原生路径都是死的，折腾到最后只能换后端。</p>
 <p>下面按当时的排查顺序记：先解决虚拟机出网，再试 TUN 的三条路，最后是八个 FreeBSD 特有的适配缺陷。</p>
           <!--noindex-->
             <div class="post-button">

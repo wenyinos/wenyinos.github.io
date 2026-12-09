@@ -466,8 +466,8 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>在 Wayland 上跑虚拟机的桌面集成（剪贴板同步、拖放、指针注入、分辨率自适应），常会遇到一种尴尬处境：功能看着有、实际不工作；翻文档，上游明确写着”不支持 Wayland，请用 X11”。</p>
-<p>本文记录一次完整的补全过程。结论先放这里：<strong>这类问题很少是”缺一段代码”，多数是”架构上刻意绕开了 Wayland”</strong>，所以第一步永远不是写代码，而是搞清楚上游到底绕在哪。</p>
+          <p>在 Wayland 上跑虚拟机的桌面集成（剪贴板同步、拖放、指针注入、分辨率自适应），常会遇到一种尴尬处境：功能看着有、实际不工作。翻文档，上游明确写着”不支持 Wayland，请用 X11”。</p>
+<p>本文记录一次完整的补全过程。结论先放这里：<strong>这类问题很少是”缺一段代码”，多数是”架构上刻意绕开了 Wayland”</strong>，所以第一步永远是搞清楚上游到底绕在哪。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/10/07/wayland-desktop-integration/#more" rel="contents">
@@ -567,8 +567,8 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>接手一套跑了十多年的 PHP 系统，第一件事往往不是加功能，而是”让它在新版 PHP 上别崩”。这类迁移的坑特别有迷惑性：有些是直接白屏，有些是<strong>页面看起来正常、数据悄悄错了</strong>，还有些是”只有某一个入口才会踩”。</p>
-<p>这一个月我连着碰了四套老系统：一套禅道内核（PHP 5／7 时代的代码迁到 PHP 8.5）、2003 年的 Discuz! 2.5 SP1（全程 GBK 编码，125 个 PHP 文件）、跑了多年的 Discuz 4.1（移植 + 安全加固）、以及一套老建站系统 chanzhiEPS（PHP 8.4+ 全量移植 + 自动发布）。最后还顺手查了个 Delphi 7 老客户端——技术栈差二十年，踩的坑却高度同构。</p>
+          <p>接手一套跑了十多年的 PHP 系统，第一件事往往是”让它在新版 PHP 上别崩”。这类迁移的坑特别有迷惑性：有些是直接白屏，有些是<strong>页面看起来正常、数据悄悄错了</strong>，还有些是”只有某一个入口才会踩”。</p>
+<p>这一个月我连着碰了四套老系统：一套禅道内核（PHP 5／7 时代的代码迁到 PHP 8.5）、2003 年的 Discuz! 2.5 SP1（全程 GBK 编码，125 个 PHP 文件）、跑了多年的 Discuz 4.1（移植 + 安全加固）、以及一套老建站系统 chanzhiEPS（PHP 8.4+ 全量移植 + 自动发布）。最后还顺手查了个 Delphi 7 老客户端，技术栈差二十年，踩的坑却高度同构。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/10/03/php8-legacy-system-migration/#more" rel="contents">
@@ -1130,7 +1130,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>这些坑我至少在八个项目里踩过同一种。最丢人的一次是 <code>pkill -f &quot;node dist/main.js&quot;</code>，敲完命令终端直接没了——查了半小时才反应过来，这条命令把执行它的 shell 也一起杀了。</p>
+          <p>这些坑我至少在八个项目里踩过同一种。最丢人的一次是 <code>pkill -f &quot;node dist/main.js&quot;</code>，敲完命令终端直接没了，查了半小时才反应过来，这条命令把执行它的 shell 也一起杀了。</p>
 <p>后来我干脆建了个清单，每开一个新项目就对照一遍。下面这 14 类，是按「重复次数」排的，不是按「严重程度」排。</p>
           <!--noindex-->
             <div class="post-button">

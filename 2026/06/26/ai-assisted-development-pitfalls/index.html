@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="这些坑我至少在八个项目里踩过同一种。最丢人的一次是 pkill -f &quot;node dist&#x2F;main.js&quot;，敲完命令终端直接没了——查了半小时才反应过来，这条命令把执行它的 shell 也一起杀了。 后来我干脆建了个清单，每开一个新项目就对照一遍。下面这 14 类，是按「重复次数」排的，不是按「严重程度」排。">
+    <meta name="description" content="这些坑我至少在八个项目里踩过同一种。最丢人的一次是 pkill -f &quot;node dist&#x2F;main.js&quot;，敲完命令终端直接没了，查了半小时才反应过来，这条命令把执行它的 shell 也一起杀了。 后来我干脆建了个清单，每开一个新项目就对照一遍。下面这 14 类，是按「重复次数」排的，不是按「严重程度」排。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI 辅助开发踩坑录：跨项目反复出现的 14 类问题">
 <meta property="og:url" content="https://wiki.wenyinos.com/2026/06/26/ai-assisted-development-pitfalls/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="这些坑我至少在八个项目里踩过同一种。最丢人的一次是 pkill -f &quot;node dist&#x2F;main.js&quot;，敲完命令终端直接没了——查了半小时才反应过来，这条命令把执行它的 shell 也一起杀了。 后来我干脆建了个清单，每开一个新项目就对照一遍。下面这 14 类，是按「重复次数」排的，不是按「严重程度」排。">
+<meta property="og:description" content="这些坑我至少在八个项目里踩过同一种。最丢人的一次是 pkill -f &quot;node dist&#x2F;main.js&quot;，敲完命令终端直接没了，查了半小时才反应过来，这条命令把执行它的 shell 也一起杀了。 后来我干脆建了个清单，每开一个新项目就对照一遍。下面这 14 类，是按「重复次数」排的，不是按「严重程度」排。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-06-25T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-06-25T16:00:00.000Z">
@@ -278,7 +278,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>这些坑我至少在八个项目里踩过同一种。最丢人的一次是 <code>pkill -f &quot;node dist/main.js&quot;</code>，敲完命令终端直接没了——查了半小时才反应过来，这条命令把执行它的 shell 也一起杀了。</p>
+    <div class="post-body" itemprop="articleBody"><p>这些坑我至少在八个项目里踩过同一种。最丢人的一次是 <code>pkill -f &quot;node dist/main.js&quot;</code>，敲完命令终端直接没了，查了半小时才反应过来，这条命令把执行它的 shell 也一起杀了。</p>
 <p>后来我干脆建了个清单，每开一个新项目就对照一遍。下面这 14 类，是按「重复次数」排的，不是按「严重程度」排。</p>
 <span id="more"></span>
 
@@ -365,7 +365,7 @@
 <h2 id="十二、和上游客户端对齐：别靠猜"><a href="#十二、和上游客户端对齐：别靠猜" class="headerlink" title="十二、和上游客户端对齐：别靠猜"></a>十二、和上游客户端对齐：别靠猜</h2><p>给一个官方 CLI 写代理，最容易忽略的是<strong>请求头里的追踪与风控字段</strong>。不补，短期可能没事，长期有被封控的风险。</p>
 <p><strong>先从二进制字符串猜，一定不全。</strong> 早期只从 CLI 二进制里搜出 <code>x-ot-trace-id</code>、<code>x-ot-client-type</code> 几个头，以为够了。实际 CLI 还发送 <code>x-ot-span-id</code>、<code>x-snap-traceid</code>、<code>x-ot-client-version</code>、<code>x-ot-function</code>、<code>plugin-name/version</code>、<code>ide-name</code>、<code>user-msg-id</code>、<code>created-time</code>、<code>model-id/name</code>、<code>X-Language</code>、<code>x-session-affinity</code> 等一整套——<strong>字符串搜索只能看到常量，看不到运行时拼出来的值</strong>。</p>
 <p><strong>正确做法是实跑抓包。</strong> 以调试模式启动官方 CLI（<code>codearts run</code> 开 DEBUG），抓它真实发出的请求，逐项记录请求头与生成规则：trace&#x2F;span 每次请求新生成，<code>x-snap-traceid</code> 是 <code>&lt;trace&gt;_&lt;span&gt;</code> 的拼法，没有客户端 session 时用一个进程级兜底，UA 要带版本号。补齐之后还要把这些头<strong>纳入签名</strong>（HMAC-SHA256），否则签名对不上，头补了也白补。最后用真实上游请求验证，返回 <code>HEADERS_OK</code> 才算过。</p>
-<p><strong>另一个容易设计错的是「定时任务 + 一次性凭据」。</strong> 每日签到把「刷新 web 登录」当成硬前置，而 refresh token 是一次性的、已经被前一天的登录消费掉了——第二天必然报 <code>invalid refresh token: &#39;the refresh token has been used&#39;</code>，整个任务以退出码 1 结束。这里的选择题是：加容错（刷新失败但 Cookie 有效时继续），还是砍功能。用户选了后者——<strong>当一个功能的依赖前提本身不成立时，删掉比打补丁干净</strong>。</p>
+<p><strong>另一个容易设计错的是「定时任务 + 一次性凭据」。</strong> 每日签到把「刷新 web 登录」当成硬前置，而 refresh token 是一次性的、已经被前一天的登录消费掉了——第二天必然报 <code>invalid refresh token: &#39;the refresh token has been used&#39;</code>，整个任务以退出码 1 结束。这里的选择题是：加容错（刷新失败但 Cookie 有效时继续），还是砍功能。用户选了后者——<strong>一个功能的依赖前提本身不成立，删掉比打补丁干净</strong>。</p>
 <p><strong>做法</strong>：这类「对齐上游」的工作不要靠静态推断，跑一遍真实客户端、抓一遍真实请求，比读十遍文档都准；一次性凭据不要放进定时任务的前置链路。</p>
 <h2 id="十三、给上游客户端写代理：加密、限流与环境漂移"><a href="#十三、给上游客户端写代理：加密、限流与环境漂移" class="headerlink" title="十三、给上游客户端写代理：加密、限流与环境漂移"></a>十三、给上游客户端写代理：加密、限流与环境漂移</h2><p>代理类项目继续跟上游客户端版本走，又收了三个类型的坑。</p>
 <p><strong>「国密」未必是国密。</strong> 上游客户端宣称的 SM2 密钥协商，抓包看协议实际是 <strong>P-256 ECDH</strong>——共享密钥做 SHA-256 后取前 16 字节当 SM4 key。名字和实现对不上时，以实现为准；照着名字找库会找错。加密落地还有两个细节：请求体必须是 <strong>base64 文本</strong>（发原始二进制被上游 400 拒绝，它按文本解析密文）；加密 SSE 帧的字段顺序是 <code>iv:tag:ciphertext</code>——不是直觉的 <code>iv:ciphertext:tag</code>，按 CLI 调用参数顺序取，猜错了 tag 长度必报错。</p>
@@ -377,10 +377,10 @@
 <p>根治是在 wrapper 里注入临时目录：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ~/.codeartsdoer/installers/codearts</span></span><br><span class="line"><span class="built_in">export</span> TMPDIR=<span class="string">&quot;<span class="variable">$HOME</span>/.cache/codeartsdoer-tmp&quot;</span></span><br></pre></td></tr></table></figure>
 
-<p>让下载、解压、rename 全在同一个分区完成。注意<strong>重装 wrapper 后要重新加回这行</strong>——它不在包管理器管理的文件里，升级会覆盖。</p>
+<p>让下载、解压和 rename 全在同一个分区完成。注意<strong>重装 wrapper 后要重新加回这行</strong>——它不在包管理器管理的文件里，升级会覆盖。</p>
 <p>另一个连带的坑：升级失败后 <code>--version</code> 显示的仍是旧版本，看起来「没升级成功」，实际官方已经发了新版。<strong>判断版本要以官方 release 为准</strong>，不能只信本地命令输出。</p>
-<p>还有一处是测试的问题：插件里有「模型数量 &#x3D;&#x3D; 12」的硬断言，上游把模型目录缩到 9 个，测试直接挂。这种「跟上游数据强绑定」的断言要改成跟随目录常量（<code>CATALOG</code>），而不是写死数字。</p>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>这 14 类问题有个共同点：它们都不在正常路径上，跑通一次就忘了，直到在生产环境用更难看的样子冒出来。清单放在那里，代码审查和验收时逐条对一遍，比每次重新踩划算——毕竟我已经替你们踩过了。</p>
+<p>还有一处是测试的问题。插件里有「模型数量 &#x3D;&#x3D; 12」的硬断言，上游把模型目录缩到 9 个，测试直接挂。这种「跟上游数据强绑定」的断言要改成跟随目录常量（<code>CATALOG</code>），而不是写死数字。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>这 14 类问题有个共同点：它们都不在正常路径上，跑通一次就忘了，直到在生产环境用更难看的样子冒出来。清单放在那里，代码审查和验收时逐条对一遍，比每次重新踩划算。毕竟我已经替你们踩过了。</p>
 
     </div>
 

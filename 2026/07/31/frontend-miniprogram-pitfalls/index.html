@@ -314,7 +314,7 @@
 <p>教训：<strong>用代码公式反推触摸点会得到”闭环自洽”的假通过</strong>——输入换算公式与被测渲染公式用同一套错误假设时，测试全绿但实际点击错位。必须按<strong>显示位置实测</strong>验证。</p>
 <p>其他关键点：</p>
 <ul>
-<li><strong><code>await requestFullscreen()</code> 可能挂起</strong>：全屏门不隐藏、界面卡死——应先切 UI、全屏并行请求，不要串行等待；</li>
+<li><strong><code>await requestFullscreen()</code> 可能挂起</strong>：全屏门不隐藏、界面卡死，应先切 UI、全屏并行请求，不要串行等待；</li>
 <li><strong>rAF 未运行时同步派发的 TouchEvent 会被吞掉</strong>，且 CDP 不合成 click 事件，自动化测试需分步派发 + 补发 click；</li>
 <li>结果卡直接渲染 canvas 比 <code>&lt;img src=dataURL&gt;</code> 兼容性更好；</li>
 <li>异形屏安全区在老 Chrome 内核（Chrome 61 基线）不识别 <code>env()</code>，需三层回退：纯数值 → <code>constant()</code> → <code>var(--safe-area-inset-*, env(...))</code>；</li>

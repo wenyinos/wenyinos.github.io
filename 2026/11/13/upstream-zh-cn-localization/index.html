@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="给一个从没做过简体中文的开源项目补翻译，看起来是「把英文换成中文」的体力活。实际做下来，难的是术语一致性、格式校验和 PR 的可审查性——764 条词条，翻错一条可能只是一个词，但术语不统一会让整个配置界面读起来像三个人分别翻的。 这篇以 Wayfire（基于 wlroots 的 Wayland 合成器）为例，记一遍完整流程。它原本只有罗马尼亚语一种翻译，45 个 .po、764 条词条（去重 7">
+    <meta name="description" content="给一个从没做过简体中文的开源项目补翻译，看起来是「把英文换成中文」的体力活。实际做下来，难的是术语一致性、格式校验和 PR 的可审查性。764 条词条，翻错一条可能只是一个词，但术语不统一会让整个配置界面读起来像三个人分别翻的。 这篇以 Wayfire（基于 wlroots 的 Wayland 合成器）为例，记一遍完整流程。它原本只有罗马尼亚语一种翻译，45 个 .po、764 条词条（去重 72">
 <meta property="og:type" content="article">
 <meta property="og:title" content="给上游项目补一套简体中文翻译：从 45 个 po 到上游 PR">
 <meta property="og:url" content="https://wiki.wenyinos.com/2026/11/13/upstream-zh-cn-localization/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="给一个从没做过简体中文的开源项目补翻译，看起来是「把英文换成中文」的体力活。实际做下来，难的是术语一致性、格式校验和 PR 的可审查性——764 条词条，翻错一条可能只是一个词，但术语不统一会让整个配置界面读起来像三个人分别翻的。 这篇以 Wayfire（基于 wlroots 的 Wayland 合成器）为例，记一遍完整流程。它原本只有罗马尼亚语一种翻译，45 个 .po、764 条词条（去重 7">
+<meta property="og:description" content="给一个从没做过简体中文的开源项目补翻译，看起来是「把英文换成中文」的体力活。实际做下来，难的是术语一致性、格式校验和 PR 的可审查性。764 条词条，翻错一条可能只是一个词，但术语不统一会让整个配置界面读起来像三个人分别翻的。 这篇以 Wayfire（基于 wlroots 的 Wayland 合成器）为例，记一遍完整流程。它原本只有罗马尼亚语一种翻译，45 个 .po、764 条词条（去重 72">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-12T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-11-12T16:00:00.000Z">
@@ -278,7 +278,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>给一个从没做过简体中文的开源项目补翻译，看起来是「把英文换成中文」的体力活。实际做下来，<strong>难的是术语一致性、格式校验和 PR 的可审查性</strong>——764 条词条，翻错一条可能只是一个词，但术语不统一会让整个配置界面读起来像三个人分别翻的。</p>
+    <div class="post-body" itemprop="articleBody"><p>给一个从没做过简体中文的开源项目补翻译，看起来是「把英文换成中文」的体力活。实际做下来，<strong>难的是术语一致性、格式校验和 PR 的可审查性</strong>。764 条词条，翻错一条可能只是一个词，但术语不统一会让整个配置界面读起来像三个人分别翻的。</p>
 <p>这篇以 Wayfire（基于 wlroots 的 Wayland 合成器）为例，记一遍完整流程。它原本只有罗马尼亚语一种翻译，45 个 <code>.po</code>、764 条词条（去重 721 条）。</p>
 <span id="more"></span>
 
@@ -334,7 +334,7 @@
 </tr>
 </tbody></table>
 <p><strong><code>Scale</code> 与 <code>Zoom</code> 是典型陷阱</strong>：两个插件都直译成「缩放」，配置界面里会出现两个同名条目，用户根本分不清。凡是「功能名」而不是「普通名词」的，要按实际行为命名。</p>
-<h2 id="三、生成-po-文件：格式比内容更容易出错"><a href="#三、生成-po-文件：格式比内容更容易出错" class="headerlink" title="三、生成 po 文件：格式比内容更容易出错"></a>三、生成 po 文件：格式比内容更容易出错</h2><p>最省事的做法是从模板批量生成，但生成脚本很容易在注释、<code>msgid</code>、<code>msgstr</code> 之间插入空行。<strong><code>msgfmt</code> 仍然能过，但 diff 会变得很难看</strong>，上游 review 时会先扣格式分。</p>
+<h2 id="三、生成-po-文件：格式比内容更容易出错"><a href="#三、生成-po-文件：格式比内容更容易出错" class="headerlink" title="三、生成 po 文件：格式比内容更容易出错"></a>三、生成 po 文件：格式比内容更容易出错</h2><p>最省事的做法是从模板批量生成，但生成脚本很容易在注释、<code>msgid</code> 和 <code>msgstr</code> 之间插入空行。<strong><code>msgfmt</code> 仍然能过，但 diff 会变得很难看</strong>，上游 review 时会先扣格式分。</p>
 <p>几个硬性要求：</p>
 <ul>
 <li>文件头不要写不实的生成器标注。模板里如果带 <code>X-Generator: Poedit 3.7</code> 而实际不是 Poedit 生成的，删掉——这是对工具和审查者的误导；</li>
@@ -361,9 +361,9 @@
 </ul>
 <h2 id="六、翻译之外：顺手把打包也做了"><a href="#六、翻译之外：顺手把打包也做了" class="headerlink" title="六、翻译之外：顺手把打包也做了"></a>六、翻译之外：顺手把打包也做了</h2><p>这个项目当时还没有 deb&#x2F;rpm 包，翻译合进去也只是源码。所以同一个分支里另外加了一个 <code>packages.yml</code>：<code>deb</code> 与 <code>rpm</code> 两个 job，把目标发行版仓库里没有的 <code>wlroots</code> 0.20.2、<code>wf-config</code> 0.12.0、<code>wf-utils</code> 一起打进包。</p>
 <p>打包细节（<code>debian:testing</code> 基线、<code>brp-compress</code> 与 man page、<code>gh release upload</code> 的目录问题）在「跨平台打包与 CI」那篇里展开，这里只记一条：<strong>翻译 PR 和打包 PR 要分开</strong>，否则审查者要在 4000 行翻译里找构建脚本。</p>
-<h2 id="七、覆盖率数字会骗人，也会停滞"><a href="#七、覆盖率数字会骗人，也会停滞" class="headerlink" title="七、覆盖率数字会骗人，也会停滞"></a>七、覆盖率数字会骗人，也会停滞</h2><p>跟了几轮之后，覆盖率稳定在 32.5%（32,622 &#x2F; 100,393），连续几个版本纹丝不动。第一反应是「流水线坏了」，实际是口径问题：分母里有大量标识符、路径、占位符，这些条目全部进了禁翻清单（已累计 66,152 条），可翻的部分已经接近做完了。<strong>汇报进度要用「新增可译条目 &#x2F; 禁翻清单增量」，不能用覆盖率百分比。</strong></p>
-<p>另外两条版本判断：上游出了 <code>v1.31.0-pre</code>，流水线只跟 stable，不会自动构建 pre-release；上游 main 每天都有提交，但 stable 标签没动，就不用发版——<strong>版本判定只认 stable tag，main 和 pre 都只是参考</strong>。</p>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>给上游补翻译，交付物不是「一份中文」，而是<strong>一套能被维护的本地化</strong>：</p>
+<h2 id="七、覆盖率数字会骗人，也会停滞"><a href="#七、覆盖率数字会骗人，也会停滞" class="headerlink" title="七、覆盖率数字会骗人，也会停滞"></a>七、覆盖率数字会骗人，也会停滞</h2><p>跟了几轮之后，覆盖率稳定在 32.5%（32,622 &#x2F; 100,393），连续几个版本纹丝不动。第一反应是「流水线坏了」，实际是口径问题。分母里有大量标识符、路径和占位符，这些条目全部进了禁翻清单（已累计 66,152 条），可翻的部分已经接近做完了。<strong>汇报进度要用「新增可译条目 &#x2F; 禁翻清单增量」，不能用覆盖率百分比。</strong></p>
+<p>另外两条版本判断：上游出了 <code>v1.31.0-pre</code>，流水线只跟 stable，不会自动构建 pre-release；上游 main 每天都有提交，但 stable 标签没动，就不用发版，<strong>版本判定只认 stable tag，main 和 pre 都只是参考</strong>。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>给上游补翻译，交付物是<strong>一套能被维护的本地化</strong>：</p>
 <ul>
 <li>术语表先定，功能名按行为译，专有名词保留；</li>
 <li><code>msgfmt -c</code> 机械校验必须过，格式问题比错译更影响 review；</li>

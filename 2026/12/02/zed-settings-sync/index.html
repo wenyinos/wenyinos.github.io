@@ -283,8 +283,8 @@
 <p>这篇不是功能清单，是过程中做的几个关键判断，和 Zed 扩展 API 撞的墙。</p>
 <span id="more"></span>
 
-<h2 id="一、先想清楚「复用」的边界"><a href="#一、先想清楚「复用」的边界" class="headerlink" title="一、先想清楚「复用」的边界"></a>一、先想清楚「复用」的边界</h2><p>参考项目 <code>/home/zemi/MyWork/zed-settings-sync</code> 已经有 Rust 工作区、JSONC 解析、Gist 客户端和 LSP 监听，看起来很省事。但它底层是<strong>逐文件</strong>上传&#x2F;下载的 <code>Client</code>——同步 <code>settings.json</code> 时先传这个文件、再传那个文件，WebDAV 上很容易「传了一半失败」，留下一个半新半旧的远端。</p>
-<p>所以复用边界定在：<strong>JSONC 解析、Gist&#x2F;WebDAV 客户端、LSP 监听</strong>照用；<strong>同步核心重做</strong>。判断依据很简单——同步的正确性不能建立在「多个文件都传成功」这种假设上。</p>
+<h2 id="一、先想清楚「复用」的边界"><a href="#一、先想清楚「复用」的边界" class="headerlink" title="一、先想清楚「复用」的边界"></a>一、先想清楚「复用」的边界</h2><p>参考项目 <code>/home/zemi/MyWork/zed-settings-sync</code> 已经有 Rust 工作区、JSONC 解析、Gist 客户端和 LSP 监听，看起来很省事。但它底层是<strong>逐文件</strong>上传&#x2F;下载的 <code>Client</code>，同步 <code>settings.json</code> 时先传这个文件、再传那个文件，WebDAV 上很容易「传了一半失败」，留下一个半新半旧的远端。</p>
+<p>所以复用边界定在：<strong>JSONC 解析、Gist&#x2F;WebDAV 客户端、LSP 监听</strong>照用。<strong>同步核心重做</strong>。判断依据很简单，同步的正确性不能建立在「多个文件都传成功」这种假设上。</p>
 <p>另一个前提：本机是 Zed <code>v1.30.2+stable.15</code>（Fedora COPR 的 <code>zedg</code> 国际化构建），配置在 <code>~/.config/zed/settings.json</code>，已装 18 个扩展，索引在 <code>~/.local/share/zed/extensions/index.json</code>。这些路径在三个平台上都不一样，后面发布脚本要按平台展开。</p>
 <h2 id="二、单一版本化快照：不要逐文件"><a href="#二、单一版本化快照：不要逐文件" class="headerlink" title="二、单一版本化快照：不要逐文件"></a>二、单一版本化快照：不要逐文件</h2><p>远端只存<strong>一个版本化快照</strong>，里面包含所有受管文件的内容和扩展期望清单。好处有三个：</p>
 <ul>
@@ -292,7 +292,7 @@
 <li>Gist 和 WebDAV 共用完全一致的版本、冲突和恢复协议，不用为两个后端写两套逻辑；</li>
 <li>快照带 SHA-256 校验，读回来先验完整性再解析。</li>
 </ul>
-<p>本地按文件做<strong>三方比较</strong>（base、local、remote），不用 Last-Write-Wins。真实冲突时<strong>中止整个事务、不推进 base</strong>——宁可让用户点一下，也不要静默覆盖别人的修改。</p>
+<p>本地按文件做<strong>三方比较</strong>（base、local、remote），不用 Last-Write-Wins。真实冲突时<strong>中止整个事务、不推进 base</strong>，宁可让用户点一下，也不要静默覆盖别人的修改。</p>
 <p>设置文件按 JSONC <strong>整文件</strong>同步，不做字段级自动合并：注释、格式、尾逗号都要保住，字段级合并会把它们全打散。</p>
 <h2 id="三、安全模型：哪些东西不能上传"><a href="#三、安全模型：哪些东西不能上传" class="headerlink" title="三、安全模型：哪些东西不能上传"></a>三、安全模型：哪些东西不能上传</h2><p>三条线：</p>
 <ul>
@@ -300,7 +300,7 @@
 <li><strong>只同步扩展 ID 清单</strong>：<code>extensions.auto_install</code> 里的期望列表，不打包 WASM、不锁精确版本、不同步能力授权；</li>
 <li><strong>后端配置只存本机</strong>：Gist ID、WebDAV 地址这些决定「往哪同步」的配置不参与同步，防止远端改配置把数据引到别处。凭据存系统钥匙串。</li>
 </ul>
-<h2 id="四、Zed-扩展-API-撞墙：不能注册设置页"><a href="#四、Zed-扩展-API-撞墙：不能注册设置页" class="headerlink" title="四、Zed 扩展 API 撞墙：不能注册设置页"></a>四、Zed 扩展 API 撞墙：不能注册设置页</h2><p>最初的想法很自然：做成 Zed 扩展，在 Settings 里加几个配置项。核实 <code>zed_extension_api 0.7.0</code> 之后发现不行——<code>Extension</code> trait 只有语言服务器相关方法，扩展跑在 WASM 沙箱里，<strong>没有 panel &#x2F; menu &#x2F; status bar API</strong>，也不能注册原生 Settings 表单项。</p>
+<h2 id="四、Zed-扩展-API-撞墙：不能注册设置页"><a href="#四、Zed-扩展-API-撞墙：不能注册设置页" class="headerlink" title="四、Zed 扩展 API 撞墙：不能注册设置页"></a>四、Zed 扩展 API 撞墙：不能注册设置页</h2><p>最初的想法很自然：做成 Zed 扩展，在 Settings 里加几个配置项。核实 <code>zed_extension_api 0.7.0</code> 之后发现不行，<code>Extension</code> trait 只有语言服务器相关方法，扩展跑在 WASM 沙箱里，<strong>没有 panel &#x2F; menu &#x2F; status bar API</strong>，也不能注册原生 Settings 表单项。</p>
 <p>不改 Zed 核心的前提下，改成三层交互：</p>
 <ol>
 <li><code>settings.json</code> 原生配置（同步范围、后端类型等）；</li>
@@ -309,7 +309,7 @@
 </ol>
 <p>窗口五语言：English 基准、简体中文、繁體中文、日本語、한국어，浏览器语言自动匹配、可即时切换且不丢表单状态。</p>
 <h2 id="五、发布：WASM-component-与「直接安装」"><a href="#五、发布：WASM-component-与「直接安装」" class="headerlink" title="五、发布：WASM component 与「直接安装」"></a>五、发布：WASM component 与「直接安装」</h2><p>两个和普通 Rust 程序不一样的地方：</p>
-<p><strong>Zed 1.30.2 要的是 WASM component，不是 core module。</strong> <code>cargo build</code> 默认产出 core module，加载会失败——要用 <code>wasm32-wasip2</code> 目标，并在 CI 里校验产物类型。</p>
+<p><strong>Zed 1.30.2 要的是 WASM component，不是 core module。</strong> <code>cargo build</code> 默认产出 core module，加载会失败，要用 <code>wasm32-wasip2</code> 目标，并在 CI 里校验产物类型。</p>
 <p><strong>发布包直接写扩展目录，绕过 dev extension。</strong> 用户如果选发布二进制解压目录做 dev extension，会报「未找到扩展清单」（要求的是含 <code>extension.toml</code> 的源码根目录）。改成发布包内置预编译 <code>extension.wasm</code> + 安装版 <code>extension.toml</code>，安装脚本直接写入：</p>
 <ul>
 <li>Linux：<code>${XDG_DATA_HOME:-~/.local/share}/zed/extensions/installed/settings-sync</code></li>
@@ -319,9 +319,9 @@
 <p>Zed 会自动扫描 <code>extensions/installed/</code> 重建索引，用户不需要源码目录，也不需要手动添加 dev extension。</p>
 <p><code>v0.1.0</code> 出了 6 个平台资产（LSP + Tauri 窗口必须同目录），<code>v0.1.1</code> 按上面的安装机制重发并支持覆盖升级。</p>
 <h2 id="六、踩过的坑"><a href="#六、踩过的坑" class="headerlink" title="六、踩过的坑"></a>六、踩过的坑</h2><ul>
-<li><strong>Tauri 链接报缺 WebKitGTK&#x2F;GTK 开发头文件</strong>：本机只装了运行时，编译器找不到 <code>.pc</code>。先出风险审计、等安装系统包后才编译验证——这类系统依赖不要偷偷 <code>apt install</code>。</li>
+<li><strong>Tauri 链接报缺 WebKitGTK&#x2F;GTK 开发头文件</strong>：本机只装了运行时，编译器找不到 <code>.pc</code>。先出风险审计、等安装系统包后才编译验证，这类系统依赖不要偷偷 <code>apt install</code>。</li>
 <li><strong>Tauri 构建缺窗口图标</strong>：链接阶段报缺少图标资源，补项目自有 PNG&#x2F;ICO&#x2F;ICNS 后通过。</li>
-<li><strong>CLI 的 <code>--config-dir</code>&#x2F;<code>--state-dir</code> 没传给 Tauri 子进程</strong>：窗口实际读写默认目录，隔离测试结果失真。修子进程参数&#x2F;环境传递后重测——<strong>「子进程继承环境」不是默认行为，是你要显式做的事</strong>。</li>
+<li><strong>CLI 的 <code>--config-dir</code>&#x2F;<code>--state-dir</code> 没传给 Tauri 子进程</strong>：窗口实际读写默认目录，隔离测试结果失真。修子进程参数&#x2F;环境传递后重测，<strong>「子进程继承环境」不是默认行为，是你要显式做的事</strong>。</li>
 <li><strong>升级时残留安装备份</strong>：安装脚本沿用 <code>install-backups</code>，与「直接覆盖」的需求冲突；改成先删扩展目录再复制，并清理旧备份，卸载脚本同步清理。</li>
 <li><strong>未配置被误报成安装失败</strong>：<code>settings.json</code> 没有 <code>lsp.settings-sync.initialization_options</code> 时，GUI 直接显示底层 JSON 指针错误。改成「尚未配置」状态，编辑器内提示 “Settings Sync is not configured yet.” 并给 Configure&#x2F;Later 两个按钮。</li>
 <li><strong>代理下 Git 推送反复中断</strong>：<code>127.0.0.1:7890</code> 隧道正常、认证也成功，但 HTTP&#x2F;2 下 <code>git-receive-pack</code> 约 30 秒后返回空响应。最后改用 GitHub Git Data API 写等价提交；因提交哈希不同被拒，拉取远端 <code>merge -s ours</code> 对齐历史后再快进，<strong>没有 force-push</strong>。</li>

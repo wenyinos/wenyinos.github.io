@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="给 AI agent 加”长期记忆”，第一版几乎都会这么做：在系统提示里约定一个 MEMORY.md，让模型”觉得重要就自己写进去”，下一轮再把它读回来。 我第一版撑了大概十天——然后开始胡言乱语：同一件事记了三个版本、过期的偏好还在被引用、forget 掉的内容第二天又自己长回来。这篇记录把它换成 SQLite 主库的过程，以及同一时期在流式管道、定时任务、客户端联网边界上踩到的坑。">
+    <meta name="description" content="给 AI agent 加”长期记忆”，第一版几乎都会这么做：在系统提示里约定一个 MEMORY.md，让模型”觉得重要就自己写进去”，下一轮再把它读回来。 我第一版撑了大概十天，然后开始胡言乱语：同一件事记了三个版本，过期的偏好还在被引用，forget 掉的内容第二天又自己长回来。这篇记录把它换成 SQLite 主库的过程，以及同一时期在流式管道、定时任务、客户端联网边界上踩到的坑。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="给 AI agent 做长期记忆：从 MEMORY.md 到 SQLite">
 <meta property="og:url" content="https://wiki.wenyinos.com/2026/10/25/agent-long-term-memory-sqlite/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="给 AI agent 加”长期记忆”，第一版几乎都会这么做：在系统提示里约定一个 MEMORY.md，让模型”觉得重要就自己写进去”，下一轮再把它读回来。 我第一版撑了大概十天——然后开始胡言乱语：同一件事记了三个版本、过期的偏好还在被引用、forget 掉的内容第二天又自己长回来。这篇记录把它换成 SQLite 主库的过程，以及同一时期在流式管道、定时任务、客户端联网边界上踩到的坑。">
+<meta property="og:description" content="给 AI agent 加”长期记忆”，第一版几乎都会这么做：在系统提示里约定一个 MEMORY.md，让模型”觉得重要就自己写进去”，下一轮再把它读回来。 我第一版撑了大概十天，然后开始胡言乱语：同一件事记了三个版本，过期的偏好还在被引用，forget 掉的内容第二天又自己长回来。这篇记录把它换成 SQLite 主库的过程，以及同一时期在流式管道、定时任务、客户端联网边界上踩到的坑。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-24T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-10-29T16:00:00.000Z">
@@ -291,7 +291,7 @@
     
     
     <div class="post-body" itemprop="articleBody"><p>给 AI agent 加”长期记忆”，第一版几乎都会这么做：在系统提示里约定一个 <code>MEMORY.md</code>，让模型”觉得重要就自己写进去”，下一轮再把它读回来。</p>
-<p>我第一版撑了大概十天——然后开始胡言乱语：同一件事记了三个版本、过期的偏好还在被引用、<code>forget</code> 掉的内容第二天又自己长回来。这篇记录把它换成 SQLite 主库的过程，以及同一时期在流式管道、定时任务、客户端联网边界上踩到的坑。</p>
+<p>我第一版撑了大概十天，然后开始胡言乱语：同一件事记了三个版本，过期的偏好还在被引用，<code>forget</code> 掉的内容第二天又自己长回来。这篇记录把它换成 SQLite 主库的过程，以及同一时期在流式管道、定时任务、客户端联网边界上踩到的坑。</p>
 <span id="more"></span>
 
 <h2 id="一、旧机制为什么必然烂"><a href="#一、旧机制为什么必然烂" class="headerlink" title="一、旧机制为什么必然烂"></a>一、旧机制为什么必然烂</h2><p>迁移前先盘了一下旧数据，结论有点难看：</p>
@@ -301,8 +301,8 @@
 <li><strong>899&#x2F;90 条</strong>记录共享同一段置顶背景前缀；</li>
 <li>还有 <strong>52 条</strong> <code>hello</code>。</li>
 </ul>
-<p>原因不复杂：<strong>提示词约定 + 模型自由写文件</strong>这套机制，没有去重键、没有时间语义、没有冲突处理、没有容量上限。模型每次”回忆”都可能再写一遍，写得越多噪声越大，最后真正要用的那几条被埋掉。</p>
-<p>顺带暴露一个更基础的问题：所谓”保存记忆”其实是把 <code>workspace/sessions/*.jsonl</code> 逐条追加、每条 <code>fsync</code> 并原子重写 meta——<strong>写盘开销随消息数线性增长</strong>，而 <code>MEMORY.md</code> 只是模型主动写的一个普通文件。</p>
+<p>原因不复杂：<strong>提示词约定 + 模型自由写文件</strong>这套机制，没有去重键，没有时间语义，没有冲突处理，没有容量上限。模型每次”回忆”都可能再写一遍，写得越多噪声越大，最后真正要用的那几条被埋掉。</p>
+<p>顺带暴露一个更基础的问题。所谓”保存记忆”其实是把 <code>workspace/sessions/*.jsonl</code> 逐条追加、每条 <code>fsync</code> 并原子重写 meta，<strong>写盘开销随消息数线性增长</strong>，而 <code>MEMORY.md</code> 只是模型主动写的一个普通文件。</p>
 <h2 id="二、表结构：条目要有「层」和「状态」"><a href="#二、表结构：条目要有「层」和「状态」" class="headerlink" title="二、表结构：条目要有「层」和「状态」"></a>二、表结构：条目要有「层」和「状态」</h2><p>换成 SQLite 主库之后，<code>pkg/memstore</code> 拆成六个表：<code>entries</code>、<code>sources</code>、<code>supersedes</code>、<code>relationship_state</code>、<code>personas</code>、<code>meta</code>。</p>
 <p>关键是给每条记忆加上三个维度：</p>
 <ul>
@@ -311,7 +311,7 @@
 <li><strong><code>status</code></strong>：<code>active</code> &#x2F; <code>pending_review</code> &#x2F; <code>superseded</code> &#x2F; <code>archived</code> —— <strong>不确定的先进待审核</strong>，人工确认前不注入。</li>
 </ul>
 <p>另外还有 <code>importance</code>、<code>emotional_weight</code>、<code>audience</code>（public &#x2F; private）、<code>expires_at</code> 和版本链（<code>supersedes</code> 指向被取代的旧条目）。</p>
-<p>这套设计的核心不是”存得多”，而是**”知道哪条不该用”**。<code>pending_review</code> 和 <code>superseded</code> 这两个状态，是后面能收敛的前提。</p>
+<p>这套设计的核心是**”知道哪条不该用”**。<code>pending_review</code> 和 <code>superseded</code> 这两个状态，是后面能收敛的前提。</p>
 <h2 id="三、去重：四种手段叠着用"><a href="#三、去重：四种手段叠着用" class="headerlink" title="三、去重：四种手段叠着用"></a>三、去重：四种手段叠着用</h2><p>单一手段去不干净，实际是四层叠加：</p>
 <ol>
 <li><strong>归一化 + SHA256 精确哈希</strong> —— 处理”一个字不差”的重复；</li>
@@ -319,7 +319,7 @@
 <li><strong>中文 bigram Jaccard ≥ 0.75</strong> —— 处理换词不改意的近似重复（中文没有空格，用 bigram 比按词切可靠）；</li>
 <li><strong>SimHash Hamming ≤ 3</strong> —— 处理长文本的小幅改动。</li>
 </ol>
-<p>再加一条<strong>语义冲突处理</strong>：同一个 <code>subject + predicate</code> 出现新值时，旧条目置 <code>superseded</code> 而不是删掉——你要能回答”我当时为什么那么记”。</p>
+<p>再加一条<strong>语义冲突处理</strong>：同一个 <code>subject + predicate</code> 出现新值时，旧条目置 <code>superseded</code> 而不是删掉，你要能回答”我当时为什么那么记”。</p>
 <p>迁移后的效果：库收敛到 <strong>515 条</strong>，重复导入第二次 <code>0 added</code>，完全幂等（WAL checkpoint 为 0）。</p>
 <h2 id="四、注入：固定块-边界-检索"><a href="#四、注入：固定块-边界-检索" class="headerlink" title="四、注入：固定块 + 边界 + 检索"></a>四、注入：固定块 + 边界 + 检索</h2><p>记忆有了，怎么塞进上下文是另一回事。全量注入会撑爆窗口，只按相似度检索又会丢人设。最后分成三块：</p>
 <ul>
@@ -328,12 +328,12 @@
 <li><strong>检索块</strong>（≤700 tokens）：按当前消息检索情节与流程类记忆。</li>
 </ul>
 <p>三个细节值得单独说：</p>
-<p><strong>按 <code>audience</code> 过滤。</strong> 固定注入块最初忽略了 <code>audience=private</code>，私密记忆会被注入到工作渠道的对话里。修法是把过滤放到 <code>BuildMessagesFromPrompt</code>，按渠道过滤——这类”串台”不会报错，只会让不该看到的人看到。</p>
-<p><strong>边界不能跟固定块一起被裁。</strong> 0.4.5 及以前，boundary 也塞在固定块的 <code>parts</code> 里；<code>trimToBudget</code> 一旦超预算就 <code>break</code>，排在最后的 boundary 会被静默跳过。0.4.6 把 boundary 拆成独立的 <code>boundaryText</code>，在 <code>trimToBudget</code> 之后拼接；它仍然执行 audience、私有渠道和 fictional 过滤。回归测试覆盖两件事：大 profile 不会挤掉 boundary；private&#x2F;fictional boundary 不会出现在错误渠道。</p>
-<p><strong>注入预算是硬的。</strong> 固定块和检索块各有预算，超了先砍检索结果；boundary 不参与这层裁剪，但也不代表可以无限长——它应该只放短规则，长文放检索层。</p>
-<h2 id="五、抽取要克制"><a href="#五、抽取要克制" class="headerlink" title="五、抽取要克制"></a>五、抽取要克制</h2><p>0.4.0 上线后立刻出问题：<strong>普通聊天被写进记忆库</strong>。</p>
+<p><strong>按 <code>audience</code> 过滤。</strong> 固定注入块最初忽略了 <code>audience=private</code>，私密记忆会被注入到工作渠道的对话里。修法是把过滤放到 <code>BuildMessagesFromPrompt</code>，按渠道过滤。这类”串台”不会报错，只会让不该看到的人看到。</p>
+<p><strong>边界不能跟固定块一起被裁。</strong> 0.4.5 及以前，boundary 也塞在固定块的 <code>parts</code> 里；<code>trimToBudget</code> 一旦超预算就 <code>break</code>，排在最后的 boundary 会被静默跳过。0.4.6 把 boundary 拆成独立的 <code>boundaryText</code>，在 <code>trimToBudget</code> 之后拼接。它仍然执行 audience、私有渠道和 fictional 过滤。回归测试覆盖两件事：大 profile 不会挤掉 boundary；private&#x2F;fictional boundary 不会出现在错误渠道。</p>
+<p><strong>注入预算是硬的。</strong> 固定块和检索块各有预算，超了先砍检索结果；boundary 不参与这层裁剪，但也不代表可以无限长，它应该只放短规则，长文放检索层。</p>
+<h2 id="五、抽取要克制"><a href="#五、抽取要克制" class="headerlink" title="五、抽取要克制"></a>五、抽取要克制</h2><p>0.4.0 上线后立刻出问题。<strong>普通聊天被写进记忆库</strong>。</p>
 <p>比如一条消息里带”设定”两个字，就被抽成一条 <code>fictional/episodic</code> 的待审核记录。</p>
-<p>根因是关键词表太宽：<code>设定</code>、<code>扮演</code>、<code>剧情</code>、<code>人设</code>、<code>世界观</code>、<code>虚构</code>、<code>故事线</code>——这些词在日常聊天里太常见；而且当时<strong>同时扫描用户消息和助手回复</strong>，每轮都跑一次。</p>
+<p>根因是关键词表太宽：<code>设定</code>、<code>扮演</code>、<code>剧情</code>、<code>人设</code>、<code>世界观</code>、<code>虚构</code>、<code>故事线</code>，这些词在日常聊天里太常见，而且当时<strong>同时扫描用户消息和助手回复</strong>，每轮都跑一次。</p>
 <p>0.4.1 的修法是把规则收紧到可枚举的程度：</p>
 <ul>
 <li>删掉全部角色扮演类宽泛关键词；</li>
@@ -341,7 +341,7 @@
 <li>自动记忆只保留：显式”记住&#x2F;记一下&#x2F;别忘了”、用户与 AI 的称呼、偏好与过敏、生日&#x2F;纪念日、带日期的事件。</li>
 </ul>
 <p>实测：普通消息、含”设定”的消息、含”剧情”的消息，均为 <strong>0 条新增、0 条待审核</strong>；而显式”记住：E2E041 我的测试标记是蓝鲸”能正确写成一条 <code>active/real/profile</code>。</p>
-<p>还有一处收尾：0.4.2 把 <code>MEMORY.md</code> <strong>彻底下线</strong>——删掉运行时回退，系统提示里那些”有事就更新 MEMORY.md”的规则一并删掉。否则会出现”SQLite 已经启用，但提示词还在让模型写一个没人读的文件”的鬼状态。</p>
+<p>还有一处收尾：0.4.2 把 <code>MEMORY.md</code> <strong>彻底下线</strong>，删掉运行时回退，系统提示里那些”有事就更新 MEMORY.md”的规则一并删掉。否则会出现”SQLite 已经启用，但提示词还在让模型写一个没人读的文件”的鬼状态。</p>
 <h2 id="六、检索：非空不等于健康"><a href="#六、检索：非空不等于健康" class="headerlink" title="六、检索：非空不等于健康"></a>六、检索：非空不等于健康</h2><p>0.4.5 之前，<code>memory</code> 工具的 search 走的是提示词检索的 <code>Search</code>，而不是管理搜索：</p>
 <ul>
 <li>只查 <code>active + episodic/procedural</code>；</li>
@@ -349,11 +349,11 @@
 <li><code>private</code> 记忆需要传入私有渠道；</li>
 <li>工具层根本没有把 <code>realm/layer</code> 参数传下去。</li>
 </ul>
-<p>当时库里有 306 条、296 active，但符合这套条件的只有 <strong>3 条 <code>work/procedural</code></strong>。所以不管搜乱码、生日还是角色设定，都返回同 3 条。不是缓存，也不是 fallback，而是<strong>搜索范围本身只有这 3 条</strong>。</p>
+<p>当时库里有 306 条、296 active，但符合这套条件的只有 <strong>3 条 <code>work/procedural</code></strong>。所以不管搜乱码、生日还是角色设定，都返回同 3 条。<strong>搜索范围本身只有这 3 条</strong>。</p>
 <p>修复拆成两条路径：</p>
 <ul>
 <li><strong>管理搜索 <code>SearchEntries</code></strong>：默认查全部 layer，支持 realm&#x2F;layer&#x2F;status 过滤，不自动过滤 private，新写入立即可见。</li>
-<li><strong>提示词检索 <code>Search</code></strong>：仍只取 active episodic&#x2F;procedural，但相似度为 0 的候选不再注入；去掉 SQL 预 <code>LIMIT</code>，避免较早的相关记忆被截断；继续保留 audience、私有渠道和 fictional 隔离。</li>
+<li><strong>提示词检索 <code>Search</code></strong>：仍只取 active episodic&#x2F;procedural，但相似度为 0 的候选不再注入。去掉 SQL 预 <code>LIMIT</code>，避免较早的相关记忆被截断；继续保留 audience、私有渠道和 fictional 隔离。</li>
 <li>单字中文查询增加归一化后的子串匹配，例如“海”可以命中“一起看了海”。</li>
 </ul>
 <p>回归测试覆盖：乱码查询返回空、生日命中 <code>real/profile</code>、<code>realm=fictional</code> 生效、private 记忆在工具搜索可见但只在私有渠道注入、新写入立即可见。</p>
@@ -375,20 +375,20 @@
 <li><code>relationship_state</code> 增加 <code>expires_at</code>，旧值写入 <code>relationship_state_history</code>；</li>
 <li>空 <code>predicate</code> 统一为“待分类”，参考库 v13–v21 的 9 条 relationship 会写入 predicate&#x2F;facet 并保持 active。</li>
 </ul>
-<p>迁移仍然先 <code>VACUUM INTO</code> 备份，只改分类，不删除条目。页面会显示 schema 版本、空 predicate、空 relationship facet 和已映射数量；命令行对应 <code>picoclaw memory migrate</code>。这解决了一个很实际的问题：<strong>用户不该为了升级记忆库去手写 SQL。</strong></p>
+<p>迁移仍然先 <code>VACUUM INTO</code> 备份，只改分类，不删除条目。页面会显示 schema 版本、空 predicate、空 relationship facet 和已映射数量；命令行对应 <code>picoclaw memory migrate</code>。这解决了一个很实际的问题，<strong>用户不该为了升级记忆库去手写 SQL。</strong></p>
 <h2 id="八、流式管道的两个卡点"><a href="#八、流式管道的两个卡点" class="headerlink" title="八、流式管道的两个卡点"></a>八、流式管道的两个卡点</h2><p>记忆之外，这块运行时里最影响体感的是流式。</p>
 <p><strong>卡点一：多候选就不流式。</strong> 原逻辑是”只有当活跃候选唯一时才走流式”，多候选 fallback 场景直接关流。改法是：<strong>首选候选直接流式</strong>；流式失败且<strong>尚无可见输出</strong>时才交回 fallback，已有可见输出绝不切换（否则用户会看到两段风格不同的回答拼在一起）。</p>
-<p>顺带把前端新建模型的默认值从 <code>streamingEnabled: false</code> 改成 <code>true</code>——不然后加进来的模型永远走非流式。</p>
+<p>顺带把前端新建模型的默认值从 <code>streamingEnabled: false</code> 改成 <code>true</code>，不然后加进来的模型永远走非流式。</p>
 <p><strong>卡点二：收尾顺序。</strong> 长回复的最后内容帧到 <code>typing.stop</code> 之间会阻塞约 <strong>840ms</strong>，短回复只有 8ms。根因是 finalize 里<strong>先 Save（全量重写 + fsync）再发最终帧</strong>。</p>
 <p>把顺序调成「内存写入 → 算 usage → 发最终帧 → Save → Compact」之后，收尾降到 <strong>8ms</strong>。</p>
 <p>同一批还修了：</p>
 <ul>
 <li><code>picoConn</code> 加写超时（原来在锁内同步写、慢客户端能永久阻塞）；</li>
 <li>开 WebSocket 的 permessage-deflate；</li>
-<li><strong>会话持久化异步化</strong>：<code>AddMessage</code> 只进 pending 队列立即返回，后台 worker 每 20ms 合并一次、按会话一次 <code>append + fsync + meta</code>、同会话严格串行；单会话积压超 256 条强制同步落盘；<code>Close</code> 全量 flush。</li>
+<li><strong>会话持久化异步化</strong>：<code>AddMessage</code> 只进 pending 队列立即返回，后台 worker 每 20ms 合并一次、按会话一次 <code>append + fsync + meta</code>、同会话严格串行。单会话积压超 256 条强制同步落盘；<code>Close</code> 全量 flush。</li>
 </ul>
-<p>代价要写清楚：<strong>非正常崩溃最多丢最近 20ms 未落盘的消息</strong>；外部程序直接读 <code>sessions/*.jsonl</code> 需要等 20ms 或显式 <code>Flush()</code>。</p>
-<p>一个实测数据值得记：长回复 <strong>2751 字符 &#x2F; 235 帧 &#x2F; 383KB</strong>，而每帧都是<strong>全量快照</strong>——累计传输放大约 <strong>140 倍</strong>。这就是下一步要做增量帧的动机。</p>
+<p>代价要写清楚：<strong>非正常崩溃最多丢最近 20ms 未落盘的消息</strong>。外部程序直接读 <code>sessions/*.jsonl</code> 需要等 20ms 或显式 <code>Flush()</code>。</p>
+<p>一个实测数据值得记：长回复 <strong>2751 字符 &#x2F; 235 帧 &#x2F; 383KB</strong>，而每帧都是<strong>全量快照</strong>，累计传输放大约 <strong>140 倍</strong>。这就是下一步要做增量帧的动机。</p>
 <h2 id="九、定时任务的四个「看起来正常」"><a href="#九、定时任务的四个「看起来正常」" class="headerlink" title="九、定时任务的四个「看起来正常」"></a>九、定时任务的四个「看起来正常」</h2><p>定时任务这一块，四个 bug 的共同点是<strong>界面显示一切正常</strong>：</p>
 <p><strong>① CLI 加了任务，跑着的 gateway 不执行。</strong> CLI 是新建一个 <code>CronService</code> 写 <code>jobs.json</code>，而 gateway <strong>只在启动时加载一次</strong>、不监听文件变化。修法是加热加载。</p>
 <p><strong>② 任务失败却显示 <code>lastStatus: ok</code>。</strong> <code>CronTool.ExecuteJob</code> 只返回一个 <code>&quot;Error: ...&quot;</code> 字符串，<code>setupCronTool</code> 无论结果都返回 nil。修法是把签名改成 <code>(string, error)</code>，让错误真的传回 <code>CronService</code>。</p>
@@ -401,46 +401,46 @@
 <p>根因比这一条通道更值得记：<strong>代码里根本没有统一的”官方域名出口拦截层”</strong>——屏蔽完全依赖每个消费点自己去查开关。上游新增一条通道而清单没跟上，它就保持默认开启。</p>
 <p>于是那次不只是关一个开关，而是：</p>
 <ul>
-<li>策略常量置 false + 服务层注册空实现（<strong>返回空快照而不是抛错</strong>，否则调用方会按失败退避反复重试）+ Renderer 不创建 runtime（不轮询、不下载资源、不渲染 Banner）；</li>
+<li>策略常量置 false + 服务层注册空实现（<strong>返回空快照而不是抛错</strong>，否则调用方会按失败退避反复重试）+ Renderer 不创建 runtime（不轮询，不下载资源，不渲染 Banner）；</li>
 <li>顺手全仓扫出另外两处仍在自动触达官方域名的通道：<strong>启动强制升级 gate</strong>（上游一上调 <code>minimalVersion</code> 就可能阻止建主窗口）和<strong>客户端远端配置</strong>（两处灰度入口会请求 <code>/api/v1/client/configs</code>），都加关闭入口；</li>
 <li>补 <strong><code>check:defaults</code> 静态断言</strong>，并为上游新文件在架构策略里登记最小例外。</li>
 </ul>
-<p>第三条是关键：这类”靠每个消费点自觉”的机制，<strong>下次同步上游必然再漏一条</strong>。没有拦截层，就只能靠”默认值 + 静态断言”把漏的地方钉住。</p>
+<p>第三条是关键。这类”靠每个消费点自觉”的机制，<strong>下次同步上游必然再漏一条</strong>。没有拦截层，就只能靠”默认值 + 静态断言”把漏的地方钉住。</p>
 <h2 id="十一、大版本迁移的三条硬规则"><a href="#十一、大版本迁移的三条硬规则" class="headerlink" title="十一、大版本迁移的三条硬规则"></a>十一、大版本迁移的三条硬规则</h2><p>记忆系统从 V3 迁到 V4（Schema 4：域、来源事件、时间语义、治理、独立遗忘账本）时，连续踩了三个坑，每一条都值得写成硬规则。</p>
-<p><strong>规则一：启动绝不静默迁移。</strong> 第一版在 <code>Open()</code> 打开 v3 库时直接执行 v4 迁移，用户「重启即变 V4」，看不到任何迁移步骤；而且 <code>schemaStatements</code> 对已有库也会执行（先在 v3 库里建 v4 空表）。正确形态是<strong>启动只做就绪检查</strong>，未迁移时 fail-closed——普通读写返回 <code>ErrMigrationRequired</code>，DDL 只能由 <code>memory migrate</code> 或仪表盘迁移页显式触发。顺带一条实现细节：v4 的索引&#x2F;ALTER 不能排在建表之前，否则全新库迁移直接报错；整段迁移要幂等并单事务提交。</p>
-<p><strong>规则二：改可见性语义前，先想旧数据落在哪个渠道。</strong> V4 把工具检索改成按真实渠道过滤，默认 <code>private_channels=[&quot;pico&quot;]</code>——而旧库 107&#x2F;108 条 <code>private</code> 记忆实际产生于 QQ 渠道，在 <code>LIMIT</code> 之前就被全部过滤掉。用户看到的是「升级后旧记忆全部消失」：任意锚词零命中、<code>add</code> 写入后也查不到。修法是语义反转：<code>private</code> 默认对所有渠道可见，<code>private_channel_exclusions</code> 手动排除，设置页复选框默认全选；群聊仍只读 <code>audience=all</code> 且禁止抽取。</p>
-<p><strong>规则三：已发布的配置字段永远不能删。</strong> 下一版删掉了 <code>memory.private_channels</code> 字段，而配置加载对未知字段是严格校验——服务器 <code>config.json</code> 里还留着这个键，启动报 <code>unknown field(s)</code>，systemd 反复重启、完全不可用。修法：恢复该字段并标 <code>Deprecated</code>，加载时清空值 + 一条告警，再补一条「旧配置仍可加载」的回归测试。这条要写进项目规范：<strong>删除已发布 JSON 字段 &#x3D; 破坏所有存量部署</strong>。</p>
-<p>另外两个发布细节：release workflow checkout 的是 tag ref，缺中文发布说明文件（<code>docs/releases/v0.7.0.md</code>）会直接失败，补文件重建 tag 即可（Release 未创建时无资产损失）；评估计划文档时，「文档声称未读真实库」这类证据边界要与实际核查状态对齐——按授权只读副本核查后，统计要写进文档、正文不引用。</p>
-<h2 id="十二、评估报告落地：从「写得对」到「改得动」"><a href="#十二、评估报告落地：从「写得对」到「改得动」" class="headerlink" title="十二、评估报告落地：从「写得对」到「改得动」"></a>十二、评估报告落地：从「写得对」到「改得动」</h2><p>V4 上线后，又回头把评估报告逐条核对了一遍。这一步很容易被跳过，但收获不小——报告里 90 处代码位置与行号引用大多准确，真正的问题都在「措辞把设计目标写成了已实现能力」。</p>
+<p><strong>规则一：启动绝不静默迁移。</strong> 第一版在 <code>Open()</code> 打开 v3 库时直接执行 v4 迁移，用户「重启即变 V4」，看不到任何迁移步骤，而且 <code>schemaStatements</code> 对已有库也会执行（先在 v3 库里建 v4 空表）。正确形态是<strong>启动只做就绪检查</strong>，未迁移时 fail-closed，普通读写返回 <code>ErrMigrationRequired</code>，DDL 只能由 <code>memory migrate</code> 或仪表盘迁移页显式触发。顺带一条实现细节：v4 的索引&#x2F;ALTER 不能排在建表之前，否则全新库迁移直接报错。整段迁移要幂等并单事务提交。</p>
+<p><strong>规则二：改可见性语义前，先想旧数据落在哪个渠道。</strong> V4 把工具检索改成按真实渠道过滤，默认 <code>private_channels=[&quot;pico&quot;]</code>，而旧库 107&#x2F;108 条 <code>private</code> 记忆实际产生于 QQ 渠道，在 <code>LIMIT</code> 之前就被全部过滤掉。用户看到的是「升级后旧记忆全部消失」：任意锚词零命中、<code>add</code> 写入后也查不到。修法是语义反转：<code>private</code> 默认对所有渠道可见，<code>private_channel_exclusions</code> 手动排除，设置页复选框默认全选；群聊仍只读 <code>audience=all</code> 且禁止抽取。</p>
+<p><strong>规则三：已发布的配置字段永远不能删。</strong> 下一版删掉了 <code>memory.private_channels</code> 字段，而配置加载对未知字段是严格校验，服务器 <code>config.json</code> 里还留着这个键，启动报 <code>unknown field(s)</code>，systemd 反复重启、完全不可用。修法：恢复该字段并标 <code>Deprecated</code>，加载时清空值 + 一条告警，再补一条「旧配置仍可加载」的回归测试。这条要写进项目规范：<strong>删除已发布 JSON 字段 &#x3D; 破坏所有存量部署</strong>。</p>
+<p>另外两个发布细节：release workflow checkout 的是 tag ref，缺中文发布说明文件（<code>docs/releases/v0.7.0.md</code>）会直接失败，补文件重建 tag 即可（Release 未创建时无资产损失）。评估计划文档时，「文档声称未读真实库」这类证据边界要与实际核查状态对齐。按授权只读副本核查后，统计要写进文档、正文不引用。</p>
+<h2 id="十二、评估报告落地：从「写得对」到「改得动」"><a href="#十二、评估报告落地：从「写得对」到「改得动」" class="headerlink" title="十二、评估报告落地：从「写得对」到「改得动」"></a>十二、评估报告落地：从「写得对」到「改得动」</h2><p>V4 上线后，又回头把评估报告逐条核对了一遍。这一步很容易被跳过，但收获不小。报告里 90 处代码位置与行号引用大多准确，真正的问题都在「措辞把设计目标写成了已实现能力」。</p>
 <ul>
 <li><strong>截断规则只作用于新写入路径</strong>：报告把「120 runes 截断」写成统一行为，实际迁移旧值不重新截断，副本里 96&#x2F;117 条达到或超过 120 字符、最大 1404。评估文档必须区分「截断值」和「迁移旧值」，并附实际计数。</li>
 <li><strong>「legacy 域只审计、不注入」的文案与事实相反</strong>：副本 117 条全部处于 <code>legacy_unassigned</code>，而且会被正常注入。前端的说明文案跟着报告写错了，用户看到的是「已归档」，实际每条都在参与检索。</li>
-<li><strong>设计文档把 V1–V3 的历史行为写成当前实现</strong>：<code>CurrentSchemaVersion=3</code>、启动自动迁移、一键迁移旧库——这些都是历史演进，不是当前代码。重写时要以当前 tag 为基线，把「历史行为 &#x2F; 当前实现 &#x2F; 未实现项」三栏分开列。</li>
+<li><strong>设计文档把 V1–V3 的历史行为写成当前实现</strong>：<code>CurrentSchemaVersion=3</code>、启动自动迁移、一键迁移旧库，这些都是历史演进，不是当前代码。重写时要以当前 tag 为基线，把「历史行为 &#x2F; 当前实现 &#x2F; 未实现项」三栏分开列。</li>
 <li><strong>「统一授权」不等于「已有独立用户批准」</strong>：<code>MemoryService</code> 统一的是域与会话授权，但 <code>confirm</code>、<code>force correct</code>、归档在私密上下文里仍然可以被模型直接调用，没有独立的用户批准步骤。这类「设计目标 vs 已实现能力」的边界，写不清就会被当成已完成。</li>
 </ul>
-<p>按报告修复完成后发 0.7.10，修复本身也值得记两条：<strong>FTS&#x2F;LIKE 的过滤条件要进 SQL 再 LIMIT</strong>（否则先截 20 条再过滤，结果会莫名变少）；<strong>Correct 必须单事务并继承 domain&#x2F;sensitivity&#x2F;pinned</strong>（拆成多次写入，中途失败会留下半改状态）。</p>
-<p>最后一条是验证纪律：<strong>Release 触发后只看到 <code>queued</code> 不算完成</strong>。等 18–25 分钟构建跑完、核对 31 个资产和发布说明，才算闭环——把「已触发」当「已发布」，是发布流程里最常见的假阳性。</p>
+<p>按报告修复完成后发 0.7.10，修复本身也值得记两条：<strong>FTS&#x2F;LIKE 的过滤条件要进 SQL 再 LIMIT</strong>（否则先截 20 条再过滤，结果会莫名变少）。<strong>Correct 必须单事务并继承 domain&#x2F;sensitivity&#x2F;pinned</strong>（拆成多次写入，中途失败会留下半改状态）。</p>
+<p>最后一条是验证纪律：<strong>Release 触发后只看到 <code>queued</code> 不算完成</strong>。等 18–25 分钟构建跑完、核对 31 个资产和发布说明，才算闭环。把「已触发」当「已发布」，是发布流程里最常见的假阳性。</p>
 <h2 id="十三、安全加固：测试全绿也拦不住的「复活」漏洞"><a href="#十三、安全加固：测试全绿也拦不住的「复活」漏洞" class="headerlink" title="十三、安全加固：测试全绿也拦不住的「复活」漏洞"></a>十三、安全加固：测试全绿也拦不住的「复活」漏洞</h2><p>对记忆系统做了一次完整安全分析（对照真实用户库，Schema v4），发现的最严重的 P0 非常典型：<strong>墓碑可以被绕过</strong>。</p>
-<p>链条是这样的：<code>Correct</code>（纠正一条记忆）会无条件设置 <code>BypassForgetTombstone=true</code>；<code>Add</code> 遇到这个标志就跳过主库墓碑检查和遗忘账本检查；而这个字段<strong>可以直接从 API JSON 反序列化进来</strong>。串起来等于：用户明确「遗忘」的内容，只要再发一次带纠正语义的请求，正文就能复活。跨会话隔离也有同类问题——隔离参数由模型侧传入，客户端可以伪造。</p>
+<p>链条是这样的：<code>Correct</code>（纠正一条记忆）会无条件设置 <code>BypassForgetTombstone=true</code>；<code>Add</code> 遇到这个标志就跳过主库墓碑检查和遗忘账本检查；而这个字段<strong>可以直接从 API JSON 反序列化进来</strong>。串起来等于：用户明确「遗忘」的内容，只要再发一次带纠正语义的请求，正文就能复活。跨会话隔离也有同类问题，隔离参数由模型侧传入，客户端可以伪造。</p>
 <p>修复按 G0–G7 分批做（墓碑检查收敛到统一入口、模型工具补 change plan 门禁、来源证据改存消息根哈希）。发布后要记住的教训有三条：</p>
 <ol>
 <li><strong>全绿测试掩盖真漏洞</strong>——9 个包加 race 全过，漏洞照样在。现有用例只覆盖「设计出来的路径」，对抗性负例（故意带 <code>BypassForgetTombstone</code> 的请求）一个都没有。修复顺序改为<strong>先写失败测试、再改代码</strong>；</li>
 <li><strong>「命令成功」≠「全部遗忘」</strong>——遗忘账本只记录主库阶段 applied，清理阶段的任务可能长期 pending；且库内时间戳是<strong>毫秒</strong>，按秒做超时判断会把全部数据判错。待清理判定引入 <code>partial/blocked/outcome_unknown</code> 状态，禁止把单阶段成功当全链路完成；</li>
 <li><strong>证据定位不能靠把截断值改长</strong>——来源只存 120 runes 片段、校验器却对整条正文做 HMAC，长消息永远对不上。正解是存来源消息的<strong>根哈希</strong>，旧数据没有根证据就明确报「不可核验」，而不是放宽校验。</li>
 </ol>
-<p>另外两个工程细节：<code>Release</code> 在 <code>freebsd/arm</code> 构建失败而本地 host 构建通过——代码无条件引用了只在部分平台编译的符号，跨平台项目要有交叉编译门禁（build tag 拆文件 + fallback）；tag 已经推上去、工作流还在跑的时候不能移动 tag，只有「失败且没生成任何资产」才允许删了重建。</p>
-<h2 id="十四、完整性审计：安全骨架落地-≠-验收通过"><a href="#十四、完整性审计：安全骨架落地-≠-验收通过" class="headerlink" title="十四、完整性审计：安全骨架落地 ≠ 验收通过"></a>十四、完整性审计：安全骨架落地 ≠ 验收通过</h2><p>上一轮把墓碑绕过那批 P0 修完之后，做了一次只读完整性审计（对照真实库副本：Schema v4、131 条、revision 4294）。结论是：<strong>安全骨架大部分落地，但完整验收不通过</strong>。审计的意义就在这里——全绿测试证明不了「契约闭环」。</p>
+<p>另外两个工程细节：<code>Release</code> 在 <code>freebsd/arm</code> 构建失败而本地 host 构建通过，代码无条件引用了只在部分平台编译的符号，跨平台项目要有交叉编译门禁（build tag 拆文件 + fallback）。tag 已经推上去、工作流还在跑的时候不能移动 tag，只有「失败且没生成任何资产」才允许删了重建。</p>
+<h2 id="十四、完整性审计：安全骨架落地-≠-验收通过"><a href="#十四、完整性审计：安全骨架落地-≠-验收通过" class="headerlink" title="十四、完整性审计：安全骨架落地 ≠ 验收通过"></a>十四、完整性审计：安全骨架落地 ≠ 验收通过</h2><p>上一轮把墓碑绕过那批 P0 修完之后，做了一次只读完整性审计（对照真实库副本：Schema v4、131 条、revision 4294）。结论是：<strong>安全骨架大部分落地，但完整验收不通过</strong>。审计的意义就在这里。全绿测试证明不了「契约闭环」。</p>
 <p>揪出来的四类问题：</p>
 <ol>
-<li><strong>blocked 的遗忘意图还能被 Replay 删掉</strong>：<code>ReplayForget</code> 遍历全部 intent、不排除 <code>blocked</code>、也不复核 <code>expected_revision</code>，Web 端一点就执行。修复是只执行 eligible，清单升级为 v2（逐目标保存域与 revision），旧清单只凭 HMAC digest 当 legacy 证据，blocked 必须重新预览并走 <code>requeue-job</code>；</li>
-<li><strong>群聊 realm 越权</strong>：显式请求 <code>fictional</code> 能拿到 public fictional 条目——根因是只在单层做 realm 过滤。改成 Service 与 SQL 两层取交集，<strong>工具传入的 realm 不允许扩大群聊权限</strong>；</li>
+<li><strong>blocked 的遗忘意图还能被 Replay 删掉</strong>：<code>ReplayForget</code> 遍历全部 intent，不排除 <code>blocked</code>，也不复核 <code>expected_revision</code>，Web 端一点就执行。修复是只执行 eligible，清单升级为 v2（逐目标保存域与 revision），旧清单只凭 HMAC digest 当 legacy 证据，blocked 必须重新预览并走 <code>requeue-job</code>；</li>
+<li><strong>群聊 realm 越权</strong>：显式请求 <code>fictional</code> 能拿到 public fictional 条目。根因是只在单层做 realm 过滤。改成 Service 与 SQL 两层取交集，<strong>工具传入的 realm 不允许扩大群聊权限</strong>；</li>
 <li><strong>竞态是真竞态</strong>：<code>TestAssemblerLazyInitRace</code> 在 <code>initAssemblerOnce</code> 与 <code>Assemble</code> 之间是无锁外层读、锁内写、锁外使用，上一版发布说明却写着 race 通过。修实现 + 重复 race 门禁锁死；</li>
-<li><strong>恢复门禁不是真前置门禁</strong>：旧实现异步启动清理 worker，只租 <code>pending/running</code>，cancelled 任务永远没人处理。新实现加 <code>RecoveryStatus</code> 全量预检 + fail-closed——恢复没验完，普通聊天先降级为「无长期记忆」。</li>
+<li><strong>恢复门禁不是真前置门禁</strong>：旧实现异步启动清理 worker，只租 <code>pending/running</code>，cancelled 任务永远没人处理。新实现加 <code>RecoveryStatus</code> 全量预检 + fail-closed，恢复没验完，普通聊天先降级为「无长期记忆」。</li>
 </ol>
 <p>还有两个工程边界：</p>
 <ul>
 <li><strong>历史 cancelled 任务无法复活</strong>：<code>Replay</code> 用 <code>INSERT OR IGNORE</code>，同 ID 的 cancelled 行永远插不回去。改成 successor 任务模型：旧任务留审计、新任务带新请求和预览执行；</li>
-<li><strong>预检不能关闭共享 Store</strong>：<code>runRecoveryPreflight</code> 拿到进程级缓存的 Store 后 <code>defer store.Close()</code>，CLI 新进程显示 <code>ready: true</code>、gateway 的连接却被关掉，重启又重复关闭。预检只读、不拥有生命周期——加一条 <code>TestRecoveryPreflightKeepsSharedStoreOpen</code> 锁死。</li>
+<li><strong>预检不能关闭共享 Store</strong>：<code>runRecoveryPreflight</code> 拿到进程级缓存的 Store 后 <code>defer store.Close()</code>，CLI 新进程显示 <code>ready: true</code>、gateway 的连接却被关掉，重启又重复关闭。预检只读、不拥有生命周期，加一条 <code>TestRecoveryPreflightKeepsSharedStoreOpen</code> 锁死。</li>
 </ul>
 <p>最后是用户体验层的一个教训：<strong>fail-closed 的粒度太粗，用户会觉得「为什么不能无缝迁移」</strong>。默认域缺一行 + 2 条历史 cancelled，就把全部长期记忆关掉。v0.7.26 改成一次性升级向导（<code>/memory → 数据库修复</code>）：备份、补默认域、结案 legacy 任务、明确 <code>restart_required</code>，参考库副本演练后 <code>ready=true</code>。但域级 degraded 仍未实现，这是下一轮的事。</p>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>做 agent 的长期记忆，容易把注意力放在”怎么存”，但真正决定成败的是三件事：</p>
@@ -451,7 +451,7 @@
 </ol>
 <p>另外两条通用经验：</p>
 <ul>
-<li><strong>「看起来正常」是最危险的信号</strong>——定时任务显示 ok、收尾看起来没慢、任务加了没报错，全是假象；判断标准要有可观测的副作用（<code>lastRunAtMs</code> 变了、<code>typing.stop</code> 的间隔、进程数）。</li>
+<li><strong>「看起来正常」是最危险的信号</strong>——定时任务显示 ok，收尾看起来没慢，任务加了没报错，全是假象；判断标准要有可观测的副作用（<code>lastRunAtMs</code> 变了、<code>typing.stop</code> 的间隔、进程数）。</li>
 <li><strong>别指望每个调用点都自觉</strong>——无论是”不请求官方域名”还是”失败要报错”，只要没有统一入口，就一定会漏。要么加拦截层，要么加静态断言。</li>
 </ul>
 

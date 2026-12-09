@@ -461,7 +461,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>清理缓存、换软件源、装社区仓库、升级发行版、编译工具链——这些「环境维护」动作每次都要重查一遍。这篇把散在各处的记录收在一起。</p>
+          <p>清理缓存、换软件源、装社区仓库、升级发行版和编译工具链，这些「环境维护」动作每次都要重查一遍。这篇把散在各处的记录收在一起。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/04/17/package-manager-and-cache/#more" rel="contents">
@@ -554,7 +554,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>GRUB 的配置文件是自动生成的，手改容易丢；这几篇记录的是「怎么改才对、引导坏了怎么救」——从重建配置、用 grubby 做永久更改，到 chroot 修 Win10 双系统的引导。</p>
+          <p>GRUB 的配置文件是自动生成的，手改容易丢。这几篇记录的是「怎么改才对、引导坏了怎么救」，从重建配置、用 grubby 做永久更改，到 chroot 修 Win10 双系统的引导。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/04/04/grub-and-boot-repair/#more" rel="contents">
@@ -647,7 +647,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <h1 id="用户会话退出导致的级联服务停止"><a href="#用户会话退出导致的级联服务停止" class="headerlink" title="用户会话退出导致的级联服务停止"></a>用户会话退出导致的级联服务停止</h1><p><strong>TL;DR</strong>: 用户 <code>wenyinos</code> (UID 1002) 注销 SSH&#x2F;图形会话导致其 systemd user 实例停止，所有用户级服务（ZeroClaw、CLI Proxy API）被级联终止。解决方案：启用 <code>loginctl enable-linger</code>。</p>
+          <h1 id="用户会话退出导致的级联服务停止"><a href="#用户会话退出导致的级联服务停止" class="headerlink" title="用户会话退出导致的级联服务停止"></a>用户会话退出导致的级联服务停止</h1><p><strong>TL;DR</strong>: 用户 <code>wenyinos</code> (UID 1002) 注销 SSH&#x2F;图形会话导致其 systemd user 实例停止，所有用户级服务（ZeroClaw、CLI Proxy API）被级联终止。解决方案是启用 <code>loginctl enable-linger</code>。</p>
 <hr>
 <h2 id="问题分析"><a href="#问题分析" class="headerlink" title="问题分析"></a>问题分析</h2>
           <!--noindex-->

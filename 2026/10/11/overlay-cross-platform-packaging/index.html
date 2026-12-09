@@ -292,18 +292,18 @@
 <li>把清单里的文件逐个覆盖进去；</li>
 <li>走正常的构建流程。</li>
 </ol>
-<p>好处是上游发新版时<strong>不存在合并冲突</strong>——因为根本没有合并，只有”新版本 + 同一层补丁”。</p>
+<p>好处是上游发新版时<strong>不存在合并冲突</strong>，因为根本没有合并，只有”新版本 + 同一层补丁”。</p>
 <p>代价是：上游改了被覆盖的文件时，你的补丁会静默失效（新代码被旧补丁顶掉）。所以必须有基线校验。</p>
 <h2 id="二、清单-哈希基线"><a href="#二、清单-哈希基线" class="headerlink" title="二、清单 + 哈希基线"></a>二、清单 + 哈希基线</h2><p>清单里给每个文件记录两项：<strong>路径</strong>和<strong>打补丁时对应的上游 blob 哈希</strong>。</p>
 <p>构建时先做一次校验：拿上游压缩包里该文件的哈希和清单里的基线比对。不一致就说明上游动过这个文件，<strong>直接失败</strong>，而不是继续构建。</p>
 <figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;files&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="punctuation">&#123;</span> <span class="attr">&quot;path&quot;</span><span class="punctuation">:</span> <span class="string">&quot;apps/desktop/scripts/package-target.ts&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;base&quot;</span><span class="punctuation">:</span> <span class="string">&quot;&lt;上游 blob sha&gt;&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;merge&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span> <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
 
-<p>失败信息要写清楚”哪个文件漂移了、旧基线是什么、新哈希是什么”，因为处理它的人通常是三个月后的自己。</p>
+<p>失败信息要写清楚”哪个文件漂移了、旧基线与新哈希各是什么”，因为处理它的人通常是三个月后的自己。</p>
 <p><strong>这个校验救过好几次</strong>：上游重构了打包脚本，如果没拦住，构建产物会是”新脚本 + 旧覆盖文件”的缝合怪，而且大概率能编译通过、运行时才炸。</p>
 <h2 id="三、merge-模式：只增不改"><a href="#三、merge-模式：只增不改" class="headerlink" title="三、merge 模式：只增不改"></a>三、<code>merge</code> 模式：只增不改</h2><p>有些文件不能整文件覆盖，比如 <code>package.json</code>——上游会往里加依赖和脚本，你的 fork 也要加自己的键。整文件替换会把上游新增的全抹掉。</p>
 <p>所以加了 <code>merge</code> 模式：<strong>以上游的新文件为基底，只把自己的键叠上去</strong>。</p>
 <p>这里踩过最贵的一个坑：最初的实现是”三方合并”（base&#x3D;旧上游 &#x2F; ours&#x3D;fork &#x2F; theirs&#x3D;新上游）。听起来很标准，但它会让<strong>上游已经删除的键被 fork 副本原样带回来</strong>。</p>
-<p>后果不是报错，而是 lockfile 对不上：</p>
+<p>后果是 lockfile 对不上：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with &quot;frozen-lockfile&quot;</span><br></pre></td></tr></table></figure>
 
 <p>排查了很久才想明白：merge 的语义应该是”<strong>只增加，不恢复</strong>“。</p>
@@ -313,8 +313,8 @@
 
 <p>它的 <code>-p</code> 是”把结果写到标准输出”，不加重定向的话<strong>目标文件纹丝不动</strong>。当时一度以为 12 个文件已经”干净合并”了，后来抽查才发现全是原样——冲突判定是有效的，但内容根本没落盘。</p>
 <p><strong>第二，覆盖文件会和”未被覆盖的文件”脱节。</strong></p>
-<p>这是 overlay 架构最隐蔽的问题：你只维护了 20 多个文件，但上游有几千个。一旦上游重构，<strong>那些没有被覆盖的文件可能 import 了被覆盖文件的新增导出</strong>。</p>
-<p>实际案例：上游在 <code>prepare-runtime.ts</code> 里新增了三个导出，而另外两个<strong>未被覆盖</strong>的脚本直接 import 它们。这时”只修当前报错的那一处”必然还会失败——必须让整层 overlay 和上游新版本对齐。</p>
+<p>这是 overlay 架构最隐蔽的问题。你只维护了 20 多个文件，但上游有几千个。一旦上游重构，<strong>那些没有被覆盖的文件可能 import 了被覆盖文件的新增导出</strong>。</p>
+<p>实际案例：上游在 <code>prepare-runtime.ts</code> 里新增了三个导出，而另外两个<strong>未被覆盖</strong>的脚本直接 import 它们。这时”只修当前报错的那一处”必然还会失败，必须让整层 overlay 和上游新版本对齐。</p>
 <p><strong>判断方法</strong>：改完后 grep 一遍”未被覆盖的文件有没有引用被覆盖文件的符号”，比逐个试错快。</p>
 <h2 id="五、FreeBSD：六个没想到"><a href="#五、FreeBSD：六个没想到" class="headerlink" title="五、FreeBSD：六个没想到"></a>五、FreeBSD：六个没想到</h2><p>同一个 Electron 应用，Linux 打包跑通后，FreeBSD 又踩了一轮。</p>
 <p><strong>1. <code>pkg</code> 数据库已经不是目录结构了。</strong></p>
@@ -339,7 +339,7 @@
 <p>在 Node 里，路径不存在会抛异常或返回 undefined；而在 ASAR 里返回的是 <code>null</code>。<code>null !== undefined</code> 恒为真——于是<strong>打包后的应用永远认为”原生引擎已存在”</strong>，永远不回退。</p>
 <p>这个坑只在”第一个必须依赖回退的平台”上暴露（macOS&#x2F;Windows 有真引擎，走不到这个分支）。</p>
 <p><strong>图标按原始尺寸安装会被主题忽略。</strong></p>
-<p>给了一个 1104×1104 的 PNG，打包工具会把它装到 <code>hicolor/1104x1104/</code>，而图标主题只认 8&#x2F;16&#x2F;24&#x2F;…&#x2F;512 这些标准尺寸——<strong>图标文件在，但永远显示不出来</strong>。必须按标准尺寸集重新栅格化。</p>
+<p>给了一个 1104×1104 的 PNG，打包工具会把它装到 <code>hicolor/1104x1104/</code>，而图标主题只认 8&#x2F;16&#x2F;24&#x2F;…&#x2F;512 这些标准尺寸。<strong>图标文件在，但永远显示不出来</strong>。必须按标准尺寸集重新栅格化。</p>
 <p><strong>可执行名默认推导可能是非法的。</strong></p>
 <p>包名带 scope（<code>@org/app</code>）时，Linux 可执行名会被推导成带 <code>@</code> 和 <code>/</code> 的字符串，必须显式指定。</p>
 <h2 id="七、CI-里必须补的一课"><a href="#七、CI-里必须补的一课" class="headerlink" title="七、CI 里必须补的一课"></a>七、CI 里必须补的一课</h2><p>overlay 方案的最后一步是”每次上游发 rc 就自动打包”。这里有两个容易踩的点：</p>
@@ -361,7 +361,7 @@
 <li>覆盖文件和未被覆盖文件之间存在隐式接口，改一处要看全局；</li>
 <li>目标平台的包管理器、路径解析、原生模块宏，是最容易出意外的地方。</li>
 </ul>
-<p>最后一条：<strong>跨平台打包的验证必须以”装完能跑”为准</strong>——编译通过、生成产物、CI 全绿，这三件事没有一件能证明用户装上去能用。</p>
+<p>最后一条：<strong>跨平台打包的验证必须以”装完能跑”为准</strong>——编译通过、生成产物和 CI 全绿，这三件事没有一件能证明用户装上去能用。</p>
 
     </div>
 

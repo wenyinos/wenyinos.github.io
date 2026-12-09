@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="性能模式、电源管理、CPU 热插拔与大小核调度、内核版本与内存压缩（zram）——都是「让机器按预期跑」的设置。">
+    <meta name="description" content="性能模式、电源管理、CPU 热插拔与大小核调度，以及内核版本与内存压缩（zram），都是「让机器按预期跑」的设置。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="CPU、电源与内核调优合集">
 <meta property="og:url" content="https://wiki.wenyinos.com/2025/08/17/cpu-power-kernel-tuning/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="性能模式、电源管理、CPU 热插拔与大小核调度、内核版本与内存压缩（zram）——都是「让机器按预期跑」的设置。">
+<meta property="og:description" content="性能模式、电源管理、CPU 热插拔与大小核调度，以及内核版本与内存压缩（zram），都是「让机器按预期跑」的设置。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://wiki.wenyinos.com/images/f608a1b1-8fb1-4c06-1e5e-c4f00d766c25.png">
 <meta property="article:published_time" content="2025-08-16T16:00:00.000Z">
@@ -280,7 +280,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>性能模式、电源管理、CPU 热插拔与大小核调度、内核版本与内存压缩（zram）——都是「让机器按预期跑」的设置。</p>
+    <div class="post-body" itemprop="articleBody"><p>性能模式、电源管理、CPU 热插拔与大小核调度，以及内核版本与内存压缩（zram），都是「让机器按预期跑」的设置。</p>
 <span id="more"></span>
 
 <p><a id="fedora-rhel-cpu-tuned-mode"></a></p>
@@ -383,8 +383,8 @@
 <p><code>cpupower frequency-set</code> 有以下可用选项：</p>
 <p><code>--min</code> <em><freq></em> 和 <code>--max</code> <em><freq></em> — 设定 CPU 的 “<em>策略限制</em>”，单位为 KHz。</p>
 <p><strong>重要:</strong></p>
-<p>当设定策略限制时，您应该在设定 <code>--min</code> 前设定 <code>--max</code>。</p>
-<p><code>--freq</code> <em><freq></em> — 为 CPU 设定具体时钟速度，单位为 KHz。您只能选择一个在 CPU 策略限制范围内的速度（即 <code>--min</code> 和 <code>--max</code> 之间的数值）。</p>
+<p>设定策略限制，您应该在设定 <code>--min</code> 前设定 <code>--max</code>。</p>
+<p><code>--freq</code> <em><freq></em> — 为 CPU 设定具体时钟速度，单位为 KHz。您只能选择一个速度，且必须在 CPU 策略限制范围内（即 <code>--min</code> 和 <code>--max</code> 之间的数值）。</p>
 <p><code>--governor</code> <em><gov></em> — 设定新的 CPUfreq 调控器。</p>
 <p><strong>注意:</strong></p>
 <p>如果您没有安装 cpupowerutils 软件包，则可在 <code>/sys/devices/system/cpu/</code><em>[cpuid]</em><code>/cpufreq/</code> 的可微调部分查看 CPUfreq 设置。通过写入这些 tunables 即可更改设置和数值。例如：要将 cpu0 的最低时钟速度设定为 360 KHz，请使用：</p>
@@ -418,7 +418,7 @@
 <p><a id="intel-12-13-th-gen-use-win10"></a></p>
 <h2 id="Intel-12、13代CPU在Win10、Win11系统大核调度方法"><a href="#Intel-12、13代CPU在Win10、Win11系统大核调度方法" class="headerlink" title="Intel 12、13代CPU在Win10、Win11系统大核调度方法"></a>Intel 12、13代CPU在Win10、Win11系统大核调度方法</h2><p>Intel 12、13代CPU部分U是大小核设计，操作系统Win11在调度使用核心时有一套基本规则，游戏等较重的任务交给大核的几率较高，偏重于后台或者较少人工干预的任务，交给小核或者说效能核的几率比较高，实际运行过程中，一般人更希望虚拟机或者编译等任务跑在大核上面.</p>
 <p>Win0系统的实际调度表现更加一般。经过不断的探索，微软雪藏的调度策略被人发掘，就是电源方案里隐藏有一个异构CPU调度策略，</p>
-<p>启用，并且设置优先调用大核心即性能核心、然后大核心超线程、最后小核心，Win11、Win10都可以使用，给大小核心使用者一个新的选择。至于选项显示、隐藏，电源方案复制、改名不作介绍。</p>
+<p>启用，并且设置优先调用大核心即性能核心，然后大核心超线程，最后小核心，Win11、Win10都可以使用，给大小核心使用者一个新的选择。至于选项显示、隐藏，电源方案复制、改名不作介绍。</p>
 <h3 id="节能模式"><a href="#节能模式" class="headerlink" title="节能模式"></a>节能模式</h3><p>powercfg -s a1841308-3541-4fab-bc81-f71556f20b4a</p>
 <p>::异构0 powercfg &#x2F;SETACVALUEINDEX a1841308-3541-4fab-bc81-f71556f20b4a 54533251-82be-4824-96c1-47b60b740d00 7f2f5cfa-f10c-4823-b5e1-e93ae85f46b5 000</p>
 <p>::大核、超线程优先 powercfg &#x2F;SETACVALUEINDEX a1841308-3541-4fab-bc81-f71556f20b4a 54533251-82be-4824-96c1-47b60b740d00 93b8b6dc-0698-4d1c-9ee4-0644e900c85d 002 powercfg &#x2F;SETACVALUEINDEX a1841308-3541-4fab-bc81-f71556f20b4a 54533251-82be-4824-96c1-47b60b740d00 bae08b81-2d5e-4688-ad6a-13243356654b 002</p>

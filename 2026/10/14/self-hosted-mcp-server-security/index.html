@@ -315,7 +315,7 @@
 </ul>
 <p>再往前走了一步，做成了<strong>单通道</strong>：彻底删掉共享密钥的兜底——写请求如果没有个人密钥就直接拒，读请求也必须命中某一把个人密钥。配套做一个自助页面，让每个用户自己生成&#x2F;重置密钥。</p>
 <p>这里有个产品细节：<strong>密钥页面必须能展示”完整的客户端配置”</strong>，否则用户拿到一串字符不知道往哪儿填。</p>
-<h2 id="五、删除端点：控制层会污染-JSON"><a href="#五、删除端点：控制层会污染-JSON" class="headerlink" title="五、删除端点：控制层会污染 JSON"></a>五、删除端点：控制层会污染 JSON</h2><p>加上删除能力后遇到一个很典型的问题：调用删除接口，返回的不是 JSON，而是一段 HTML&#x2F;JS。</p>
+<h2 id="五、删除端点：控制层会污染-JSON"><a href="#五、删除端点：控制层会污染-JSON" class="headerlink" title="五、删除端点：控制层会污染 JSON"></a>五、删除端点：控制层会污染 JSON</h2><p>加上删除能力后遇到一个很典型的问题。调用删除接口，返回的是一段 HTML&#x2F;JS。</p>
 <p><strong>根因</strong>：业务系统的控制层删除方法普遍长这样：</p>
 <figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (!js::<span class="title function_ invoke__">confirm</span>(<span class="string">&#x27;确定删除吗？&#x27;</span>)) <span class="keyword">die</span>(js::<span class="title function_ invoke__">alert</span>(<span class="string">&#x27;已取消&#x27;</span>));</span><br></pre></td></tr></table></figure>
 

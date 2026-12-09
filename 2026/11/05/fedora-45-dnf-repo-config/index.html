@@ -287,8 +287,8 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">ls</span> /etc/yum.repos.d/</span><br><span class="line">_copr:copr.fedorainfracloud.org:ruojiner:fedora-copa.repo</span><br><span class="line">google-chrome.repo</span><br><span class="line">vscode.repo</span><br><span class="line">fedora.repo.rpmsave</span><br><span class="line">fedora-updates.repo.rpmsave</span><br><span class="line">rpmfusion-free.repo.rpmsave</span><br><span class="line">rpmfusion-nonfree-updates.repo.rpmsave</span><br><span class="line">...</span><br></pre></td></tr></table></figure>
 
 <p>一共 19 个文件，其中 <strong>10 个变成了 <code>.rpmsave</code></strong>，真正生效的只剩 8 个（6 个 copr 加 chrome、vscode）。</p>
-<p>但 <code>dnf repolist</code> 却显示一切正常：fedora、updates、rpmfusion 全都在。</p>
-<p>这说明这些仓库的配置来自别处。<code>.rpmsave</code> 是 rpm 升级时的行为——当它发现某个配置文件被用户改过，不会覆盖，而是把<strong>你改过的那份</strong>留成 <code>.rpmsave</code>，然后装上新的。问题在于：新的那份去哪了？</p>
+<p>但 <code>dnf repolist</code> 却显示一切正常：fedora、updates 以及 rpmfusion 全都在。</p>
+<p>这说明这些仓库的配置来自别处。<code>.rpmsave</code> 是 rpm 升级时的行为——当它发现某个配置文件被用户改过，不会覆盖，而是把<strong>你改过的那份</strong>留成 <code>.rpmsave</code>，然后装上新的。新的那份去哪了？</p>
 <h2 id="二、新结构：三个目录，三层优先级"><a href="#二、新结构：三个目录，三层优先级" class="headerlink" title="二、新结构：三个目录，三层优先级"></a>二、新结构：三个目录，三层优先级</h2><p>翻 <code>fedora-repos</code> 包的文件清单就能看到答案：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">$ rpm -ql fedora-repos | grep <span class="string">&#x27;\.repo&#x27;</span></span><br><span class="line">/usr/share/dnf5/repos.d/fedora-cisco-openh264.repo</span><br><span class="line">/usr/share/dnf5/repos.d/fedora-updates-testing.repo</span><br><span class="line">/usr/share/dnf5/repos.d/fedora-updates.repo</span><br><span class="line">/usr/share/dnf5/repos.d/fedora.repo</span><br></pre></td></tr></table></figure>
 
@@ -353,7 +353,7 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Fedora 45 - x86_64 - Updates   100% | 5.9 MiB/s | 12.3 MiB | 00m02s</span><br><span class="line">Fedora 45 - x86_64             100% | 8.7 MiB/s | 36.6 MiB | 00m04s</span><br></pre></td></tr></table></figure>
 
 <p>5~9 MiB&#x2F;s 是国内镜像的水平。官方 metalink 在国内通常只有几百 KB&#x2F;s，差距足够明显，一眼就能分辨。</p>
-<p><strong>注意不要用”只刷新了一点点”的结果来判断</strong>。我第一次验证时只下了几 KB 的变更文件，速度显示 3.3 KiB&#x2F;s——那是因为文件太小，测不出真实带宽。必须删缓存让它重新拉完整的 <code>repomd.xml</code> 和 primary 元数据，数据才有意义。</p>
+<p><strong>注意不要用”只刷新了一点点”的结果来判断</strong>。我第一次验证时只下了几 KB 的变更文件，速度显示 3.3 KiB&#x2F;s，那是因为文件太小，测不出真实带宽。必须删缓存让它重新拉完整的 <code>repomd.xml</code> 和 primary 元数据，数据才有意义。</p>
 <h2 id="六、连带清理"><a href="#六、连带清理" class="headerlink" title="六、连带清理"></a>六、连带清理</h2><p>升级过程中还留下一些东西，顺手一起处理了：</p>
 <p><strong>旧内核。</strong> 系统里同时存在 <code>7.2.14-200.fc44</code>、<code>7.2.15-200.fc44</code> 和 <code>7.2.15-300.fc45</code>。前两个是 f44 时代的，在 f45 用户空间下基本无法启动，但会一直占着 <code>/boot</code> 和在 GRUB 菜单里占位。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> dnf remove --oldinstallonly --<span class="built_in">setopt</span>=installonly_limit=2</span><br></pre></td></tr></table></figure>
@@ -363,7 +363,7 @@
 <li><code>.rpmsave</code> —— 你改过的<strong>旧</strong>配置被留存，新配置已生效</li>
 <li><code>.rpmnew</code> —— 你改过的配置<strong>仍在用</strong>，新版本的默认配置被存成 <code>.rpmnew</code></li>
 </ul>
-<p>也就是说 <code>.rpmnew</code> 里是”新版本推荐的配置”，删掉它等于放弃参考。我这次清理了 23 个（含 5 个 <code>/etc/pam.d/*</code>、<code>sddm.conf</code>），删之前确认系统能正常登录——说明现有配置和 f45 兼容。如果日后认证或显示管理器出问题，可以用 <code>dnf reinstall pam sddm</code> 重新生成对照。</p>
+<p>也就是说 <code>.rpmnew</code> 里是”新版本推荐的配置”，删掉它等于放弃参考。我这次清理了 23 个（含 5 个 <code>/etc/pam.d/*</code>、<code>sddm.conf</code>），删之前确认系统能正常登录，说明现有配置和 f45 兼容。如果日后认证或显示管理器出问题，可以用 <code>dnf reinstall pam sddm</code> 重新生成对照。</p>
 <p><strong>升级缓存。</strong> <code>/var/cache/PackageKit</code> 84M、<code>/var/cache/libdnf5</code> 85M、还有 <code>/var/lib/dnf/system-upgrade/</code> 里躺着一个 2024 年 10 月的状态文件。清理命令：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> dnf clean all</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">rm</span> -rf /var/cache/PackageKit/*</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">rm</span> -rf /var/lib/dnf/system-upgrade/*</span><br></pre></td></tr></table></figure>
 

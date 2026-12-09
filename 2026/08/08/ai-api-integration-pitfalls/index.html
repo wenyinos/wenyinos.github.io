@@ -282,7 +282,7 @@
     <div class="post-body" itemprop="articleBody"><p>本文汇总 AI 应用集成类项目（图像&#x2F;视频生成服务、Web 聊天应用、模型代理插件）对接多家大模型 API 时积累的踩坑记录，覆盖<strong>配置加载、多厂商 API 差异、并发语义、数据落库、安全与渠道接入</strong>六个方向。</p>
 <span id="more"></span>
 
-<h2 id="一、配置与环境变量：加载时序是第一坑"><a href="#一、配置与环境变量：加载时序是第一坑" class="headerlink" title="一、配置与环境变量：加载时序是第一坑"></a>一、配置与环境变量：加载时序是第一坑</h2><p><strong>ESM 的 import 提升导致 dotenv 未生效</strong>：模块顶层固化的 <code>getConfig()</code> 在 <code>dotenv.config()</code> 之前执行，读到 <code>undefined</code> 走了兜底分支；而请求内的惰性 <code>getConfig()</code> 返回正确值——表现为”接口行为对、启动横幅错”的矛盾现象。</p>
+<h2 id="一、配置与环境变量：加载时序是第一坑"><a href="#一、配置与环境变量：加载时序是第一坑" class="headerlink" title="一、配置与环境变量：加载时序是第一坑"></a>一、配置与环境变量：加载时序是第一坑</h2><p><strong>ESM 的 import 提升导致 dotenv 未生效</strong>：模块顶层固化的 <code>getConfig()</code> 在 <code>dotenv.config()</code> 之前执行，读到 <code>undefined</code> 走了兜底分支，而请求内的惰性 <code>getConfig()</code> 返回正确值，表现为”接口行为对、启动横幅错”的矛盾现象。</p>
 <p><strong>原则</strong>：读环境变量的初始化必须放进 <code>dotenv.config()</code> 之后调用的函数里（lazy <code>process.env</code>），不要在模块顶层固化配置对象。</p>
 <p>其他配置陷阱：</p>
 <ul>
@@ -309,7 +309,7 @@
 </ul>
 <h2 id="四、数据落库：SQLite-与消息存储"><a href="#四、数据落库：SQLite-与消息存储" class="headerlink" title="四、数据落库：SQLite 与消息存储"></a>四、数据落库：SQLite 与消息存储</h2><ul>
 <li><strong>SQLite 非原子写盘</strong>：直接写库文件有损坏风险 → 先写 <code>chat.db.tmp</code> 再 <code>renameSync</code> 原子替换；</li>
-<li><strong><code>saveChatMessage</code> 不检查 <code>response.ok</code></strong>：落库失败静默，刷新即丢——写操作必须校验响应；</li>
+<li><strong><code>saveChatMessage</code> 不检查 <code>response.ok</code></strong>：落库失败静默，刷新即丢，写操作必须校验响应；</li>
 <li><strong>WAL 与 <code>-shm</code> 文件</strong>：只读打开 WAL 库需要 <code>-shm</code> 存在，某些平台进程一关即删 → 读副本更稳；<code>DELETE</code> 不缩文件，需 <code>wal_checkpoint(TRUNCATE)</code> + <code>VACUUM</code>；</li>
 <li><strong>记忆隔离的实测结论</strong>：网关的记忆按渠道隔离（<code>dm_scope: &quot;per-channel&quot;</code>），所有 Web 连接属同一渠道 → “新会话记得旧内容”在应用侧无法根治（<code>session</code> 隔离对记忆无效，已实测推翻原假设）；</li>
 <li><strong>命令面板与全角输入</strong>：中文输入法下的全角斜杠「／」(U+FF0F) 不会触发命令面板，需归一化。</li>
@@ -328,19 +328,19 @@
 <li>全局 <code>input { width: 100% }</code> 会把任务列表的复选框撑满整行；</li>
 <li><code>- 项</code> 紧跟 <code>1. 项</code> 时不能合并进同一个 <code>&lt;ul&gt;</code>。</li>
 </ul>
-<h2 id="七、多-Provider-生成站的渠道接入"><a href="#七、多-Provider-生成站的渠道接入" class="headerlink" title="七、多 Provider 生成站的渠道接入"></a>七、多 Provider 生成站的渠道接入</h2><p>给一个已经支持 DashScope &#x2F; Volcengine &#x2F; OpenAI 的生成站接入新渠道（AI778），遇到的是「文档契约与真实接口不一致」的典型样本。</p>
+<h2 id="七、多-Provider-生成站的渠道接入"><a href="#七、多-Provider-生成站的渠道接入" class="headerlink" title="七、多 Provider 生成站的渠道接入"></a>七、多 Provider 生成站的渠道接入</h2><p>有一个生成站已经支持 DashScope &#x2F; Volcengine &#x2F; OpenAI，现在给它接入新渠道（AI778），遇到的是「文档契约与真实接口不一致」的典型样本。</p>
 <ul>
 <li><strong>官方标注的”兼容 OpenAI”只覆盖少数模型</strong>：16 个按次图片模型里只有 1 个在文档里标了 OpenAI Images 兼容，其余默认走本站媒体协议（提交 <code>POST /v1/media/generate</code>、轮询 <code>GET /v1/skills/task-status</code>）。按 OpenAI 格式一刀切接入，会让其余 15 个全部不可用——<strong>先按模型逐个确认协议，再决定统一层写在哪</strong>；</li>
-<li><strong>必填参数缺失时上游只回 400，不说是哪个参数</strong>：22 个视频模型只传 <code>prompt</code> 与参考图，全部被拒。解法不是逐个试错，而是从官方模型详情接口（<code>/v1/skills/models/{name}</code>）生成一份参数定义（必填默认值 + 常用枚举），提交前自动合并；</li>
+<li><strong>必填参数缺失时上游只回 400，不说是哪个参数</strong>：22 个视频模型只传 <code>prompt</code> 与参考图，全部被拒。解法是从官方模型详情接口（<code>/v1/skills/models/{name}</code>）生成一份参数定义（必填默认值 + 常用枚举），提交前自动合并；</li>
 <li><strong>同一语义的参数名有三套</strong>：<code>size</code>、<code>aspect_ratio</code> + <code>resolution</code>、<code>aspectRatio</code> + <code>imageSize</code> 并存，前端不能写死一套控件；</li>
 <li><strong>按次计费的单位要确认</strong>：视频按「次」（一个生成任务一次），不是按秒；但部分模型按分辨率&#x2F;时长档位乘系数加价，价格标注必须带倍率；</li>
 <li><strong>删掉一个渠道后，localStorage 里的旧选择会让页面直接崩</strong>：<code>provider=gemini</code> 已从下拉删除，<code>select.value</code> 变成空串，<code>MODELS_T2I[&#39;&#39;]</code> 为 <code>undefined</code>，渲染时 <code>Cannot read properties of undefined (reading &#39;forEach&#39;)</code>。恢复选择前必须校验值仍存在，渲染函数也要空值防御；</li>
 <li><strong>页面初始化会把读接口限流打满</strong>：固定 6 个 GET + 切回标签页每 3 秒重拉 5 个接口，很快 429。解法是固定列表不请求、specs 本地缓存 24 小时、切回不刷新、读接口单独放宽（300 次&#x2F;分钟），写操作保持 30 次&#x2F;分钟；</li>
 <li><strong><code>bootstrap.Tab.show()</code> 只切 UI 不同步业务状态</strong>：刷新后恢复上次标签页，<code>currentMode</code> 仍停在旧值，视频页显示图片参数。手动点击、刷新恢复、程序化切换必须走同一个 <code>applyModeUi()</code> 入口，并监听 <code>shown.bs.tab</code>；</li>
-<li><strong>模型与帧位不匹配会被静默忽略</strong>：选「图生视频首帧」却上传尾帧，尾帧不生效也不报错——首尾帧效果必须选「首尾帧」模型。</li>
+<li><strong>模型与帧位不匹配会被静默忽略</strong>：选「图生视频首帧」却上传尾帧，尾帧不生效也不报错，首尾帧效果必须选「首尾帧」模型。</li>
 </ul>
 <p><strong>做法</strong>：把每个渠道的「协议 &#x2F; 参数定义 &#x2F; 计费单位 &#x2F; 帧位能力」做成数据，而不是散落在前端条件分支里；渠道删除时同步清理持久化的用户选择。</p>
-<h2 id="八、代理层：请求头与会话-ID-的语义"><a href="#八、代理层：请求头与会话-ID-的语义" class="headerlink" title="八、代理层：请求头与会话 ID 的语义"></a>八、代理层：请求头与会话 ID 的语义</h2><p>维护一个把上游专有协议代理成本地 OpenAI&#x2F;Anthropic 协议的服务时，最容易出错的不是协议转换，而是<strong>请求头里那些「看起来可以透传」的 ID</strong>。</p>
+<h2 id="八、代理层：请求头与会话-ID-的语义"><a href="#八、代理层：请求头与会话-ID-的语义" class="headerlink" title="八、代理层：请求头与会话 ID 的语义"></a>八、代理层：请求头与会话 ID 的语义</h2><p>代理服务把上游专有协议转换成本地 OpenAI&#x2F;Anthropic 协议，维护时最容易出错的是<strong>请求头里那些「看起来可以透传」的 ID</strong>。</p>
 <p><strong>36 位带连字符的 UUID 不一定是上游能接受的会话 ID。</strong> 某个客户端把标准 UUID 放进 <code>x-session-id</code>，代理原样转成上游的 <code>Session-Id</code>，上游直接拒绝（<code>Session-Id is too long</code>）；另一个客户端不发这个头，所以一直正常。根因是上游只接受 32 位无连字符形式。修法是在代理内统一归一化（去连字符 + 校验长度），而不是让每个客户端各改各的。同一轮里 <code>exitSessionQueue</code> 的连带 400 也一起消失——<strong>一个头格式错误会让多个端点同时表现异常</strong>。</p>
 <p><strong>上游换头名时，旧头要兼容一段时间。</strong> 上游把 <code>x-deveco-request</code> 改成 <code>x-deveco-task</code>、<code>x-deveco-client</code> 固定为 <code>包名@版本</code>、新增 <code>x-deveco-parent-session</code>。代理侧的正确做法是：新头照发、旧头继续透传兼容，而不是二选一。</p>
 <p><strong>版本号不能靠运行时推断。</strong> 直接用 <code>node dist/proxy.js</code> 启动时，打包工具注入的版本常量会退化成 <code>0.1.0</code>，<code>x-deveco-client</code> 就报错版本。改为从 <code>package.json</code> 读，systemd 与开发模式才一致。</p>
@@ -348,14 +348,14 @@
 <p><strong>未知的推理档位不要透传。</strong> <code>turbo</code>、<code>null</code>、对象、数字都实测过，上游会 400；未知或非字符串直接丢弃、让上游走默认档，全部场景恢复 200。</p>
 <p><strong>流式只返回 reasoning、没有最终 content</strong>，不一定是协议 bug：小 <code>max_tokens</code> 被模型的思考过程耗尽，内容断言至少要给 256–512。</p>
 <h2 id="九、免费额度、WAF-与「直连反而是最优解」"><a href="#九、免费额度、WAF-与「直连反而是最优解」" class="headerlink" title="九、免费额度、WAF 与「直连反而是最优解」"></a>九、免费额度、WAF 与「直连反而是最优解」</h2><p>想用一个免费翻译 API 搭自建代理，评估了一圈免费平台，最后结论是<strong>直连</strong>。过程里的判断值得记。</p>
-<p><strong>免费平台的额度要先算「形态能不能用」，再算「量够不够」。</strong> 体验版每月 3,000 资源点（约 3 元），但云函数超时固定 3 秒、内存固定 256MB 且不可改——451 字的长段落必被切断，翻译代理这个形态直接不可用。唯一可行的是云托管容器（0.25 核&#x2F;0.5GB、<code>MinNum=0</code>），免费额度约 100 实例小时&#x2F;月；但 <code>MinNum=1</code> 常驻月耗 21,420 点，约 4 天烧完额度。<strong>「免费」要按自己的请求形态折算，不是看总额度数字</strong>。</p>
+<p><strong>免费平台的额度要先算「形态能不能用」，再算「量够不够」。</strong> 体验版每月 3,000 资源点（约 3 元），但云函数超时固定 3 秒、内存固定 256MB 且不可改，451 字的长段落必被切断，翻译代理这个形态直接不可用。唯一可行的是云托管容器（0.25 核&#x2F;0.5GB、<code>MinNum=0</code>），免费额度约 100 实例小时&#x2F;月，但 <code>MinNum=1</code> 常驻月耗 21,420 点，约 4 天烧完额度。<strong>「免费」要按自己的请求形态折算，不是看总额度数字</strong>。</p>
 <p><strong>代理的出口 IP 可能被上游 WAF 整段封禁。</strong> Cloudflare Worker 部署、域名、鉴权、CORS 全部正常，本地 Wrangler 联调也全过——但线上翻译请求返回 412（<code>request was banned</code>）。本机用相同 UA 直连 200，<code>wrangler dev --remote</code> 边缘探针直接 TLS reset：<strong>上游按出口 IP&#x2F;网络位置拦截</strong>。本地 200 不代表边缘 200；遇到这种就只能放弃代理方案。</p>
 <p><strong>WAF 还会看 UA 和 Origin。</strong> 两个实测：</p>
 <ul>
-<li>OpenAI SDK 的默认 UA（<code>OpenAI/Python ...</code>）触发 412，官方 UA 加 <code>X-Stainless-*</code> 头为 200——创建 <code>AsyncOpenAI</code> 时显式覆盖 <code>User-Agent</code>；</li>
+<li>OpenAI SDK 的默认 UA（<code>OpenAI/Python ...</code>）触发 412，官方 UA 加 <code>X-Stainless-*</code> 头为 200，创建 <code>AsyncOpenAI</code> 时显式覆盖 <code>User-Agent</code>；</li>
 <li>浏览器扩展的 <code>chrome-extension://</code> Origin 被上游明确拒绝，沉浸式翻译这类插件不能直连。</li>
 </ul>
-<p><strong><code>max_tokens</code> 超上限会返回 200 + <code>invalid_request</code> body。</strong> <code>65535</code>、<code>32768</code> 都是 HTTP 200 但 body 是错误，<code>16384</code> 才正常。不能只看状态码，<strong>必须断言译文非空</strong>——这也顺带暴露了 CLI 工具失败仍 exit 0 的问题：Actions 显示 success 但译文为空，工作流要加内容断言。</p>
+<p><strong><code>max_tokens</code> 超上限会返回 200 + <code>invalid_request</code> body。</strong> <code>65535</code>、<code>32768</code> 都是 HTTP 200 但 body 是错误，<code>16384</code> 才正常。不能只看状态码，<strong>必须断言译文非空</strong>——这也顺带暴露了 CLI 工具失败仍 exit 0 的问题。Actions 显示 success 但译文为空，工作流要加内容断言。</p>
 <p><strong>合入 main 时被 bot 提交拒掉是常态。</strong> 统计类 workflow 会自动回写 README，push 报 non-fast-forward 就 rebase 到最新远端再推，不要强推。</p>
 <h2 id="十、发版链路与「按次」计费的判断"><a href="#十、发版链路与「按次」计费的判断" class="headerlink" title="十、发版链路与「按次」计费的判断"></a>十、发版链路与「按次」计费的判断</h2><p>两个看着琐碎、但每次都会重演的问题。</p>
 <p><strong>不要和 CI 抢 Release。</strong> 推完 tag 立刻手动 <code>gh release create</code>，和 CI 的「建 draft → finalize」并发撞车：CI 报 <code>already_exists</code>，源码包没上传，还留下一个重复 Draft 孤儿，事后要补资产、补说明、清孤儿。正确的发版只有三步：<strong>改版本号 → 提交 → push（含 tag）</strong>，Release 创建、打包、上传、body 全部交给 CI。<strong>「我来补一下更快」是这类事故的通用诱因。</strong></p>
@@ -366,9 +366,9 @@
 <li><strong>API 列表有，Key 的分组已经下线</strong>：<code>qwen-image</code> 明明按次计费，<code>available_for_this_key=false</code>、唯一渠道已下线，加进下拉就是给用户一个必失败的选项；</li>
 <li><strong>文档页 URL 猜不得</strong>：百炼的文档页猜路径返回统一 404，改用浏览器渲染模型列表页，或者利用文档的 <code>.md</code> 后缀直取权威清单更稳。</li>
 </ul>
-<p>还有一个反复出现的展示问题：<strong>平台标价会随渠道上下线失效</strong>。历史标签价对应的按次渠道已经下线，页面上还挂着旧价格，用户按标价预估必然对不上账。刷新顺序应该是「当前 active 渠道 → 筛计费方式 → 取最低价」，不是「沿用上次的数字」。这一轮按这个口径把 32 个模型的价格全刷了一遍，同时删掉 8 个渠道已下线的模型。</p>
-<p><strong>前端与后端两处模型列表要一起改。</strong> 给 v2.9.1 补模型时，后端白名单和异步提交都就绪了，图生图下拉却没列出来——批量替换只覆盖了文生图列表，两处列表是独立维护的。发布后用户点不到，等于没接。</p>
-<h2 id="十二、电信星辰接入：产品名与-model-字段不一致，以及凭据加密的边界"><a href="#十二、电信星辰接入：产品名与-model-字段不一致，以及凭据加密的边界" class="headerlink" title="十二、电信星辰接入：产品名与 model 字段不一致，以及凭据加密的边界"></a>十二、电信星辰接入：产品名与 model 字段不一致，以及凭据加密的边界</h2><p>接入「电信星辰 AI」时，第一个坑不是鉴权，是<strong>名字对不上</strong>：产品叫 Xing-Video2.0，上游请求体却要求 <code>model: &quot;Xing-Video2.1&quot;</code>——不建固定映射就调不通。这类「产品名 ≠ 模型 ID」在国产平台很常见，别拿界面上的名字直接当 API 参数。</p>
+<p>还有一个反复出现的展示问题，<strong>平台标价会随渠道上下线失效</strong>。历史标签价对应的按次渠道已经下线，页面上还挂着旧价格，用户按标价预估必然对不上账。刷新顺序应该是「当前 active 渠道 → 筛计费方式 → 取最低价」，不是「沿用上次的数字」。这一轮按这个口径把 32 个模型的价格全刷了一遍，同时删掉 8 个渠道已下线的模型。</p>
+<p><strong>前端与后端两处模型列表要一起改。</strong> 给 v2.9.1 补模型时，后端白名单和异步提交都就绪了，图生图下拉却没列出来，批量替换只覆盖了文生图列表，两处列表是独立维护的。发布后用户点不到，等于没接。</p>
+<h2 id="十二、电信星辰接入：产品名与-model-字段不一致，以及凭据加密的边界"><a href="#十二、电信星辰接入：产品名与-model-字段不一致，以及凭据加密的边界" class="headerlink" title="十二、电信星辰接入：产品名与 model 字段不一致，以及凭据加密的边界"></a>十二、电信星辰接入：产品名与 model 字段不一致，以及凭据加密的边界</h2><p>接入「电信星辰 AI」时，第一个坑不是鉴权，是<strong>名字对不上</strong>：产品叫 Xing-Video2.0，上游请求体却要求 <code>model: &quot;Xing-Video2.1&quot;</code>，不建固定映射就调不通。这类「产品名 ≠ 模型 ID」在国产平台很常见，别拿界面上的名字直接当 API 参数。</p>
 <p>鉴权和返回还有几个细节：</p>
 <ul>
 <li>鉴权是 <code>Authorization: Bearer</code> + <code>X-APP-ID</code> 双头，两个都要配；</li>
@@ -377,19 +377,19 @@
 <li>图像接口只支持文生图、没有参考图入参，图生图入口要明确拒绝，而不是让用户选了才报错。</li>
 </ul>
 <p>另一类问题是凭据存储。把 Key 加密进 SQLite 之后，<strong>加密密钥本身成了单点</strong>：<code>data/credential-key</code> 丢了，已保存的 Key 全部解不开，所以必须备份它、或者用 <code>CREDENTIAL_ENCRYPTION_KEY</code> 显式指定。多用户靠页面访问密钥隔离（<code>FRONTEND_ACCESS_KEYS</code>，未配置就维持单用户），验证时用两个账号互查，确认对方数据全部 <code>false</code>、库里是 <code>v1:iv:tag:cipher</code> 密文。</p>
-<p>顺带一条 Skill 的教训：给 Agent 用的工具 Skill 里<strong>不要写死部署域名</strong>，改成模板 + 动态路由按请求地址渲染；反代下要开 <code>TRUST_PROXY=1</code> 才能拼出 <code>https://</code>。以及「Agent 免传 Key」必须把 Key 配在服务端 <code>.env</code>——网页保存的 Key 只对网页生效，两者不是一套凭据。</p>
+<p>顺带一条 Skill 的教训：给 Agent 用的工具 Skill 里<strong>不要写死部署域名</strong>，改成模板 + 动态路由按请求地址渲染，反代下要开 <code>TRUST_PROXY=1</code> 才能拼出 <code>https://</code>。以及「Agent 免传 Key」必须把 Key 配在服务端 <code>.env</code>——网页保存的 Key 只对网页生效，两者不是一套凭据。</p>
 <h2 id="十三、语音-TTS：双-Provider-与渠道格式"><a href="#十三、语音-TTS：双-Provider-与渠道格式" class="headerlink" title="十三、语音 TTS：双 Provider 与渠道格式"></a>十三、语音 TTS：双 Provider 与渠道格式</h2><p>给聊天机器人加语音输出，接了两家 TTS：MiMo 和 Qwen-Audio-TTS。这一块的坑集中在「格式」和「渠道适配」上。</p>
 <p><strong>MiMo 的请求形态不是常见的 <code>input=文本</code></strong>：它把 <code>user</code> 当音色描述、<code>assistant</code> 当目标文本；<code>optimize_text_preview=true</code> 且省略 <code>assistant</code> 时，返回的是 <code>final_text_preview</code>（文本优化预览）而不是音频。四种调用实测都返回 <strong>24 kHz 单声道 MP3</strong>，时长从 2.24 秒到 30.88 秒不等。支持预置音色、风格指令、音色设计三种模式。</p>
-<p><strong>Qwen 的兼容接口不通</strong>：<code>/audio/speech</code> 返回 404（无 body）、<code>/chat/completions</code> 返回 400 <code>invalid_parameter_error: url error</code>。最后改用独立的原生 <code>SpeechSynthesizer</code> 协议，Base URL 由配置传入，失败时不切换 Provider&#x2F;Endpoint——<strong>兼容接口不存在时，不要用猜路径的方式硬试</strong>。</p>
+<p><strong>Qwen 的兼容接口不通</strong>：<code>/audio/speech</code> 返回 404（无 body）、<code>/chat/completions</code> 返回 400 <code>invalid_parameter_error: url error</code>。最后改用独立的原生 <code>SpeechSynthesizer</code> 协议，Base URL 由配置传入，失败时不切换 Provider&#x2F;Endpoint。<strong>兼容接口不存在时，不要用猜路径的方式硬试</strong>。</p>
 <p>渠道侧的问题更大：</p>
 <ul>
 <li><strong>QQ 只认 WAV&#x2F;OGG 的时长解析</strong>：MP3 算不出时长就会被降级成「文件卡片」而不是语音条。解法是加一个纯 Go 的 MP3 CBR&#x2F;VBR 解析器，只在时长 ≤60 秒时走 <code>file_type=3 + msg_type=7</code>；</li>
-<li><strong>微信的语音条只接受 SILK</strong>：按 <code>VoiceItem(type=3, encode_type=7)</code> 发 MP3，API 返回成功但客户端不渲染——典型的「假成功」。而 iLink 的 <code>voice_item</code> 只收 SILK，且语音上限 60 秒（实测 83.5 秒直接超限）。最后改成 MP3 文件附件，原生语音条没有交付；</li>
+<li><strong>微信的语音条只接受 SILK</strong>：按 <code>VoiceItem(type=3, encode_type=7)</code> 发 MP3，API 返回成功但客户端不渲染，典型的「假成功」。而 iLink 的 <code>voice_item</code> 只收 SILK，且语音上限 60 秒（实测 83.5 秒直接超限）。最后改成 MP3 文件附件，原生语音条没有交付；</li>
 <li><strong>入站 <code>.amr</code> 其实是 SILK v3</strong>：文件扩展名是 <code>.amr</code>、内容以 <code>#!SILK_V3</code> 开头，<code>file</code> 和 <code>ffprobe</code> 都判无效。不下载转码，改用平台 <code>asr_refer_text</code>，为空就回「没听清，再说一遍」；</li>
 <li><strong>C2C 的 DTO 缺 ASR 字段</strong>：botgo v0.2.1 的 <code>dto.MessageAttachment</code> 在群聊有 <code>voice_wav_url</code>&#x2F;<code>asr_refer_text</code>，单聊没有——只能自己解析原始事件。</li>
 </ul>
 <p>还有一个产品层的小决定：意图判定（「讲个笑话」「唱个歌」「语音回复」）要显式实现「只发语音、不重复文字」，否则用户会同时收到两条消息。</p>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>对接第三方 AI 服务的核心经验：<strong>把”文档契约”当作假设而非事实</strong>——多路径兜底、打印原始响应片段、把模型能力探测做成独立层。同时应用侧自身的并发语义（session、槽位、重试去重）需要显式设计与实测，因为”连通”和”正确”完全是两回事。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>对接第三方 AI 服务的核心经验：<strong>把”文档契约”当作假设而非事实</strong>，多路径兜底、打印原始响应片段、把模型能力探测做成独立层。同时应用侧自身的并发语义（session、槽位、重试去重）需要显式设计与实测，因为”连通”和”正确”完全是两回事。</p>
 
     </div>
 

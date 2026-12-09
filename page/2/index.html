@@ -275,7 +275,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>给一套已经上线的系统加「首次登录必须改密码」，功能本身很小——但它是个<strong>跨切面需求</strong>：登录、鉴权守卫、管理员操作、初始化数据，每一处都得知道这件事。</p>
+          <p>给一套已经上线的系统加「首次登录必须改密码」，功能本身很小，但它是个<strong>跨切面需求</strong>：登录、鉴权守卫、管理员操作、初始化数据，每一处都得知道这件事。</p>
 <p>这类需求最容易做法是「在守卫里判断一下」，然后很快发现：登录响应没告诉前端要不要跳转、管理员重置完口令用户进不去、初始化脚本种下去的管理员第一步就被拦住。</p>
 <p>这次的做法是<strong>先把开关的语义定死，再逐处接线</strong>。记一下过程，以及容器里踩的两个坑。</p>
           <!--noindex-->
@@ -370,7 +370,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>维护一个「跟着上游走、又带自己改动」的分支，最容易低估的不是冲突数量，而是<strong>上游顺手把你依赖的基础设施也改了</strong>。</p>
+          <p>维护一个「跟着上游走、又带自己改动」的分支，最容易低估的是<strong>上游顺手把你依赖的基础设施也改了</strong>。</p>
 <p>这个月的一次上游同步可以当样本：<strong>5231 个文件、+21.6 万 &#x2F; −61.1 万</strong>，看着吓人，但真正与本分支有交集的只有约 80 个文件、<strong>11 个内容冲突</strong>。冲突一个下午就解完了，剩下的时间全花在「上游把测试框架整个换掉」这件事上。</p>
 <p>这篇按这次的实际顺序记一遍。</p>
           <!--noindex-->
@@ -465,7 +465,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>改完代码、跑通测试、部署上线——到这一步很多人就收工了。</p>
+          <p>改完代码、跑通测试、部署上线。到这一步很多人就收工了。</p>
 <p>但这个月有四次，<strong>“看起来修好了”和”真的修好了”之间差着一次取证</strong>：一次是日志里还有旧报错、一次是打包显示成功但关键步骤没执行、一次是审计报告把数据问题写成了代码 bug、还有一次是构建失败其实是本机网络的问题。</p>
 <p>这篇记一下取证的具体做法。</p>
           <!--noindex-->
@@ -561,7 +561,7 @@
     
     <div class="post-body" itemprop="articleBody">
           <p>给一套跑了多年的管理后台补移动端，最常见的做法是<strong>再做一套 <code>m.*</code> 视图</strong>：复制一份模板、改改布局，按 UA 分流出不同的控制器。</p>
-<p>这个方案看着干净，实际代价很高——这个项目有 <strong>488 个视图</strong>，复制一份就是 488 个新的维护点，之后每个功能改动都要改两遍。</p>
+<p>这个方案看着干净，实际代价很高，这个项目有 <strong>488 个视图</strong>，复制一份就是 488 个新的维护点，之后每个功能改动都要改两遍。</p>
 <p>这次换了个做法：<strong>不加视图，只重做响应式层</strong>。三个文件、一次断点调整，覆盖从 320px 手机到桌面的全部宽度。过程里踩的坑比预想的多，记一下。</p>
           <!--noindex-->
             <div class="post-button">
@@ -759,7 +759,7 @@
           <blockquote>
 <p>本文是《<a href="/2026/10/26/desktop-editor-ime-export-performance/">自己写的编辑器卡在哪</a>》的续篇，记录打包 CI、桌面集成与跟上游大版本同步的经验。</p>
 </blockquote>
-<h2 id="八、打包与-CI-的四个坑"><a href="#八、打包与-CI-的四个坑" class="headerlink" title="八、打包与 CI 的四个坑"></a>八、打包与 CI 的四个坑</h2><p><strong><code>Cargo.lock</code> 没提交，CI 直接失败。</strong> 功能提交只带了 <code>Cargo.toml</code> 和源码，CI 用 <code>cargo check --locked</code>，报 <code>the lock file needs to be updated but --locked was passed</code>。锁文件是仓库产物，必须一起提交；提交前本地先跑一次 <code>--locked</code> 验证自洽。</p>
+<h2 id="八、打包与-CI-的四个坑"><a href="#八、打包与-CI-的四个坑" class="headerlink" title="八、打包与 CI 的四个坑"></a>八、打包与 CI 的四个坑</h2><p><strong><code>Cargo.lock</code> 没提交，CI 直接失败。</strong> 功能提交只带了 <code>Cargo.toml</code> 和源码，CI 用 <code>cargo check --locked</code>，报 <code>the lock file needs to be updated but --locked was passed</code>。锁文件是仓库产物，必须一起提交。提交前本地先跑一次 <code>--locked</code> 验证自洽。</p>
 <p><strong>NSIS 的相对路径基准是「脚本所在目录」。</strong> 不是仓库根。<code>File</code>&#x2F;<code>OutFile</code> 写成 <code>target/release/mdoxide.exe</code> 会找不到，要写成 <code>..\..\target\release\mdoxide.exe</code>。</p>
           <!--noindex-->
             <div class="post-button">
@@ -861,7 +861,7 @@
     
     <div class="post-body" itemprop="articleBody">
           <p>给 AI agent 加”长期记忆”，第一版几乎都会这么做：在系统提示里约定一个 <code>MEMORY.md</code>，让模型”觉得重要就自己写进去”，下一轮再把它读回来。</p>
-<p>我第一版撑了大概十天——然后开始胡言乱语：同一件事记了三个版本、过期的偏好还在被引用、<code>forget</code> 掉的内容第二天又自己长回来。这篇记录把它换成 SQLite 主库的过程，以及同一时期在流式管道、定时任务、客户端联网边界上踩到的坑。</p>
+<p>我第一版撑了大概十天，然后开始胡言乱语：同一件事记了三个版本，过期的偏好还在被引用，<code>forget</code> 掉的内容第二天又自己长回来。这篇记录把它换成 SQLite 主库的过程，以及同一时期在流式管道、定时任务、客户端联网边界上踩到的坑。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/10/25/agent-long-term-memory-sqlite/#more" rel="contents">
@@ -954,8 +954,8 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>一个 Fedora 上管理 Copr &#x2F; OBS 第三方源的命令行工具，跑了一遍 <code>pytest</code>：124 个测试全绿，<code>ruff</code> 和 <code>mypy</code> 也没有意见。看起来挺健康。</p>
-<p>但实际用起来，<code>copa audit</code> 稳定崩溃、多关键词搜索搜不到东西、正则搜索永远空、标着”高风险”的仓库照样能装。<strong>单元测试覆盖的是函数，不是集成路径</strong>——这些缺陷没有一个能在单元测试里暴露。</p>
+          <p>一个命令行工具在 Fedora 上管理 Copr &#x2F; OBS 第三方源，跑了一遍 <code>pytest</code>：124 个测试全绿，<code>ruff</code> 和 <code>mypy</code> 也没有意见。看起来挺健康。</p>
+<p>但实际用起来，<code>copa audit</code> 稳定崩溃、多关键词搜索搜不到东西、正则搜索永远空、标着”高风险”的仓库照样能装。<strong>单元测试覆盖的是函数，不是集成路径</strong>，这些缺陷没有一个能在单元测试里暴露。</p>
 <p>这篇记录那次审计找出的一批真实缺陷、修法，以及中文化和打包时另外两个坑。</p>
           <!--noindex-->
             <div class="post-button">

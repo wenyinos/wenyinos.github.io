@@ -302,15 +302,15 @@
 <p><strong>还要先做基线对照。</strong> <code>type=web&amp;id=2</code> 的 3 条 Deprecated 在第一次修复前后都存在，如果不先复测隔离，很容易算到本次改动头上。</p>
 <p>顺带补了一份权限模型文档：网页管理组是整数位掩码、服务器管理组是 SourceMod 字母串 + immunity、服务器组只用于打包服务器（<code>flags</code> 恒 0）；<code>srv_flags</code> 是 <code>admins.srv_flags . sb_srvgroups.flags</code> 拼接，不是覆盖。<strong>老系统的「同名不同表」比函数 bug 更常见，先把 ID 属于哪张表写清楚，再改代码。</strong></p>
 <h2 id="附五：ranzhi-换前端引擎：两次尝试与一次彻底回滚"><a href="#附五：ranzhi-换前端引擎：两次尝试与一次彻底回滚" class="headerlink" title="附五：ranzhi 换前端引擎：两次尝试与一次彻底回滚"></a>附五：ranzhi 换前端引擎：两次尝试与一次彻底回滚</h2><p>ranzhi 是禅道同厂的 PHP OA，前端还停在 ZUI 1 + jQuery 1.9。这次想把它整体换到 ZUI 3，结果两轮都被用户判定「无法使用」，最后完整回滚。这一段记的不是成功学，是过程和判断。</p>
-<p><strong>第一轮：兼容层方案。</strong> 全站 478 个视图里 <code>form-control</code> 1092 处、<code>panel</code> 776、<code>pager</code> 758、<code>table-*</code> 704、<code>data-toggle</code> 303——这不是「换个 CSS」，是把 UI 引擎整个换掉。做法是构建 ZUI 3.1.0 产物，写一个 16KB 的 <code>zui3-init.js</code> 接管 Modal&#x2F;dropdown&#x2F;tooltip&#x2F;popover&#x2F;tabs 并补 <code>$.zui</code>、<code>bootbox</code>、<code>sortable</code> shim，再从旧 <code>all.js</code> 提取 7 个 jQuery 扩展。945 个 PHP 文件 lint 0 错误、173 条无参路由 0 Fatal，登录&#x2F;列表&#x2F;表单&#x2F;考勤&#x2F;CRM 都能渲染。</p>
+<p><strong>第一轮：兼容层方案。</strong> 全站 478 个视图里 <code>form-control</code> 1092 处、<code>panel</code> 776、<code>pager</code> 758、<code>table-*</code> 704、<code>data-toggle</code> 303，这不是「换个 CSS」，是把 UI 引擎整个换掉。做法是构建 ZUI 3.1.0 产物，写一个 16KB 的 <code>zui3-init.js</code> 接管 Modal&#x2F;dropdown&#x2F;tooltip&#x2F;popover&#x2F;tabs 并补 <code>$.zui</code>、<code>bootbox</code>、<code>sortable</code> shim，再从旧 <code>all.js</code> 提取 7 个 jQuery 扩展。945 个 PHP 文件 lint 0 错误、173 条无参路由 0 Fatal，登录&#x2F;列表&#x2F;表单&#x2F;考勤&#x2F;CRM 都能渲染。</p>
 <p>问题出在「能跑」和「能用」之间：删掉 <code>all.js</code> 后 <code>my.js</code> 首行就抛错（<code>$.setAjaxForm</code> 等扩展随它消失），后台功能大面积缺失；<code>zui.js</code> 内置 Cash 无条件执行 <code>window.$=g</code>，把 jQuery 顶掉；tooltip 把业务 <code>data-id=&#39;2&#39;</code> 当选择器拼成 <code>#2</code> 直接报错。用户判定「仍然无法使用」，回滚。</p>
 <p><strong>第二轮：完整重写。</strong> 评估给出 14~18 个工作日、7 阶段的方案，然后阶段 0-6 全部落地：332 个文件、110+ 表单转换、15+ 个 ZUI1 shim、945 文件 lint 0、175 中英路由×2 + 54 带参路由×2 全 0 Fatal、15 个表单页冒烟 14&#x2F;15、POST 创建待办&#x2F;文档闭环成功、死链 0。技术指标全绿。</p>
 <p>用户再次判定「仍然无法使用」。这次彻底回滚：HEAD 回 <code>ef1399d</code>、删分支、<code>DROP DATABASE</code> 后重导 <code>db/ranzhi.sql</code>（70 张表），回滚后 175 路由 0 Fatal、桌面 47 图标 8 块正常。</p>
 <p><strong>这里最值得记的不是坑，是判断：</strong></p>
 <ul>
-<li><strong>「全绿」和「用户验收」是两个不同的验收标准</strong>：lint、路由、冒烟全过，用户点两下就是「用不了」——视觉连续性、操作习惯、肌肉记忆，这些指标测不出来；</li>
+<li><strong>「全绿」和「用户验收」是两个不同的验收标准</strong>：lint、路由、冒烟全过，用户点两下就是「用不了」，视觉连续性、操作习惯和肌肉记忆，这些指标测不出来；</li>
 <li><strong>UI 引擎大版本替换不要用兼容层过渡</strong>：shim 补得越多，行为差异越隐蔽，出了问题也越难归因（到底是 shim 不对、还是页面该改）；</li>
-<li><strong>回滚要做完整</strong>：代码回滚不等于回滚完——数据库结构、测试数据、分支都要一起回，否则「看起来回滚了」下次还会踩同一坑。</li>
+<li><strong>回滚要做完整</strong>：代码回滚不等于回滚完。数据库结构、测试数据和分支都要一起回，否则「看起来回滚了」下次还会踩同一坑。</li>
 </ul>
 <p>具体的坑也留几条：源码包无 <code>.git</code> 会让构建脚本的 <code>git rev-parse HEAD</code> 失败，临时 <code>git init</code> 可解；<code>css::import</code> 只拼 <code>?v=4.2.1</code>，CSS 改动永远命中旧缓存，要改导入函数识别已有 query；<code>.row</code> 负 margin + <code>.page-content</code> padding 会造成全站横向溢出 30px；表单转换器只认精确 <code>table-form</code> 类名，带 <code>w-p60</code> 的 57~60 个文件全被漏掉——批量转换要按「匹配到就转、匹配不上要报数」做，不能静默跳过。</p>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>这两个案例和 Discuz、Delphi 的坑高度重合，但有两件事更突出：</p>

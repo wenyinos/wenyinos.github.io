@@ -294,7 +294,7 @@
 
 <p><a id="centos-7-yum-lnmp"></a></p>
 <h2 id="CentOS-7-YUM-10分钟快速安装-LNMP-环境"><a href="#CentOS-7-YUM-10分钟快速安装-LNMP-环境" class="headerlink" title="CentOS 7 YUM 10分钟快速安装 LNMP 环境"></a>CentOS 7 YUM 10分钟快速安装 LNMP 环境</h2><p>转载</p>
-<p>源码编译安装 <a href="https://link.zhihu.com/?target=http://www.luoxiao123.cn/tag/lnmp">LNMP</a> 环境虽然便于自定义，但是对于小型服务器来说，漫长的编译时间让人无法等待。如果能在 10 分钟后内搞定环境安装，再好不多了。</p>
+<p>源码编译安装 <a href="https://link.zhihu.com/?target=http://www.luoxiao123.cn/tag/lnmp">LNMP</a> 环境虽然便于自定义，但小型服务器的漫长编译时间让人无法等待。如果能在 10 分钟后内搞定环境安装，再好不多了。</p>
 <p>那么如何在 10 分钟内快速安装完 <a href="https://link.zhihu.com/?target=http://www.luoxiao123.cn/tag/lnmp">LNMP</a> 环境呢，答案是 <strong>使用 YUM 安装</strong>。</p>
 <h3 id="什么-YUM-？"><a href="#什么-YUM-？" class="headerlink" title="什么 YUM ？"></a>什么 YUM ？</h3><blockquote>
 <p><a href="https://link.zhihu.com/?target=http://www.luoxiao123.cn/go/?url=https://fedoraproject.org/wiki/Yum">官网给出的解释</a></p>
@@ -434,7 +434,7 @@
 <p><a id="using-mono-archisteamfarm-to-hang-card-under-linuxcentos7"></a></p>
 <h2 id="Linux-CentOS-7-下使用mono-ArchiSteamFarm挂卡"><a href="#Linux-CentOS-7-下使用mono-ArchiSteamFarm挂卡" class="headerlink" title="Linux(CentOS 7)下使用mono+ArchiSteamFarm挂卡"></a>Linux(CentOS 7)下使用mono+ArchiSteamFarm挂卡</h2><p>首先感谢@<a href="https://link.zhihu.com/?target=http://steamcn.com/suid-191936">zjmonk</a> 发现的ArchiSteamFarm这么好的挂卡软件，在他的帖子里还提醒我可以用mono在linux上玩，真是大好人啊</p>
 <p>补充下，本教程适用于服务器上24小时不间断挂卡，个人电脑不推荐安装linux桌面系统，自己家里还是用idle master更直观</p>
-<p>FAQ： 1. 什么是mono呢？ 简单的理解，可以认为是linux环境下的.net Framework，是个开源的项目，可以让C#程序运行在linux上面 2. 为什么要用linux？ 当然是因为linux轻便性能高啦，如果能用linux挂卡，各大低配魔法主机、家里闲置的电脑、公司的服务器，都能拿来24小时挂卡！不用非得租用昂贵的Windows服务器啦！ 3. 任何linux系统都可以吗？ 本人linux小白，只保证CentOS7 64位我是测试过的，理论上Redhat也能用本教程。linux版本众多，不保证所有环境都行。 此外，mono这个东西，以前想用来开泰拉瑞亚服务器的时候用过，遭到了无情的失败，所以在一些环境里用mono无法运行一些C#程序，也是正常的…</p>
+<p>FAQ： 1. 什么是mono呢？ 简单的理解，可以认为是linux环境下的.net Framework，是个开源的项目，可以让C#程序运行在linux上面 2. 为什么要用linux？ 当然是因为linux轻便性能高啦，如果能用linux挂卡，各大低配魔法主机、家里闲置的电脑和公司的服务器，都能拿来24小时挂卡！不用非得租用昂贵的Windows服务器啦！ 3. 任何linux系统都可以吗？ 本人linux小白，只保证CentOS7 64位我是测试过的，理论上Redhat也能用本教程。linux版本众多，不保证所有环境都行。 此外，mono这个东西，以前想用来开泰拉瑞亚服务器的时候用过，遭到了无情的失败，所以在一些环境里用mono无法运行一些C#程序，也是正常的…</p>
 <p>下面是教程： 1. 首先ssh连接上远程主机，进入命令行 2. 安装mono(参考了<a href="https://link.zhihu.com/?target=http://www.cnblogs.com/shanyou/p/4509980.html">CentOS 7 上部署Mono 4 和Jexus 5.6</a>)，先添加yum源。</p>
 <blockquote>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">rpm --import &quot;http://keyserver.ubuntu.com/pks/lookup?op=get&amp;search=0x3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF&quot; </span><br><span class="line">   </span><br><span class="line">yum-config-manager --add-repo http://download.mono-project.com/repo/centos/</span><br></pre></td></tr></table></figure></blockquote>

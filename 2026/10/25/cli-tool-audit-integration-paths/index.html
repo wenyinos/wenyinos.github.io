@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="一个 Fedora 上管理 Copr &#x2F; OBS 第三方源的命令行工具，跑了一遍 pytest：124 个测试全绿，ruff 和 mypy 也没有意见。看起来挺健康。 但实际用起来，copa audit 稳定崩溃、多关键词搜索搜不到东西、正则搜索永远空、标着”高风险”的仓库照样能装。单元测试覆盖的是函数，不是集成路径——这些缺陷没有一个能在单元测试里暴露。 这篇记录那次审计找出的一批真实">
+    <meta name="description" content="一个命令行工具在 Fedora 上管理 Copr &#x2F; OBS 第三方源，跑了一遍 pytest：124 个测试全绿，ruff 和 mypy 也没有意见。看起来挺健康。 但实际用起来，copa audit 稳定崩溃、多关键词搜索搜不到东西、正则搜索永远空、标着”高风险”的仓库照样能装。单元测试覆盖的是函数，不是集成路径，这些缺陷没有一个能在单元测试里暴露。 这篇记录那次审计找出的一批真实缺">
 <meta property="og:type" content="article">
 <meta property="og:title" content="124 个测试全绿，集成路径却是坏的：一次 CLI 工具的审计与修复">
 <meta property="og:url" content="https://wiki.wenyinos.com/2026/10/25/cli-tool-audit-integration-paths/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="一个 Fedora 上管理 Copr &#x2F; OBS 第三方源的命令行工具，跑了一遍 pytest：124 个测试全绿，ruff 和 mypy 也没有意见。看起来挺健康。 但实际用起来，copa audit 稳定崩溃、多关键词搜索搜不到东西、正则搜索永远空、标着”高风险”的仓库照样能装。单元测试覆盖的是函数，不是集成路径——这些缺陷没有一个能在单元测试里暴露。 这篇记录那次审计找出的一批真实">
+<meta property="og:description" content="一个命令行工具在 Fedora 上管理 Copr &#x2F; OBS 第三方源，跑了一遍 pytest：124 个测试全绿，ruff 和 mypy 也没有意见。看起来挺健康。 但实际用起来，copa audit 稳定崩溃、多关键词搜索搜不到东西、正则搜索永远空、标着”高风险”的仓库照样能装。单元测试覆盖的是函数，不是集成路径，这些缺陷没有一个能在单元测试里暴露。 这篇记录那次审计找出的一批真实缺">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-24T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-10-24T16:00:00.000Z">
@@ -279,8 +279,8 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>一个 Fedora 上管理 Copr &#x2F; OBS 第三方源的命令行工具，跑了一遍 <code>pytest</code>：124 个测试全绿，<code>ruff</code> 和 <code>mypy</code> 也没有意见。看起来挺健康。</p>
-<p>但实际用起来，<code>copa audit</code> 稳定崩溃、多关键词搜索搜不到东西、正则搜索永远空、标着”高风险”的仓库照样能装。<strong>单元测试覆盖的是函数，不是集成路径</strong>——这些缺陷没有一个能在单元测试里暴露。</p>
+    <div class="post-body" itemprop="articleBody"><p>一个命令行工具在 Fedora 上管理 Copr &#x2F; OBS 第三方源，跑了一遍 <code>pytest</code>：124 个测试全绿，<code>ruff</code> 和 <code>mypy</code> 也没有意见。看起来挺健康。</p>
+<p>但实际用起来，<code>copa audit</code> 稳定崩溃、多关键词搜索搜不到东西、正则搜索永远空、标着”高风险”的仓库照样能装。<strong>单元测试覆盖的是函数，不是集成路径</strong>，这些缺陷没有一个能在单元测试里暴露。</p>
 <p>这篇记录那次审计找出的一批真实缺陷、修法，以及中文化和打包时另外两个坑。</p>
 <span id="more"></span>
 
@@ -326,7 +326,7 @@
 <h2 id="二、按「会不会直接坏」排序的缺陷"><a href="#二、按「会不会直接坏」排序的缺陷" class="headerlink" title="二、按「会不会直接坏」排序的缺陷"></a>二、按「会不会直接坏」排序的缺陷</h2><p><strong>① <code>audit</code> 必崩：分页参数不受支持。</strong></p>
 <p><code>CoprBackend.get_builds()</code> 用了 python-copr 不认的分页方式，直接抛异常。修法是改用 <code>pagination={&quot;limit&quot;: limit}</code>（或先取列表再本地切片）。</p>
 <p><strong>② 多关键词 AND 搜索不生效：被拼成了字面 glob。</strong></p>
-<p>关键词被拼成 <code>&quot;ghostty terminal&quot;</code>，后端又包成 <code>*ghostty terminal*</code>——这个 glob 要求包名里<strong>连续出现带空格的整串</strong>，自然一条都没有。修法是逐词查询后合并，再做 AND 过滤。</p>
+<p>关键词被拼成 <code>&quot;ghostty terminal&quot;</code>，后端又包成 <code>*ghostty terminal*</code>，这个 glob 要求包名里<strong>连续出现带空格的整串</strong>，自然一条都没有。修法是逐词查询后合并，再做 AND 过滤。</p>
 <p><strong>③ 正则搜索永远空：后端没有服务端正则能力。</strong></p>
 <p>原实现把 <code>^ghost</code> 整个当字面量发出去查。修法是<strong>先抽取字面量做查询种子</strong>（<code>^ghost</code> → <code>ghost</code>，<code>vim|neovim</code> → <code>vim</code>、<code>neovim</code>），拿到候选后再本地用完整正则过滤。纯元字符的模式要明确报错，而不是静默返回空。</p>
 <p><strong>④ <code>--copr OWNER/PROJECT</code> 在前 10 条没命中就失效。</strong></p>
@@ -334,11 +334,11 @@
 <p><strong>⑤ 标着 <code>blocked</code> 的仓库仍可安装，<code>-y</code> 还能绕过确认。</strong></p>
 <p>风险等级只是展示，没有在安装路径上强制执行。修法是在列表过滤 + 两条安装路径（普通安装与 <code>--copr</code> 直连）都加防御性拦截，<code>-y</code> 也不能绕过。</p>
 <p><strong>⑥ 本地仓库安装失败仍返回退出码 0。</strong></p>
-<p><code>-y</code> 分支和数字选择分支都打印了”Installation failed”，然后 <code>return 0</code>——和 Copr&#x2F;OBS 路径完全不一致。修法是 <code>return 1</code>。这类”失败但退出码 0”最坑自动化。</p>
+<p><code>-y</code> 分支和数字选择分支都打印了”Installation failed”，然后 <code>return 0</code>，和 Copr&#x2F;OBS 路径完全不一致。修法是 <code>return 1</code>。这类”失败但退出码 0”最坑自动化。</p>
 <p><strong>⑦ <code>Package.repo</code> 恒为空：三种字段名。</strong></p>
 <p>dnf5 的输出字段是 <code>Repository</code>、已安装查询是 <code>From repository</code>、dnf4 是 <code>Repo</code>。原解析只认一种。三种全兼容。</p>
 <p><strong>⑧ <code>-y</code> 下仍弹交互，空 stdin 直接 traceback。</strong></p>
-<p>两个原因：没给 dnf 传 <code>--assumeyes</code>；以及多处裸 <code>input()</code> 不处理 EOF。修法是该传的传、该跳过的跳过，所有 <code>input()</code> 换成 EOF 安全的包装。</p>
+<p>没给 dnf 传 <code>--assumeyes</code>，多处裸 <code>input()</code> 也不处理 EOF。修法是该传的传、该跳过的跳过，所有 <code>input()</code> 换成 EOF 安全的包装。</p>
 <p><strong>⑨ dnf5 下 OBS 仓库禁用失败。</strong></p>
 <p>dnf4 的 <code>--set-disabled</code> 在 dnf5 里不可用。修法是按当前 dnf 版本分派：dnf5 用 <code>config-manager setopt &lt;repo&gt;.enabled=0</code>，dnf4 保留原参数。</p>
 <p><strong>⑩ Copr 的 chroot 回退会选错架构。</strong></p>
@@ -355,8 +355,8 @@
 <li><strong>失败必须非零退出码</strong>（第 ⑥ 条）；</li>
 <li><strong><code>--json</code> 模式下失败也要输出 JSON</strong>，带 <code>error</code> 字段，而不是直接 <code>return 1</code> 什么都不打印。</li>
 </ul>
-<p>后者对脚本调用方很重要——它们解析不了空输出，只会报一个更莫名其妙的错。</p>
-<p>顺带统一了「必需的检查 vs 可选的检查」：<code>doctor</code> 原先把”可选 OBS 凭据缺失”和”有 dnf 没 dnf5”都算失败，还总是返回 0；现在区分必需&#x2F;可选，必需项失败返回 1。<code>audit</code> 也补上读取配置（<code>warn_experimental</code>、<code>block_*</code>）和检查 <code>testing only</code>，网络错误单独报，不再统一报成”项目不存在或已删除”。</p>
+<p>后者对脚本调用方很重要，它们解析不了空输出，只会报一个更莫名其妙的错。</p>
+<p>顺带统一了「必需的检查 vs 可选的检查」：<code>doctor</code> 原先把”可选 OBS 凭据缺失”和”有 dnf 没 dnf5”都算失败，还总是返回 0。现在区分必需&#x2F;可选，必需项失败返回 1。<code>audit</code> 也补上读取配置（<code>warn_experimental</code>、<code>block_*</code>）和检查 <code>testing only</code>，网络错误单独报，不再统一报成”项目不存在或已删除”。</p>
 <h2 id="五、中文化的陷阱：内部值不能翻"><a href="#五、中文化的陷阱：内部值不能翻" class="headerlink" title="五、中文化的陷阱：内部值不能翻"></a>五、中文化的陷阱：内部值不能翻</h2><p>加中英双语时最容易踩的坑不是翻译质量，是<strong>把内部值也翻了</strong>。</p>
 <p>这个工具里，<code>enabled</code> &#x2F; <code>disabled</code>、风险等级 <code>low</code> &#x2F; <code>medium</code> &#x2F; <code>high</code> &#x2F; <code>blocked</code>、构建状态、配置枚举——这些值会参与字符串比较、会写进 JSON、会被 dnf 输出解析。一旦展示层的中文化漏进这些地方，<strong>逻辑会静默失效</strong>。</p>
 <p>定下的规则是：</p>
@@ -366,14 +366,14 @@
 <li><code>DnfBackend._run()</code> 强制 <code>LANG=C</code> &#x2F; <code>LC_ALL=C</code>，测试里也固定 <code>LC_ALL=C</code>；</li>
 <li><code>argparse</code> 自动生成的参数错误不翻译（翻了反而不好搜）。</li>
 </ul>
-<p>还顺手加了中文确认别名：<code>是</code> &#x2F; <code>是的</code> &#x2F; <code>好</code> &#x2F; <code>确定</code>，<code>否</code> &#x2F; <code>不</code> &#x2F; <code>不是</code> &#x2F; <code>取消</code>——不然中文界面下用户回一个”是”，程序认不出来。</p>
+<p>还顺手加了中文确认别名：<code>是</code> &#x2F; <code>是的</code> &#x2F; <code>好</code> &#x2F; <code>确定</code>，<code>否</code> &#x2F; <code>不</code> &#x2F; <code>不是</code> &#x2F; <code>取消</code>，不然中文界面下用户回一个”是”，程序认不出来。</p>
 <h2 id="六、打包：新目录不会自动进-wheel-RPM"><a href="#六、打包：新目录不会自动进-wheel-RPM" class="headerlink" title="六、打包：新目录不会自动进 wheel &#x2F; RPM"></a>六、打包：新目录不会自动进 wheel &#x2F; RPM</h2><p>新增了 <code>copa/locales/</code> 目录放翻译，但<strong>打包时不会自动收录</strong>：<code>pyproject.toml</code> 要显式加 <code>package-data</code>，RPM spec 的 <code>%{python3_sitelib}/copa/</code> 虽然包含子包，数据文件仍要确认。</p>
 <p>验证方式很直接：装完 <code>rpm -ql</code> 看有没有 <code>zh_CN.json</code>，或者解 wheel 看一眼。否则就是”本地能显示中文、装完又变英文”。</p>
-<p>另外一条：<code>make build</code> 原来依赖预置的源码包，改成一键从工作区生成 tarball 再 <code>rpmbuild</code>，并在打包时排除 <code>build/</code>、<code>dist/</code>、<code>rpms/</code>、<code>srpm/</code> 与缓存目录——否则源码包会夹带构建产物。</p>
+<p>另外一条：<code>make build</code> 原来依赖预置的源码包，改成一键从工作区生成 tarball 再 <code>rpmbuild</code>，并在打包时排除 <code>build/</code>、<code>dist/</code>、<code>rpms/</code>、<code>srpm/</code> 与缓存目录，否则源码包会夹带构建产物。</p>
 <h2 id="七、发布：CI-该覆盖什么"><a href="#七、发布：CI-该覆盖什么" class="headerlink" title="七、发布：CI 该覆盖什么"></a>七、发布：CI 该覆盖什么</h2><p>最后的发布链路覆盖了这些环节：版本一致性校验、<code>ruff</code> + <code>mypy</code>、Python 3.11&#x2F;3.12&#x2F;3.13 三档测试、Fedora 43 与 44 的 RPM 构建、SRPM、GitHub Release、以及<strong>触发 Copr 构建</strong>（Copr 侧两个 chroot 都成功才算完）。</p>
 <p>这里有个小判断值得记：本机 <code>dnf5 --refresh repoquery</code> 访问 <code>packages.redhat.com</code> 会超时，但那是本机网络环境的问题——<strong>不能据此判断构建失败</strong>，要以 Copr API 的结果为准。区分”我的网络”和”构建产物”是发布验收的基本功。</p>
-<h2 id="八、给官方-CLI-补一个平台支持：先核对，再动最少的路径"><a href="#八、给官方-CLI-补一个平台支持：先核对，再动最少的路径" class="headerlink" title="八、给官方 CLI 补一个平台支持：先核对，再动最少的路径"></a>八、给官方 CLI 补一个平台支持：先核对，再动最少的路径</h2><p>另一个任务是给一个只发 macOS&#x2F;Windows 的官方 CLI 补 Linux 支持：用官方 Linux Command Line Tools（CLT）+ 源码构建，跑通 <code>create → check → build → device list</code>。</p>
-<p><strong>第一步是做可行性核对，而不是直接改代码。</strong> 原方案列的一堆待办里，大部分其实已经就绪：插件系统在非 macOS 已设计为「探测失败即降级」；公共包已声明 <code>os=[darwin,linux,win32]</code>；发布打包已对 Linux 走 tar.gz；postinstall 已有 musl&#x2F;baseline&#x2F;avx2 分支。真正的红色阻断只有一个——ripgrep 缺 Linux 映射，缓存缺失时构建脚本直接 <code>process.exit(1)</code>，postinstall 的白名单里也没有 <code>linux</code>。</p>
+<h2 id="八、给官方-CLI-补一个平台支持：先核对，再动最少的路径"><a href="#八、给官方-CLI-补一个平台支持：先核对，再动最少的路径" class="headerlink" title="八、给官方 CLI 补一个平台支持：先核对，再动最少的路径"></a>八、给官方 CLI 补一个平台支持：先核对，再动最少的路径</h2><p>另一个任务是给官方 CLI 补 Linux 支持：这个 CLI 只发 macOS&#x2F;Windows，需要改用官方 Linux Command Line Tools（CLT）+ 源码构建，跑通 <code>create → check → build → device list</code>。</p>
+<p><strong>第一步是做可行性核对，而不是直接改代码。</strong> 原方案列的一堆待办里，大部分其实已经就绪：插件系统在非 macOS 已设计为「探测失败即降级」；公共包已声明 <code>os=[darwin,linux,win32]</code>；发布打包已对 Linux 走 tar.gz；postinstall 已有 musl&#x2F;baseline&#x2F;avx2 分支。真正的红色阻断只有一个，ripgrep 缺 Linux 映射，缓存缺失时构建脚本直接 <code>process.exit(1)</code>，postinstall 的白名单里也没有 <code>linux</code>。</p>
 <p><strong>第二步是找「改动面最小的接缝」。</strong> 不要新增抽象层，而是在解析安装根目录的四个函数内部做<strong>双布局探测</strong>：CLT 用 <code>tool/node</code>、IDE 用 <code>tools/node</code>，hvigor&#x2F;ohpm 同理。这样 <code>hdc</code>、<code>homegraph</code>、<code>router</code>、<code>registry</code>、onboarding 等 8 处调用点一行都不用改。CLT 没有 <code>product-info.json</code>，版本门禁改读 <code>version.txt</code>；Linux 默认候选加 <code>/opt/harmony-clt</code> 与 <code>~/command-line-tools</code>。</p>
 <p><strong>第三步是环境注入只留一个出口。</strong> 工具调用与插件路径原本是两套环境构造，只改其中一处时 <code>device list</code> 能过（它不依赖那个变量），但 <code>build</code> 仍找不到 CLT。统一到 <code>applyCltEnv()</code> 之后才真正闭环。</p>
 <p>落地验证：产物 208 MB ELF，<code>create</code>、<code>check arkts</code>、<code>check lint</code>、<code>build</code>（产出 22K HAP）、<code>device list</code>、<code>emulator image list</code> 全部通过，60 个单测与类型检查通过。</p>
@@ -386,7 +386,7 @@
 <li><strong>push 失败未必是权限</strong>：remote 写 <code>gitcode.com</code>、凭据存 <code>atomgit.com</code>，且无交互终端时 askpass 读不到响应；切 remote 到凭据实际域名即可。</li>
 <li><strong>新增默认路径会让既有测试前提失效</strong>：<code>~/command-line-tools</code> 进入候选后，相关测试要在隔离 HOME 下跑。</li>
 </ul>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>这次审计最大的收获不是修了 18 个问题，而是重新理解了「测试全绿」的含义：</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>这次审计修了 18 个问题，最大的收获却是重新理解了「测试全绿」的含义：</p>
 <ul>
 <li><strong>单元测试全绿只能说明函数对</strong>，命令串起来之后对不对，得靠真的去跑每一条子命令；</li>
 <li><strong>失败要非零退出码、要能输出结构化错误</strong>，否则自动化链路会以各种奇怪的方式失败；</li>

@@ -284,7 +284,7 @@
 
 <h2 id="一、先摸清云端远控的架构"><a href="#一、先摸清云端远控的架构" class="headerlink" title="一、先摸清云端远控的架构"></a>一、先摸清云端远控的架构</h2><p>不要一上来就写 relay，先读现有实现：</p>
 <ul>
-<li>手机页面不是独立 Agent，而是通过 relay 挂到桌面<strong>已存在的 Window Host</strong> 上；手机只负责收发界面消息；</li>
+<li>手机页面通过 relay 挂到桌面<strong>已存在的 Window Host</strong> 上；手机只负责收发界面消息；</li>
 <li>桌面侧启动链路：生成一次性内部票据（绑定 <code>windowId + workspaceKey + remoteSessionId</code>）→ 读账号 JWT（没有就停在 <code>auth-required</code>，不注册、不建连、不显示二维码）→ <code>POST /api/v1/remote/device</code> 换 <code>device_sid</code> → 每次连接前申请一次性 <code>role=device</code> token（60 秒、用后作废）→ 连 <code>ws2?token&amp;mid</code> 并发 <code>auth_init</code>；</li>
 <li>二维码只包含 <code>/remote/v4?app_version=&amp;sid=&amp;mid=&amp;name=</code>，<strong>不含 JWT、token、hash</strong>；</li>
 <li>手机侧选可 bridge 的 workspace 后发 <code>workspace-bridge-open</code>，桌面校验 <code>workspaceKey</code>、<code>remoteSessionId</code> 已连接、远程身份与 Host 绑定一致，目标必须在该窗口已打开，然后建 <code>MessagePort</code> attachment。</li>
@@ -330,7 +330,7 @@
 <li>关闭远控时 relay 撤销、已配对连接断开。</li>
 </ul>
 <p>还要补一条：<code>verify:pre-push</code> 通过不代表测试真的跑了。这次门禁里 <code>test:engineering:affected</code> 因「选中全量」被脚本主动跳过，得单独补跑 relay 与设置分区的 16 个用例。</p>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>给桌面应用做局域网远控，核心不是「起一个 WebSocket 服务」，而是三件事：</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>给桌面应用做局域网远控，核心是三件事：</p>
 <ul>
 <li><strong>协议边界</strong>：分片、CRC、累积 ACK、流控，缺一个都会在大消息或弱网下暴露；</li>
 <li><strong>配对语义</strong>：一次性还是可替换，取决于产品，不取决于实现方便；</li>

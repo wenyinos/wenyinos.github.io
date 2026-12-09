@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="接手一套跑了十多年的 PHP 系统，第一件事往往不是加功能，而是”让它在新版 PHP 上别崩”。这类迁移的坑特别有迷惑性：有些是直接白屏，有些是页面看起来正常、数据悄悄错了，还有些是”只有某一个入口才会踩”。 这一个月我连着碰了四套老系统：一套禅道内核（PHP 5／7 时代的代码迁到 PHP 8.5）、2003 年的 Discuz! 2.5 SP1（全程 GBK 编码，125 个 PHP 文件）、">
+    <meta name="description" content="接手一套跑了十多年的 PHP 系统，第一件事往往是”让它在新版 PHP 上别崩”。这类迁移的坑特别有迷惑性：有些是直接白屏，有些是页面看起来正常、数据悄悄错了，还有些是”只有某一个入口才会踩”。 这一个月我连着碰了四套老系统：一套禅道内核（PHP 5／7 时代的代码迁到 PHP 8.5）、2003 年的 Discuz! 2.5 SP1（全程 GBK 编码，125 个 PHP 文件）、跑了多年的 D">
 <meta property="og:type" content="article">
 <meta property="og:title" content="PHP 8 下维护老系统：静默失效、致命错误与编码约束">
 <meta property="og:url" content="https://wiki.wenyinos.com/2026/10/03/php8-legacy-system-migration/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="接手一套跑了十多年的 PHP 系统，第一件事往往不是加功能，而是”让它在新版 PHP 上别崩”。这类迁移的坑特别有迷惑性：有些是直接白屏，有些是页面看起来正常、数据悄悄错了，还有些是”只有某一个入口才会踩”。 这一个月我连着碰了四套老系统：一套禅道内核（PHP 5／7 时代的代码迁到 PHP 8.5）、2003 年的 Discuz! 2.5 SP1（全程 GBK 编码，125 个 PHP 文件）、">
+<meta property="og:description" content="接手一套跑了十多年的 PHP 系统，第一件事往往是”让它在新版 PHP 上别崩”。这类迁移的坑特别有迷惑性：有些是直接白屏，有些是页面看起来正常、数据悄悄错了，还有些是”只有某一个入口才会踩”。 这一个月我连着碰了四套老系统：一套禅道内核（PHP 5／7 时代的代码迁到 PHP 8.5）、2003 年的 Discuz! 2.5 SP1（全程 GBK 编码，125 个 PHP 文件）、跑了多年的 D">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-02T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-10-25T16:00:00.000Z">
@@ -289,8 +289,8 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>接手一套跑了十多年的 PHP 系统，第一件事往往不是加功能，而是”让它在新版 PHP 上别崩”。这类迁移的坑特别有迷惑性：有些是直接白屏，有些是<strong>页面看起来正常、数据悄悄错了</strong>，还有些是”只有某一个入口才会踩”。</p>
-<p>这一个月我连着碰了四套老系统：一套禅道内核（PHP 5／7 时代的代码迁到 PHP 8.5）、2003 年的 Discuz! 2.5 SP1（全程 GBK 编码，125 个 PHP 文件）、跑了多年的 Discuz 4.1（移植 + 安全加固）、以及一套老建站系统 chanzhiEPS（PHP 8.4+ 全量移植 + 自动发布）。最后还顺手查了个 Delphi 7 老客户端——技术栈差二十年，踩的坑却高度同构。</p>
+    <div class="post-body" itemprop="articleBody"><p>接手一套跑了十多年的 PHP 系统，第一件事往往是”让它在新版 PHP 上别崩”。这类迁移的坑特别有迷惑性：有些是直接白屏，有些是<strong>页面看起来正常、数据悄悄错了</strong>，还有些是”只有某一个入口才会踩”。</p>
+<p>这一个月我连着碰了四套老系统：一套禅道内核（PHP 5／7 时代的代码迁到 PHP 8.5）、2003 年的 Discuz! 2.5 SP1（全程 GBK 编码，125 个 PHP 文件）、跑了多年的 Discuz 4.1（移植 + 安全加固）、以及一套老建站系统 chanzhiEPS（PHP 8.4+ 全量移植 + 自动发布）。最后还顺手查了个 Delphi 7 老客户端，技术栈差二十年，踩的坑却高度同构。</p>
 <span id="more"></span>
 
 <h2 id="一、-挡不住致命错误"><a href="#一、-挡不住致命错误" class="headerlink" title="一、@ 挡不住致命错误"></a>一、<code>@</code> 挡不住致命错误</h2><p><strong>现象</strong>：某个页面突然 <code>Fatal error: Uncaught TypeError: extract(): Argument #1 ($array) must be of type array, null given</code>。</p>
@@ -309,28 +309,28 @@
 <h2 id="三、花括号下标与变量变量"><a href="#三、花括号下标与变量变量" class="headerlink" title="三、花括号下标与变量变量"></a>三、花括号下标与变量变量</h2><p>两个看起来不起眼、但在老代码里密度很高的写法：</p>
 <figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$str</span>&#123;<span class="number">0</span>&#125;              <span class="comment">// PHP 8 已移除，改 $str[0]</span></span><br><span class="line"><span class="variable">$$setting</span>[<span class="string">&#x27;name&#x27;</span>]    <span class="comment">// 变量变量：先取 $setting[&#x27;name&#x27;] 再当变量名</span></span><br></pre></td></tr></table></figure>
 
-<p>前者会直接报语法错误（<code>php -l</code> 能抓到）；后者更阴——它在 PHP 8 下不报错，但<strong>赋值目标与预期完全不同</strong>，表现为”某个配置项永远读不到”。</p>
+<p>前者会直接报语法错误（<code>php -l</code> 能抓到）；后者更阴，它在 PHP 8 下不报错，但<strong>赋值目标与预期完全不同</strong>，表现为”某个配置项永远读不到”。</p>
 <p><strong>做法</strong>：<code>php -l</code> 全量跑一遍能解决第一类；第二类只能靠 grep + 人工确认。</p>
 <h2 id="四、对象初始化缺失-→-整站致命"><a href="#四、对象初始化缺失-→-整站致命" class="headerlink" title="四、对象初始化缺失 → 整站致命"></a>四、对象初始化缺失 → 整站致命</h2><p><strong>现象</strong>：某个模块一加载，整站白屏，日志里是 <code>Attempt to assign property &quot;menu&quot; on null</code>。</p>
 <p><strong>根因</strong>：语言包里有一行”菜单复用”的写法：</p>
 <figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$lang</span>-&gt;xxx-&gt;menu = <span class="variable">$lang</span>-&gt;admin-&gt;menu;</span><br></pre></td></tr></table></figure>
 
 <p>如果 <code>$lang-&gt;xxx</code> 本身没有被初始化（缺少 <code>new stdClass()</code>），这一行就是对 null 赋值。而这段代码在框架的公共初始化里，<strong>一崩就是整站</strong>。</p>
-<p><strong>为什么升级后才出现</strong>：新版的语言文件删掉了原来的对象初始化行——它依赖新框架做了预初始化。旧框架没有这一步，于是整条链路断掉。</p>
+<p><strong>为什么升级后才出现</strong>：新版的语言文件删掉了原来的对象初始化行，它依赖新框架做了预初始化。旧框架没有这一步，于是整条链路断掉。</p>
 <p><strong>修法</strong>：补回初始化，并且形成规则：<strong>任何新增模块，必须先在公共语言文件的初始化块里创建对象</strong>。</p>
 <h2 id="五、cookie-白名单：三个反直觉"><a href="#五、cookie-白名单：三个反直觉" class="headerlink" title="五、cookie 白名单：三个反直觉"></a>五、cookie 白名单：三个反直觉</h2><p>框架里有一个”参数过滤”配置，本质是 <strong>cookie 白名单</strong>。它有三个反直觉点，每一个都能让人查半天：</p>
 <ol>
 <li><strong>未登记的 cookie 会被静默丢弃</strong>，不报错。表现为”某个开关永远不生效”。</li>
 <li><strong>规则键必须用小写方法名</strong>。框架取到的方法名是 <code>exportcase</code>（全小写），写成驼峰 <code>exportCase</code> 匹配不上。</li>
-<li><strong>父级对象必须先创建</strong>。直接写子级规则，会触发整站致命错误——我们中途把测试站弄挂过一次。</li>
+<li><strong>父级对象必须先创建</strong>。直接写子级规则，会触发整站致命错误，我们中途把测试站弄挂过一次。</li>
 </ol>
-<p>第三点尤其要注意：<strong>配置写错不是”这条规则不生效”，而是”整站打不开”</strong>。</p>
-<h2 id="六、把对象当字符串-printf"><a href="#六、把对象当字符串-printf" class="headerlink" title="六、把对象当字符串 printf"></a>六、把对象当字符串 printf</h2><p><strong>现象</strong>：访客访问某些页面，返回的不是”无权限”提示，而是<strong>带完整文件路径的 Fatal 错误页</strong>。</p>
+<p>第三点尤其要注意：<strong>配置写错会让整站打不开</strong>。</p>
+<h2 id="六、把对象当字符串-printf"><a href="#六、把对象当字符串-printf" class="headerlink" title="六、把对象当字符串 printf"></a>六、把对象当字符串 printf</h2><p><strong>现象</strong>：访客访问某些页面，返回的是<strong>带完整文件路径的 Fatal 错误页</strong>。</p>
 <p><strong>根因</strong>：权限提示模板里有一行把”语言组对象”当成”方法的中文名”去做格式化输出。正常情况下取到的是字符串；一旦某个键名与同模块的方法名撞车，取到的就是对象，<code>printf</code> 直接崩。</p>
-<p><strong>风险</strong>：错误页会暴露服务器绝对路径——这既是可用性问题，也是信息泄露。</p>
+<p><strong>风险</strong>：错误页会暴露服务器绝对路径。这既是可用性问题，也是信息泄露。</p>
 <p><strong>修法</strong>：取值时加类型守卫（<code>is_string()</code>），并为这类”错误处理路径本身出错”的场景补一条兜底：<strong>错误处理代码必须假设自己拿到的都是脏数据</strong>。</p>
 <h2 id="七、CLI-入口和-Web-入口不是一回事"><a href="#七、CLI-入口和-Web-入口不是一回事" class="headerlink" title="七、CLI 入口和 Web 入口不是一回事"></a>七、CLI 入口和 Web 入口不是一回事</h2><p><strong>现象</strong>：文档里写着的升级命令，执行完<strong>退出码 0、没有任何输出</strong>，看起来像成功，实际什么都没做。</p>
-<p><strong>根因</strong>：那段逻辑依赖一个只在 Web 入口赋值的变量（当前安装版本号）。CLI 入口下该变量为空，代码判定”来源版本非法”，于是拒绝执行——但它既没抛错也没打印，直接静默返回。</p>
+<p><strong>根因</strong>：那段逻辑依赖一个只在 Web 入口赋值的变量（当前安装版本号）。CLI 入口下该变量为空，代码判定”来源版本非法”，于是拒绝执行。但它既没抛错也没打印，直接静默返回。</p>
 <p><strong>修法</strong>：让 CLI 路径自己从配置里读版本，而不是复用 Web 入口的全局状态。</p>
 <p><strong>教训</strong>：<strong>“退出码 0”不等于”做成了”</strong>。凡文档里的命令，验收标准必须是”有可观测的副作用”，比如数据库版本号变了、文件时间戳变了。</p>
 <h2 id="八、视图移植了、控制层没跟上"><a href="#八、视图移植了、控制层没跟上" class="headerlink" title="八、视图移植了、控制层没跟上"></a>八、视图移植了、控制层没跟上</h2><p>做界面层移植时很容易只搬模板（<code>view/</code>），因为”看起来变了”。但模板里用到的变量是控制层赋的，两边版本一旦错位，就会出现”页面结构对了、内容是空的”。</p>
@@ -340,7 +340,7 @@
 <li>再看模板要的变量名，控制层到底赋了没有；</li>
 <li>最后才是 CSS&#x2F;JS。</li>
 </ol>
-<p><strong>实测数据</strong>：一次移植后做双容器对比扫射（旧版 vs 新版逐路由抓正文长度），177 个路由里能定位出”内容缩水 90% 以上”的空壳页——这类页面的 URL、状态码、布局断言全都正常，只有比对正文长度才抓得到。</p>
+<p><strong>实测数据</strong>：一次移植后做双容器对比扫射（旧版 vs 新版逐路由抓正文长度），177 个路由里能定位出”内容缩水 90% 以上”的空壳页。这类页面的 URL、状态码、布局断言全都正常，只有比对正文长度才抓得到。</p>
 <h2 id="九、可复用的排查顺序"><a href="#九、可复用的排查顺序" class="headerlink" title="九、可复用的排查顺序"></a>九、可复用的排查顺序</h2><p>维护老系统时，下面这套顺序能覆盖绝大多数问题：</p>
 <ol>
 <li><strong><code>php -l</code> 全量</strong>——先消灭语法级问题，几十秒就能跑完上千文件；</li>
@@ -355,19 +355,19 @@
 <p>根因在引导层：一个转义函数对空数组返回了 <code>false</code>，调用方拿去做 <code>extract()</code>。</p>
 <p>但这个库真正的硬骨头在别处：<strong>全站 841 处裸数组键</strong>，分布在 46 个文件里，其中 <strong>572 处藏在双引号字符串内</strong>。<code>$var[key]</code> 在 PHP 5 里被宽容地当成字符串键，PHP 8 把它当未定义常量，直接报错。</p>
 <p><strong>这里千万别用正则批量替换。</strong> 裸键和字符串字面量长得一样，正则会误伤注释和用户文本。正确做法是用 PHP 自己的 tokenizer 写一个只认”数组下标位置”的改写器。</p>
-<p>然后我多踩了一步：第一版改完 lint 干净，第二版想更精确，结果<strong>反而改坏了 9 个文件</strong>——因为 PHP 8 的简单插值只支持一个下标，而带引号的下标在简单插值里本身就构成解析错误。最后只能按第一版重建。</p>
-<p>同类问题在 Discuz 4.1 里换了张脸：<strong>复杂插值 <code>{$arr[key]}</code></strong> 的裸键在 PHP 8 被当常量，报 <code>Undefined constant &quot;fid&quot;</code>。它和简单插值 <code>$arr[key]</code> 语义不同——后者才是字符串键，两种写法只差一对花括号。</p>
-<p>两个连带教训：静态扫描器最初把”双引号字符串内的下标”整个排除了（因为简单插值确实安全），漏掉了复杂插值这一类，<strong>这个问题是靠端到端遍历页面抓出来的，不是扫出来的</strong>；批量加引号时用的是”匹配最内层键”的正则，嵌套的 <code>{$GLOBALS[lang][&#39;page&#39;]}</code> 外层会漏——扫描器其实报了这处，被我当噪音略过了。</p>
+<p>然后我多踩了一步：第一版改完 lint 干净，第二版想更精确，结果<strong>反而改坏了 9 个文件</strong>。因为 PHP 8 的简单插值只支持一个下标，而带引号的下标在简单插值里本身就构成解析错误。最后只能按第一版重建。</p>
+<p>同类问题在 Discuz 4.1 里换了张脸：<strong>复杂插值 <code>{$arr[key]}</code></strong> 的裸键在 PHP 8 被当常量，报 <code>Undefined constant &quot;fid&quot;</code>。它和简单插值 <code>$arr[key]</code> 语义不同。后者才是字符串键，两种写法只差一对花括号。</p>
+<p>两个连带教训：静态扫描器最初把”双引号字符串内的下标”整个排除了（因为简单插值确实安全），漏掉了复杂插值这一类，<strong>这个问题是靠端到端遍历页面抓出来的，不是扫出来的</strong>。批量加引号时用的是”匹配最内层键”的正则，嵌套的 <code>{$GLOBALS[lang][&#39;page&#39;]}</code> 外层会漏。扫描器其实报了这处，被我当噪音略过了。</p>
 <h2 id="十一、extract-的两难，和”看起来像-bug-的有意代码”"><a href="#十一、extract-的两难，和”看起来像-bug-的有意代码”" class="headerlink" title="十一、extract() 的两难，和”看起来像 bug 的有意代码”"></a>十一、<code>extract()</code> 的两难，和”看起来像 bug 的有意代码”</h2><p>同一个 <code>extract()</code>，两处要相反的参数。</p>
-<p><code>post.php</code> 用 <code>EXTR_SKIP</code> 是对的——提取的是新变量，不覆盖已有值。但登录那段<strong>必须用 <code>EXTR_OVERWRITE</code></strong>：因为引导层里已经存在 <code>$adminid</code>、<code>$groupid</code>、<code>$discuz_uid</code> 这些全局变量，用 <code>EXTR_SKIP</code> 的话新值根本进不去。症状是”登录不报错，但就是不生效”。</p>
-<p>而且这段的致命错误只在<strong>登录失败</strong>时触发（<code>fetch_array</code> 返回 <code>null</code>）——正常登录流程测不出来，必须专门测错误路径。</p>
-<p>另一个更值得记的：缓存模块里有个 <code>array_del()</code>，读起来像是坏的——它对数组调 <code>trim($f)</code>，条件恒为假，<strong>从来没有删除过任何键</strong>。但站里的欢迎短消息、版规恰恰依赖这些键留在缓存中。这个”空实现”是功能的一部分。</p>
-<p>修法只消除 TypeError、行为原样保留，并在代码里写清原因——否则下一个人会”好心”把它修成真的删除。<strong>判断标准</strong>：如果一个”bug”已经存在二十年而功能正常，先假设它是特性，再去找证据。</p>
+<p><code>post.php</code> 用 <code>EXTR_SKIP</code> 是对的，提取的是新变量，不覆盖已有值。但登录那段<strong>必须用 <code>EXTR_OVERWRITE</code></strong>：因为引导层里已经存在 <code>$adminid</code>、<code>$groupid</code>、<code>$discuz_uid</code> 这些全局变量，用 <code>EXTR_SKIP</code> 的话新值根本进不去。症状是”登录不报错，但就是不生效”。</p>
+<p>而且这段的致命错误只在<strong>登录失败</strong>时触发（<code>fetch_array</code> 返回 <code>null</code>），正常登录流程测不出来，必须专门测错误路径。</p>
+<p>另一个更值得记的：缓存模块里有个 <code>array_del()</code>，读起来像是坏的，它对数组调 <code>trim($f)</code>，条件恒为假，<strong>从来没有删除过任何键</strong>。但站里的欢迎短消息、版规恰恰依赖这些键留在缓存中。这个”空实现”是功能的一部分。</p>
+<p>修法只消除 TypeError、行为原样保留，并在代码里写清原因，否则下一个人会”好心”把它修成真的删除。<strong>判断标准</strong>：如果一个”bug”已经存在二十年而功能正常，先假设它是特性，再去找证据。</p>
 <h2 id="十二、一个赋值，让所有数据库错误变成白屏"><a href="#十二、一个赋值，让所有数据库错误变成白屏" class="headerlink" title="十二、一个赋值，让所有数据库错误变成白屏"></a>十二、一个赋值，让所有数据库错误变成白屏</h2><p>这是这个月最贵的一条。</p>
 <p>Discuz 4.1 的数据库层里有一行看着很正常的代码：</p>
 <figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable language_">$this</span>-&gt;conn-&gt;report_mode = MYSQLI_REPORT_OFF;</span><br></pre></td></tr></table></figure>
 
-<p>意图是关掉 mysqli 的异常模式，让错误走框架自己的优雅提示。问题是，<strong><code>report_mode</code> 根本不是 mysqli 的属性</strong>——这行只是给对象动态加了个属性（PHP 8.2 起还会给一条弃用警告），行为上是彻头彻尾的空操作。</p>
+<p>意图是关掉 mysqli 的异常模式，让错误走框架自己的优雅提示。问题是，<strong><code>report_mode</code> 根本不是 mysqli 的属性</strong>，这行只是给对象动态加了个属性（PHP 8.2 起还会给一条弃用警告），行为上是彻头彻尾的空操作。</p>
 <p>而 PHP 8.1 之后的 mysqli <strong>默认就是抛异常模式</strong>，且 <code>@</code> 抑制无效。于是数据库连不上、SQL 出错，全都变成未捕获异常 → 白屏，本该显示”数据库暂时不可用”的页面变成一张没有任何信息的白屏。</p>
 <p>正确写法只有一种：</p>
 <figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title function_ invoke__">mysqli_report</span>(MYSQLI_REPORT_OFF);</span><br></pre></td></tr></table></figure>
@@ -376,28 +376,28 @@
 <h2 id="十三、GBK-是全程的约束"><a href="#十三、GBK-是全程的约束" class="headerlink" title="十三、GBK 是全程的约束"></a>十三、GBK 是全程的约束</h2><p>老系统用 GBK，这个约束会出现在四个完全不同的地方。</p>
 <p><strong>写回文件会被截断。</strong> 用 utf-8 或 latin-1 去读写含中文的 PHP 文件，会出现编码失败甚至文件被截断。正确姿势是从 git 基线恢复，用 GBK 往返（先解码再编码）重做。</p>
 <p><strong>数据库连接要显式设字符集。</strong> 重写数据库层时保留 <code>SET NAMES gbk</code>，否则取出来的中文全是问号。</p>
-<p><strong>界面全是方块。</strong> 查了两层：第一层是响应头写 <code>charset=UTF-8</code> 而正文是 GBK，浏览器按头解码全变替换字符；第二层更隐蔽——初始化数据库时把安装 SQL 按 UTF-8 写进了 GBK 库，于是”游客””管理员”这些初始数据本身就是错的字节。用 GBK 字节重新导入才干净。</p>
+<p><strong>界面全是方块。</strong> 查了两层：第一层是响应头写 <code>charset=UTF-8</code> 而正文是 GBK，浏览器按头解码全变替换字符；第二层更隐蔽，初始化数据库时把安装 SQL 按 UTF-8 写进了 GBK 库，于是”游客””管理员”这些初始数据本身就是错的字节。用 GBK 字节重新导入才干净。</p>
 <p><strong>GBK 的尾字节可能是反斜杠。</strong> 某几个汉字的 GBK 编码第二个字节是 <code>0x5C</code>（<code>\</code>），旧的手写逐字节 JSON 转义会把它当转义符，**直接破坏消息、产出非法 JSON**。修法是按 <code>ByteType</code> 识别双字节字符、整字跳过，而不是逐字节处理。</p>
 <h2 id="十四、跑得起来但会出事的地方"><a href="#十四、跑得起来但会出事的地方" class="headerlink" title="十四、跑得起来但会出事的地方"></a>十四、跑得起来但会出事的地方</h2><p><strong><code>char(32)</code> 装不下 bcrypt。</strong> 老库密码列是 md5 的长度，升级后 60 个字符会被<strong>静默截断</strong>。症状极迷惑：第一次设置密码能登录成功，第二次就失败。修法是列宽改 <code>varchar(255)</code>，新密码用 <code>password_hash()</code>，历史 md5 在登录成功后自动升级。</p>
 <p><strong><code>TYPE=MyISAM</code> 在现代 MySQL 是语法错误。</strong> 老安装脚本里 58 处 <code>TYPE=MyISAM</code> + 1 处 <code>Type=MyISAM</code>，还有 <code>TYPE=Heap</code>。要改成 <code>ENGINE=InnoDB</code> &#x2F; <code>ENGINE=MEMORY</code>，同时把编码从 GBK 转 UTF-8、文件头加 <code>SET SESSION sql_mode=&#39;&#39;</code>（否则零日期会报错）。转换后有三处”异常”全是误报：<code>TYPE=</code> 残留在自己的注释里、第 60 处 <code>ENGINE=</code> 是数据内容、中文行数为 0 是因为安装脚本本身就是空库结构。</p>
-<p><strong>短标签保护头会失效。</strong> 备份文件开头常写 <code>&lt;?exit();?&gt;</code> 防止被直接下载读取，PHP 8 默认关闭 <code>short_open_tag</code> 后这句直接失效。但同一项目里 <code>&lt;?PHP exit(...)?&gt;</code> 仍然有效——大写 <code>PHP</code> 不是短标签，加固时不能一刀切。</p>
+<p><strong>短标签保护头会失效。</strong> 备份文件开头常写 <code>&lt;?exit();?&gt;</code> 防止被直接下载读取，PHP 8 默认关闭 <code>short_open_tag</code> 后这句直接失效。但同一项目里 <code>&lt;?PHP exit(...)?&gt;</code> 仍然有效，大写 <code>PHP</code> 不是短标签，加固时不能一刀切。</p>
 <p><strong>行尾符会污染 diff。</strong> 编辑工具把混合行尾统一成 CRLF，<code>viewthread.php</code> 显示改了 100 行、实际内容只改 1 行（真实 53 行 vs 噪音 88 行）。修法是按内容匹配还原原行尾。</p>
-<p><strong>字符集别从 dump 头部推断。</strong> dump 开头的 <code>SET NAMES utf8</code> 是 mysqldump 客户端的连接字符集，不代表表字符集——要看 59 张表的 <code>DEFAULT CHARSET</code>。顺带：用 <code>head -c</code> 截断 dump 看到的 <code>&#39;�</code> 是多字节字符被切断的伪影，不是坏数据。</p>
+<p><strong>字符集别从 dump 头部推断。</strong> dump 开头的 <code>SET NAMES utf8</code> 是 mysqldump 客户端的连接字符集，不代表表字符集，要看 59 张表的 <code>DEFAULT CHARSET</code>。顺带：用 <code>head -c</code> 截断 dump 看到的 <code>&#39;�</code> 是多字节字符被切断的伪影，不是坏数据。</p>
 <h2 id="十五、容器与运行环境的几个细节"><a href="#十五、容器与运行环境的几个细节" class="headerlink" title="十五、容器与运行环境的几个细节"></a>十五、容器与运行环境的几个细节</h2><p><strong>rootless podman 里 <code>user=1000</code> 反而不对。</strong> 容器内只有 <code>root</code> 映射到宿主用户，设 <code>user=1000</code> 会落到 subuid、写不了文件；改成 <code>user=0</code> 又会让 fpm 拒绝以 root 跑池进程。最终用 <code>userns_mode: keep-id</code>，容器内 uid 1000 &#x3D; 宿主用户。</p>
 <p><strong>php-fpm 的工作目录不是站点根。</strong> 所有相对路径写缓存都会失败，要给池配置 <code>chdir</code>。</p>
 <p><strong>nginx 会缓存 php 容器的旧 IP。</strong> 改完代码不生效，重启 php 之后必须一起重启 nginx。</p>
-<p>顺手补掉的安全缺口：<code>install.php</code> 的 nginx 配置只写了 allow&#x2F;deny、<strong>漏了 <code>fastcgi_pass</code></strong>，PHP 被当静态文件返回、直接泄露源码；后台首页会自动删除 <code>install.php</code>（Discuz 自带的安全特性），我在冒烟测试时把它删了两次才发现。发布前还做了凭据清洗——<code>config.inc.php</code> 虽已从最新提交删除，但<strong>数据库密码仍在 git 历史里</strong>，用 <code>git filter-repo</code> 重写历史、<code>git log -p --all</code> 复扫确认零命中，并轮换口令。</p>
+<p>顺手补掉的安全缺口：<code>install.php</code> 的 nginx 配置只写了 allow&#x2F;deny、<strong>漏了 <code>fastcgi_pass</code></strong>，PHP 被当静态文件返回、直接泄露源码。后台首页会自动删除 <code>install.php</code>（Discuz 自带的安全特性），我在冒烟测试时把它删了两次才发现。发布前还做了凭据清洗，<code>config.inc.php</code> 虽已从最新提交删除，但<strong>数据库密码仍在 git 历史里</strong>，用 <code>git filter-repo</code> 重写历史、<code>git log -p --all</code> 复扫确认零命中，并轮换口令。</p>
 <h2 id="十六、附：Delphi-7-老客户端上的同类问题"><a href="#十六、附：Delphi-7-老客户端上的同类问题" class="headerlink" title="十六、附：Delphi 7 老客户端上的同类问题"></a>十六、附：Delphi 7 老客户端上的同类问题</h2><p>同一时期还复活了一个 Delphi 7 写的、给 Windows 95 用的 AI 聊天客户端。技术栈完全不同，但问题类型高度相似。</p>
-<p><strong>源码编码是硬约束</strong>：GBK (CP936) + CRLF + 无 BOM，窗体字体「宋体」9pt、<code>Font.Charset = 134</code>。这些常量我都是从 Delphi 7 自己的源码 <code>Rtl/Win/Windows.pas</code> 里确认的——<strong>老工具链的定义，宁可去查源码，别猜</strong>。</p>
+<p><strong>源码编码是硬约束</strong>：GBK (CP936) + CRLF + 无 BOM，窗体字体「宋体」9pt、<code>Font.Charset = 134</code>。这些常量我都是从 Delphi 7 自己的源码 <code>Rtl/Win/Windows.pas</code> 里确认的。<strong>老工具链的定义，宁可去查源码，别猜</strong>。</p>
 <p><strong><code>TCanvas</code> 会偷偷重置 <code>BkMode</code>。</strong> 切换字体后 <code>BkMode</code> 被重置为不透明，<code>DrawText</code> 就用当前画刷（Logo 绘制遗留的白色）填充文字背景，形成一块白底。修法是封装统一绘制函数，每次绘制前强制 <code>SetBkMode(TRANSPARENT)</code>，全文件 14 处都换过去。</p>
 <p><strong>Delphi 7 不允许在方法的 <code>var</code> 块之后定义嵌套过程</strong>，报 <code>Identifier expected but &#39;PROCEDURE&#39; found</code>，还会级联出一堆看似无关的错误。</p>
-<p><strong><code>.res</code> 头结构错了会连累 IDE 崩溃。</strong> 生成的图标资源报 “Invalid resource file”——<code>.res</code> 头偏移 4 应为 <code>0x20</code>、偏移 8&#x2F;12 应为 <code>0xFFFF</code>，而我生成的是全 0。改对后又崩了一次（<code>coreide70.bpl</code> AV）：原因是<strong>加了 48×48 尺寸</strong>，而 Delphi 7 时代的图标只含 32×32。改回 16+32 两个尺寸才稳定。</p>
-<p><strong>没有编译器时的验证方式</strong>：所有 API 签名逐条回查 Delphi 7 源码原文；编码用”GBK 可解码、UTF-8 不可解码”双向校验确认。编译只能交给装了 Delphi 7 的虚拟机。</p>
+<p><strong><code>.res</code> 头结构错了会连累 IDE 崩溃。</strong> 生成的图标资源报 “Invalid resource file”。<code>.res</code> 头偏移 4 应为 <code>0x20</code>、偏移 8&#x2F;12 应为 <code>0xFFFF</code>，而我生成的是全 0。改对后又崩了一次（<code>coreide70.bpl</code> AV）：原因是<strong>加了 48×48 尺寸</strong>，而 Delphi 7 时代的图标只含 32×32。改回 16+32 两个尺寸才稳定。</p>
+<p><strong>没有编译器时的验证方式</strong>：所有 API 签名逐条回查 Delphi 7 源码原文。编码用”GBK 可解码、UTF-8 不可解码”双向校验确认。编译只能交给装了 Delphi 7 的虚拟机。</p>
 <hr>
 <blockquote>
 <p>老建站系统 chanzhiEPS 与 SourceBans++ 的两个案例，已拆到：<a href="/2026/10/03/php8-legacy-systems-chanzhieps-sourcebans/">PHP 8 下维护老系统（续）：chanzhiEPS 与 SourceBans++</a>。</p>
 </blockquote>
-<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>Discuz 2.5 与 Delphi 7 两次移植加起来，最难的不是”改多少行”，而是三类问题：</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>Discuz 2.5 与 Delphi 7 两次移植加起来，最难的是三类问题：</p>
 <ul>
 <li><strong>静默降级</strong>——<code>@</code> 从”少个提示”变成”整站崩”，<code>report_mode</code> 那种空操作让所有数据库错误变白屏；</li>
 <li><strong>全局初始化与入口差异</strong>——一处空对象影响全站，同一段逻辑在 Web 和 CLI 下行为不同、失败时还可能静默；</li>

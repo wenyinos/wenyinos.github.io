@@ -281,13 +281,13 @@
     <div class="post-body" itemprop="articleBody"><p>来源：</p>
 <p><a href="http://link.zhihu.com/?target=http://locez.com/fuchsia/fuchsia-compile-tutorial/">http://locez.com/fuchsia/fuchsia-compile-tutorial/</a></p>
 <h2 id="Fuchsia-简介"><a href="#Fuchsia-简介" class="headerlink" title="Fuchsia 简介"></a><strong>Fuchsia 简介</strong></h2><p>在进入本文正文之前，有必要简单介绍一下 Fuchsia 是个什么东西。</p>
-<p>Fuchsia 是 Google 在 2016 年 8 月推出出的一个操作系统，是一个实时操作系统。它不再基于 Linux 内核，而是基于名为 <code>Zircon</code> 的微内核，并且它被设计为支持多种设备，手机、平板、PC，因此可以猜测其准备在三种终端设备上进行一定的统一</p>
+<p>Fuchsia 是 Google 在 2016 年 8 月推出出的一个操作系统，是一个实时操作系统。它不再基于 Linux 内核，而是基于名为 <code>Zircon</code> 的微内核，并且它被设计为支持多种设备，手机、平板和PC，因此可以猜测其准备在三种终端设备上进行一定的统一</p>
 <p>在官方文档中有这么一句话：</p>
 <p>Pink + Purple &#x3D; Fuchsia(a new Operating System)</p>
 <p>可以作为该系统的 slogan</p>
 <p>在本文，将介绍从源码编译该系统进行探索体验。</p>
 <h2 id="准备工作："><a href="#准备工作：" class="headerlink" title="准备工作："></a><strong>准备工作：</strong></h2><p><strong>一台原生安装Linux系统的PC机（比较强力的CPU等配置），足够的硬盘空间，</strong></p>
-<p><strong><em>以及一个能访问Googlesource网站下载15GB源码的可靠网络代理</em>。</strong></p>
+<p><strong><em>以及一个可靠网络代理，能访问Googlesource网站并下载15GB源码</em>。</strong></p>
 <p>环境：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">- go ( &gt;=1.6 )</span><br><span class="line">- git</span><br><span class="line">- python (2.7)</span><br><span class="line">- qemu</span><br></pre></td></tr></table></figure>
 

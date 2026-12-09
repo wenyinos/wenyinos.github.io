@@ -293,7 +293,7 @@
 <span id="more"></span>
 
 <p><a id="how-to-overclock-raspberry-pi-4-to-2-0ghz"></a></p>
-<h2 id="将您的树莓派4超频至2-0GHz"><a href="#将您的树莓派4超频至2-0GHz" class="headerlink" title="将您的树莓派4超频至2.0GHz"></a>将您的树莓派4超频至2.0GHz</h2><p>上次，我使用了新的”霜塔CPU冷却风扇”用于 Raspberry Pi 4 之上，它可以很好地冷却主板，但很显然超过了极限。读者和评论者提到，固件升级后，可以将 Raspberry Pi 4 超频到 2.0 GHz。这对于我的新粉丝来说，这看起来将会非常完美！</p>
+<h2 id="将您的树莓派4超频至2-0GHz"><a href="#将您的树莓派4超频至2-0GHz" class="headerlink" title="将您的树莓派4超频至2.0GHz"></a>将您的树莓派4超频至2.0GHz</h2><p>上次，我使用了新的”霜塔CPU冷却风扇”用于 Raspberry Pi 4 之上，它可以很好地冷却主板，但很显然超过了极限。读者和评论者提到，固件升级后，可以将 Raspberry Pi 4 超频到 2.0 GHz。这对我的新粉丝来说，看起来将会非常完美！</p>
 <p>我先升级了固件和操作系统：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> rpi-update</span><br><span class="line"><span class="built_in">sudo</span> apt dist-upgrade</span><br></pre></td></tr></table></figure>
 
@@ -355,7 +355,7 @@
 <blockquote>
 <p>在<a target="_blank" rel="noopener" href="https://www.raspberrypi.org/">树莓派 3</a> 上部署 <a target="_blank" rel="noopener" href="https://www.opensuse.org/">openSUSE</a> 系统不是很复杂，不过这儿有一些小技巧教你更好地完成这个过程。</p>
 </blockquote>
-<p>首先，你将会有一些版本可供选择。如果你打算使用树莓派 3 作为一个普通主机，那么带有图形界面的 openSUSE 将是你最好的选择。有几种不同的图形环境可供选择：<a target="_blank" rel="noopener" href="https://www.x.org/wiki/">X11</a>、<a target="_blank" rel="noopener" href="https://www.enlightenment.org/">Enlightenment</a>、<a target="_blank" rel="noopener" href="https://www.xfce.org/">Xfce</a> 或是 <a target="_blank" rel="noopener" href="http://lxqt.org/">LXQT</a>。openSUSE 还有一个 JeOS 版本能够提供最基础的系统，可以把树莓派 3 作为一个无显示器的服务器使用。更好的选择还有 openSUSE 的 <a target="_blank" rel="noopener" href="https://www.opensuse.org/#Leap">Leap</a> 或 <a target="_blank" rel="noopener" href="https://www.opensuse.org/#Tumbleweed">Tumbleweed</a> 版本。</p>
+<p>首先，你将会有一些版本可供选择。如果你打算使用树莓派 3 作为一个普通主机，那么带有图形界面的 openSUSE 将是你最好的选择。有几种不同的图形环境可供选择：<a target="_blank" rel="noopener" href="https://www.x.org/wiki/">X11</a>、<a target="_blank" rel="noopener" href="https://www.enlightenment.org/">Enlightenment</a>、<a target="_blank" rel="noopener" href="https://www.xfce.org/">Xfce</a> 或是 <a target="_blank" rel="noopener" href="http://lxqt.org/">LXQT</a>。openSUSE 还有一个 JeOS 版本，能够提供最基础的系统，可以把树莓派 3 作为一个无显示器的服务器使用。更好的选择还有 openSUSE 的 <a target="_blank" rel="noopener" href="https://www.opensuse.org/#Leap">Leap</a> 或 <a target="_blank" rel="noopener" href="https://www.opensuse.org/#Tumbleweed">Tumbleweed</a> 版本。</p>
 <p>首先你需要从 <a target="_blank" rel="noopener" href="https://en.opensuse.org/HCL:Raspberry_Pi3">https://en.opensuse.org/HCL:Raspberry_Pi3</a> 下载所需的 openSUSE 镜像，然后制作一张可启动的 microSD 卡。虽然可以使用命令行工具将下载好的镜像写入 microSD 卡，但 <a target="_blank" rel="noopener" href="https://etcher.io/">Etcher</a> 可以使这个过程更轻松安全。</p>
 <ol>
 <li>从项目网站上获取 Etcher 程序，解压下载的 .zip 文件，并使用以下命令把得到的 .AppImage 文件设置为可执行：</li>
@@ -368,7 +368,7 @@
 <p>然后将显示器和键盘连接到树莓派 3，插入 microSD 卡，启动树莓派。第一次启动时，openSUSE 会自动扩展文件系统以充分利用 microSD 卡上的剩余空间。这时你将看到以下信息：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">GPT data structures destroyed! You may now partition the disk using fdisk or other utilities</span><br><span class="line">GPT 数据结构被破坏！您需要使用 fdisk 或其它工具对磁盘分区。</span><br></pre></td></tr></table></figure>
 
-<p>不用担心，稍等两分钟，openSUSE 将继续正常启动。当看到提示时，输入默认用户名 <code>root</code> 和默认密码 <code>linux</code> 登录系统。</p>
+<p>不用担心，稍等两分钟，openSUSE 将继续正常启动。看到提示后，输入默认用户名 <code>root</code> 和默认密码 <code>linux</code> 登录系统。</p>
 <p>如果你选择在树莓派 3 上部署 JeOS 版本，第一次启动时你不会看到屏幕上有任何输出。屏幕会一直保持空白，直到系统完成对文件系统的扩展。你可以通过配置内核参数来显示输出，不过没有必要做这麻烦事。只需稍等片刻，你就能看到命令行提示。</p>
 <p>由于 openSUSE 已经启用并且配置了 SSH 服务，所以启动树莓派时你可以不用显示器。这样的话，你就需要使用网卡接口将树莓派连接到网络中。给树莓派足够的时间来启动和扩展系统后，你就能够从同一网络中的其他主机，使用 <code>ssh root@linux.local</code> 命令，通过 SSH 服务连接树莓派。</p>
 <p>默认情况下你将以 <code>root</code> 用户登录系统，所以创建一个普通用户是个不错的主意。你可以使用 YaST 配置工具轻松完成这件事。运行 <code>yast2</code> 命令，选择 <strong>安全与用户</strong> -&gt; <strong>用户与用户组管理</strong> 选项，就可以创建新用户了。你还可以选择 <strong>系统</strong> -&gt; <strong>在线升级</strong> 选项来更新系统。完成之后，退出 YaST，重启树莓派，然后使用新创建的用户登录系统。</p>

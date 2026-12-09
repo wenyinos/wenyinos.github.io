@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="清理缓存、换软件源、装社区仓库、升级发行版、编译工具链——这些「环境维护」动作每次都要重查一遍。这篇把散在各处的记录收在一起。">
+    <meta name="description" content="清理缓存、换软件源、装社区仓库、升级发行版和编译工具链，这些「环境维护」动作每次都要重查一遍。这篇把散在各处的记录收在一起。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="包管理器、缓存与工具链合集">
 <meta property="og:url" content="https://wiki.wenyinos.com/2026/04/17/package-manager-and-cache/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="清理缓存、换软件源、装社区仓库、升级发行版、编译工具链——这些「环境维护」动作每次都要重查一遍。这篇把散在各处的记录收在一起。">
+<meta property="og:description" content="清理缓存、换软件源、装社区仓库、升级发行版和编译工具链，这些「环境维护」动作每次都要重查一遍。这篇把散在各处的记录收在一起。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://wiki.wenyinos.com/images/Screenshot_20230426_084431-1276x720.png">
 <meta property="og:image" content="https://wiki.wenyinos.com/images/Screenshot_20230426_085129-640x480.png">
@@ -283,7 +283,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>清理缓存、换软件源、装社区仓库、升级发行版、编译工具链——这些「环境维护」动作每次都要重查一遍。这篇把散在各处的记录收在一起。</p>
+    <div class="post-body" itemprop="articleBody"><p>清理缓存、换软件源、装社区仓库、升级发行版和编译工具链，这些「环境维护」动作每次都要重查一遍。这篇把散在各处的记录收在一起。</p>
 <span id="more"></span>
 
 <p><a id="clean-vscode"></a></p>
@@ -646,7 +646,7 @@
 <p>一旦你已经安装完 Firefox，使用以下命令开启自动更新：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&#x27;Unattended-Upgrade::Allowed-Origins:: &quot;LP-PPA-mozillateam:$&#123;distro_codename&#125;&quot;;&#x27;</span> | <span class="built_in">sudo</span> <span class="built_in">tee</span> /etc/apt/apt.conf.d/51unattended-upgrades-firefox</span><br></pre></td></tr></table></figure>
 
-<p>最后但同样重要，当运行 <code>apt</code> 时，为 Firefox 创建另一个设置文件给予以上 PPA 仓库超高优先权。如果你不这么做，<code>apt update</code> 命令会再次安装 Snap 版本 Firefox，并把它的”Snap 朋友们”带回来。</p>
+<p>最后但同样重要，运行 <code>apt</code> 前，为 Firefox 创建另一个设置文件给予以上 PPA 仓库超高优先权。如果你不这么做，<code>apt update</code> 命令会再次安装 Snap 版本 Firefox，并把它的”Snap 朋友们”带回来。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> gedit /etc/apt/preferences.d/mozillateamppa</span><br></pre></td></tr></table></figure>
 
 <p>最后，添加这些命令行并保存文件：</p>
@@ -770,7 +770,7 @@
 <h3 id="3-2-编译安装-GCC"><a href="#3-2-编译安装-GCC" class="headerlink" title="3.2. 编译安装 GCC"></a>3.2. 编译安装 GCC</h3><p>详细的 <code>configure</code> 参数设置可以参考：<a href="https://link.zhihu.com/?target=https://gcc.gnu.org/install/configure.html">Installing GCC: Configuration</a>，这里我没有设置过多的参数。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">tar -xvzf gcc-13.1.0.tar.gz</span><br><span class="line"><span class="built_in">cd</span> gcc-13.1.0</span><br><span class="line">./configure \</span><br><span class="line">--disable-multilib \</span><br><span class="line">--prefix=$(<span class="built_in">pwd</span>)/ \</span><br><span class="line">--with-gmp-include=/home/test/deps/gmp-6.2.1/include \</span><br><span class="line">--with-gmp-lib=/home/test/deps/gmp-6.2.1/lib \</span><br><span class="line">--with-mpfr-include=/home/test/deps/mpfr-4.1.0/include \</span><br><span class="line">--with-mpfr-lib=/home/test/deps/mpfr-4.1.0/lib \</span><br><span class="line">--with-mpc-include=/home/test/deps/mpc-1.2.1/include \</span><br><span class="line">--with-mpc-lib=/home/test/deps/mpc-1.2.1/lib</span><br><span class="line">make -j4</span><br><span class="line">make install</span><br></pre></td></tr></table></figure>
 
-<p>如果在make的过程遇见 <code># error GATHER_STATISTICS must be defined</code> 这个错误,则只需通过在终端运行<code>export CPLUS_INCLUDE_PATH=</code> 命令暂时的清除CPLUS_INCLUDE_PATH 变量即可。</p>
+<p>如果在make的过程遇见 <code># error GATHER_STATISTICS must be defined</code> 这个错误,则只需在终端运行<code>export CPLUS_INCLUDE_PATH=</code> 暂时清除CPLUS_INCLUDE_PATH 变量即可。</p>
 <h2 id="4-环境变量的配置"><a href="#4-环境变量的配置" class="headerlink" title="4. 环境变量的配置"></a>4. 环境变量的配置</h2><p>安装完 GCC 之后，我们需要将其配置到系统的环境变量中，如果需要长久生效，则需要将下面内容添加到 <code>~/.bashrc</code>中即可。也可以通过构建软链接的方式替换成老版本的GCC。</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> PATH=/home/test/gcc-14.2.0/bin:<span class="variable">$PATH</span></span><br><span class="line"><span class="built_in">export</span> LIBRARY_PATH=/home/test/gcc-14.2.0/lib64:<span class="variable">$LIBRARY_PATH</span></span><br><span class="line"><span class="built_in">export</span> LD_LIBRARY_PATH=/home/test/gcc-14.2.0/lib64:<span class="variable">$LD_LIBRARY_PATH</span></span><br><span class="line"><span class="built_in">export</span> C_INCLUDE_PATH=/home/test/gcc-14.2.0/include:<span class="variable">$C_INCLUDE_PATH</span></span><br><span class="line"><span class="built_in">export</span> CPLUS_INCLUDE_PATH=/home/test/gcc-14.2.0/include:<span class="variable">$CPLUS_INCLUDE_PATH</span></span><br></pre></td></tr></table></figure>
 

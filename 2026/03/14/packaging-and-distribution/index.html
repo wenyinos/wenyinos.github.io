@@ -407,7 +407,7 @@
 <li>如果 <code>%posttrans</code> 需要在软件包升级时注销一些信息，但旧软件包删除时，包含这些信息的文件也一并被删除，<code>%pre</code> 或 <code>%post</code> 脚本片段需要在文件中保存这些信息，以便 <code>%posttrans</code> 脚本可以访问。</li>
 <li>如果我们只想让 <code>%posttrans</code> 中的程序在每次事务时工作，我们需要编写一个标志文件，使 <code>%posttrans</code> 执行相应动作。</li>
 </ul>
-<p>为了解决这些问题，脚本片段需要输出供 <code>%posttrans</code> 使用的信息。我们建议使用 <code>%{_localstatedir}/lib/rpm-state/</code> 子目录保存信息。例如， 当安装 eclipse 插件时，脚本需要在 <code>%{_localstatedir}/lib/rpm-state/eclipse/</code> 创建一个文件。 <code>%posttrans</code> 运行脚本检查文件是否存在。如果存在，执行相应动作，并删除文件。这样，每次事务时脚本只执行一次操作。</p>
+<p>为了解决这些问题，脚本片段需要输出供 <code>%posttrans</code> 使用的信息。我们建议使用 <code>%{_localstatedir}/lib/rpm-state/</code> 子目录保存信息。例如， 安装 eclipse 插件时，脚本需要在 <code>%{_localstatedir}/lib/rpm-state/eclipse/</code> 创建一个文件。 <code>%posttrans</code> 运行脚本检查文件是否存在。如果存在，执行相应动作，并删除文件。这样，每次事务时脚本只执行一次操作。</p>
 <p><a target="_blank" rel="noopener" href="https://fedoraproject.org/wiki/File:Note.png"><img src="/images/35px-Note.png" alt="Note.png"></a></p>
 <p>在 Fedora 中，我们要求 <code>%{_localstatedir}/lib/rpm-state/</code> 目录属于 rpm 或 filesystem 软件包。使用事务时，软件包需要创建自己的 <code>%{_localstatedir}/lib/rpm-state/</code> 子目录。</p>
 <h2 id="Macros"><a href="#Macros" class="headerlink" title="Macros"></a>Macros</h2><p>复杂的脚本片段可以记录在 rpm 宏中。这有两个好处：</p>
@@ -416,7 +416,7 @@
 <li>宏的实现可能改变，而无需更新包。</li>
 </ol>
 <p>编写宏时，FPC 需要审阅宏（指南中记录了打包者需要做什么）。</p>
-<p>原则上，宏不能包含脚本片段的起始标记（如 <code>%pre</code>）。这也意味着，一个宏不能同时定义 <code>%pre</code> 和 <code>%post</code> 需要执行的动作。相反，需要编写一个宏在 <code>%pre</code> 执行，编写另一个宏在 <code>%post</code> 执行。此原则使所有 spec 文件可以以同样的方式使用宏，即使它们已定义了 <code>%pre</code> 或 <code>%post</code>。</p>
+<p>原则上，宏不能包含脚本片段的起始标记（如 <code>%pre</code>）。这也意味着，单个宏不能同时定义 <code>%pre</code> 和 <code>%post</code> 的动作。相反，需要编写一个宏在 <code>%pre</code> 执行，编写另一个宏在 <code>%post</code> 执行。此原则使所有 spec 文件可以以同样的方式使用宏，即使它们已定义了 <code>%pre</code> 或 <code>%post</code>。</p>
 <h2 id="Trigger"><a href="#Trigger" class="headerlink" title="Trigger"></a>Trigger</h2><p>Trigger 用于在操作指定包时，运行您包中的一些代码。通常因为您的包使用其他包的服务，或为其他包提供服务。Trigger 语法如下：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">%trigger&#123;un|in|postun&#125; [[-n] &lt;subpackage&gt;] [-p &lt;program&gt;] -- &lt;trigger&gt;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
@@ -434,7 +434,7 @@
 <h2 id="用户和组"><a href="#用户和组" class="headerlink" title="用户和组"></a>用户和组</h2><p>这些问题在 <a target="_blank" rel="noopener" href="https://fedoraproject.org/wiki/Packaging/UsersAndGroups" title="Packaging&#x2F;UsersAndGroups">separate page</a> 讨论。</p>
 <h2 id="服务"><a href="#服务" class="headerlink" title="服务"></a>服务</h2><h3 id="Init-脚本约定"><a href="#Init-脚本约定" class="headerlink" title="Init 脚本约定"></a>Init 脚本约定</h3><p>完整 SysV 风格的 init 脚本指南： <a target="_blank" rel="noopener" href="https://fedoraproject.org/wiki/Packaging/SysVInitScript" title="Packaging&#x2F;SysVInitScript">Packaging&#x2F;SysVInitScript</a> 脚本片段细节： <a target="_blank" rel="noopener" href="https://fedoraproject.org/wiki/Packaging/SysVInitScript#InitscriptScriptlets" title="Packaging&#x2F;SysVInitScript">Packaging&#x2F;SysVInitScript#InitscriptScriptlets</a></p>
 <h2 id="GConf"><a href="#GConf" class="headerlink" title="GConf"></a>GConf</h2><p>GConf 是 GNOME 桌面目前使用的配置方案。程序使用的默认值保存在 [NAME].schemas 文件，并安装至 %{_sysconfdir}&#x2F;gconf&#x2F;schemas&#x2F;[NAME].schemas。gconf 守护进程注册并监控这些配置，并在配置变化时通知应用程序。schema 文件中包含了每个值的解释（使用 gconf-editor 查询数据库时显示这些信息）。</p>
-<p>在构建包的过程中，必须禁止安装 schema，并在实际安装时，使用 gconf 守护进程注册 [NAME].schemas 值；在删除时，注销这些值。脚本片段包含以下 4 个步骤。</p>
+<p>在构建包的过程中，必须禁止安装 schema，并在实际安装时，使用 gconf 守护进程注册 [NAME].schemas 值。在删除时，注销这些值。脚本片段包含以下 4 个步骤。</p>
 <p>创建包时，禁止安装 Gconf schema：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">%install</span><br><span class="line">export GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL=1</span><br><span class="line">make install DESTDIR=$RPM_BUILD_ROOT</span><br><span class="line">...</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
@@ -457,8 +457,8 @@
 <p>最后一步，在包删除时注销 schema：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">%preun</span><br><span class="line">%gconf_schema_remove schema1 schema2</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
-<p>当包升级时，rpm 调用 <code>%pre</code> 脚本来注册和注销 schema。当包卸载时，使用 <code>%preun</code> 脚本。<code>%gconf_schema_remove</code> 接受空格分隔的 schema 列表，并提供删除方法。</p>
-<h3 id="为已修改的宏重建包"><a href="#为已修改的宏重建包" class="headerlink" title="为已修改的宏重建包"></a>为已修改的宏重建包</h3><p>当宏修改时，使用这些宏的软件包必须重建，以适应这些变化。repoquery 命令用于查找包含 schema 的软件包：</p>
+<p>包升级时，rpm 调用 <code>%pre</code> 脚本来注册和注销 schema。包卸载时，使用 <code>%preun</code> 脚本。<code>%gconf_schema_remove</code> 接受空格分隔的 schema 列表，并提供删除方法。</p>
+<h3 id="为已修改的宏重建包"><a href="#为已修改的宏重建包" class="headerlink" title="为已修改的宏重建包"></a>为已修改的宏重建包</h3><p>宏修改时，使用这些宏的软件包必须重建，以适应这些变化。repoquery 命令用于查找包含 schema 的软件包：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">repoquery --whatprovides &quot;/etc/gconf/schemas/*&quot; |sort |uniq |wc -l</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
 <h3 id="EPEL-说明"><a href="#EPEL-说明" class="headerlink" title="EPEL 说明"></a>EPEL 说明</h3><p>EPEL 不包含 macros.gconf2，所以请按此说明操作： <a target="_blank" rel="noopener" href="https://fedoraproject.org/wiki/Packaging:EPEL#GConf" title="Packaging:EPEL">Packaging:EPEL#GConf</a></p>
@@ -466,17 +466,17 @@
 <p>程序使用的 GSettings schema 文件保存在 %{_datadir}&#x2F;glib-2.0&#x2F;schemas 目录。schema 文件是扩展名为 .gschema.xml 的 XML 文件。运行时，GSettings 使用已编译的二进制缓存（平台无关），缓存通过 glib-compile-schemas 创建。只要修改 schema，就需要运行 &#x2F;usr&#x2F;bin&#x2F;glib-compile-schemas 更新缓存。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">%postun</span><br><span class="line">if [ $1 -eq 0 ] ; then</span><br><span class="line">    /usr/bin/glib-compile-schemas %&#123;_datadir&#125;/glib-2.0/schemas &amp;&gt; /dev/null || :</span><br><span class="line">fi</span><br><span class="line"></span><br><span class="line">%posttrans</span><br><span class="line">    /usr/bin/glib-compile-schemas %&#123;_datadir&#125;/glib-2.0/schemas &amp;&gt; /dev/null || :</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
-<h2 id="gdk-pixbuf-加载器"><a href="#gdk-pixbuf-加载器" class="headerlink" title="gdk-pixbuf 加载器"></a>gdk-pixbuf 加载器</h2><p>gdk-pixbuf 库属于 gdk-pixbuf2 软件包。它用于在 GNOME 中加载各种图像格式。gdk-pixbuf 可通过载入模块来扩展对图像格式的支持。这些模块必须安装在 %{_libdir}&#x2F;gdk-pixbuf-2.0&#x2F;2.10.0&#x2F;loaders。为了避免载入所有模块，gdk-pixbuf 在 %{_libdir}&#x2F;gdk-pixbuf-2.0&#x2F;2.10.0&#x2F;loaders.cache 文件中保存模块信息缓存。当模块更改时，需要调用 &#x2F;usr&#x2F;bin&#x2F;gdk-pixbuf-query-loaders 程序更新缓存信息。gdk-pixbuf-query-loaders 包含 -32 和 -64 版本，用于生成对应架构的缓存。</p>
+<h2 id="gdk-pixbuf-加载器"><a href="#gdk-pixbuf-加载器" class="headerlink" title="gdk-pixbuf 加载器"></a>gdk-pixbuf 加载器</h2><p>gdk-pixbuf 库属于 gdk-pixbuf2 软件包。它用于在 GNOME 中加载各种图像格式。gdk-pixbuf 可通过载入模块来扩展对图像格式的支持。这些模块必须安装在 %{_libdir}&#x2F;gdk-pixbuf-2.0&#x2F;2.10.0&#x2F;loaders。为了避免载入所有模块，gdk-pixbuf 在 %{_libdir}&#x2F;gdk-pixbuf-2.0&#x2F;2.10.0&#x2F;loaders.cache 文件中保存模块信息缓存。模块更改时，需要调用 &#x2F;usr&#x2F;bin&#x2F;gdk-pixbuf-query-loaders 程序更新缓存信息。gdk-pixbuf-query-loaders 包含 -32 和 -64 版本，用于生成对应架构的缓存。</p>
 <p>维护缓存文件的脚本是：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">%postun</span><br><span class="line">    /usr/bin/gdk-pixbuf-query-loaders-%&#123;__isa_bits&#125; --update-cache &amp;&gt; /dev/null || :</span><br><span class="line"></span><br><span class="line">%post</span><br><span class="line">if [ $1 -eq 1 ] ; then</span><br><span class="line">    # For upgrades, the cache will be regenerated by the new package&#x27;s %postun</span><br><span class="line">    /usr/bin/gdk-pixbuf-query-loaders-%&#123;__isa_bits&#125; --update-cache &amp;&gt; /dev/null || :</span><br><span class="line">fi</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
 <p>注意， %{__isa_bits} 宏根据软件包架构返回 32 或 64。</p>
-<h2 id="GTK-模块"><a href="#GTK-模块" class="headerlink" title="GTK+ 模块"></a>GTK+ 模块</h2><p>GTK+ 工具包（gtk3）支持通过加载模块来提供主题引擎，输入方法，打印后端或其他功能。这些模块必须安装至 %{_libdir}&#x2F;gtk-3.0 或 %{_libdir}&#x2F;gtk-3.0&#x2F;3.0.0 目录。对于输入法，GTK+ 使用 %{_libdir}&#x2F;gtk-3.0&#x2F;3.0.0&#x2F;immodules.cache 缓存记录输入法模块信息。当修改输入法时，需要调用 gtk-query-immodules-3.0 更新缓存信息。gtk-query-immodules-3.0 包含 -32 和 -64 版本，用于生成对应架构的缓存。</p>
+<h2 id="GTK-模块"><a href="#GTK-模块" class="headerlink" title="GTK+ 模块"></a>GTK+ 模块</h2><p>GTK+ 工具包（gtk3）支持通过加载模块来提供主题引擎，输入方法，打印后端或其他功能。这些模块必须安装至 %{_libdir}&#x2F;gtk-3.0 或 %{_libdir}&#x2F;gtk-3.0&#x2F;3.0.0 目录。对于输入法，GTK+ 使用 %{_libdir}&#x2F;gtk-3.0&#x2F;3.0.0&#x2F;immodules.cache 缓存记录输入法模块信息。修改输入法时，需要调用 gtk-query-immodules-3.0 更新缓存信息。gtk-query-immodules-3.0 包含 -32 和 -64 版本，用于生成对应架构的缓存。</p>
 <p>维护缓存文件的脚本是：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">%postun</span><br><span class="line">/usr/bin/gtk-query-immodules-3.0-%&#123;__isa_bits&#125; --update-cache &amp;&gt; /dev/null || :</span><br><span class="line"></span><br><span class="line">%post</span><br><span class="line">if [ $1 -eq 1 ] ; then</span><br><span class="line">    # For upgrades, the cache will be regenerated by the new package&#x27;s %postun</span><br><span class="line">    /usr/bin/gtk-query-immodules-3.0-%&#123;__isa_bits&#125; --update-cache &amp;&gt; /dev/null || :</span><br><span class="line">fi</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
 <p>3.0版本的可执行文件，是由于 gtk2 包含相同功能的工具（gtk-query-immodules-2.0）。注意， %{__isa_bits} 宏根据软件包架构返回 32 或 64。</p>
-<h2 id="GIO-模块"><a href="#GIO-模块" class="headerlink" title="GIO 模块"></a>GIO 模块</h2><p>GIO 共享库属于 glib2 软件包。它是 GNOME 中的底层堆栈。GIO 可以通过模块中的 <a target="_blank" rel="noopener" href="http://library.gnome.org/devel/gio/2.26/extending-gio.html">extension points</a> 实现扩展。这些扩展模块必须安装至 %{_libdir}&#x2F;gio&#x2F;modules。为了避免载入所有模块，GIO 在相同目录的 giomodule.cache 文件中记录可用模块的缓存信息。当模块改变时，通过调用 gio-querymodules 程序更新缓存信息。 gio-querymodules 包含 -32 和 -64 版本，用于生成对应架构的缓存。</p>
+<h2 id="GIO-模块"><a href="#GIO-模块" class="headerlink" title="GIO 模块"></a>GIO 模块</h2><p>GIO 共享库属于 glib2 软件包。它是 GNOME 中的底层堆栈。GIO 可以通过模块中的 <a target="_blank" rel="noopener" href="http://library.gnome.org/devel/gio/2.26/extending-gio.html">extension points</a> 实现扩展。这些扩展模块必须安装至 %{_libdir}&#x2F;gio&#x2F;modules。为了避免载入所有模块，GIO 在相同目录的 giomodule.cache 文件中记录可用模块的缓存信息。模块改变时，通过调用 gio-querymodules 程序更新缓存信息。 gio-querymodules 包含 -32 和 -64 版本，用于生成对应架构的缓存。</p>
 <p>维护缓存文件的脚本是：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">%postun</span><br><span class="line">/usr/bin/gio-querymodules-%&#123;__isa_bits&#125; %&#123;_libdir&#125;/gio/modules &amp;&gt; /dev/null || :</span><br><span class="line"></span><br><span class="line">%post</span><br><span class="line"># We run this after every install or upgrade because of a cornercase</span><br><span class="line"># when installing the second architecture of a multilib package </span><br><span class="line">/usr/bin/gio-querymodules-%&#123;__isa_bits&#125; %&#123;_libdir&#125;/gio/modules || :</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
@@ -567,19 +567,19 @@
 <p>$ ssh-keygen -f ~&#x2F;.ssh&#x2F;aur</p>
 <p>**提示：**您可以在输入框中用换行符分隔多个公钥，从而将它们添加到您的个人资料中。</p>
 <h3 id="创建软件包仓库"><a href="#创建软件包仓库" class="headerlink" title="创建软件包仓库"></a>创建软件包仓库</h3><p>如果您要从头开始<a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Creating_packages" title="Creating packages">创建一个新软件包</a>，请通过 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Git#Getting_a_Git_repository" title="Git">克隆 (cloning)</a> 预想的 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/PKGBUILD#pkgbase" title="PKGBUILD">pkgbase</a> 来建立本地 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Git" title="Git">Git</a> 仓库和 AUR 远程仓库。如果软件包尚不存在，会出现以下预期的警告：</p>
-<p>$ git -c init.defaultBranch&#x3D;master clone ssh:&#x2F;&#x2F;<a href="mailto:&#x61;&#x75;&#x72;&#64;&#x61;&#x75;&#114;&#46;&#x61;&#114;&#x63;&#x68;&#x6c;&#x69;&#110;&#x75;&#x78;&#46;&#x6f;&#114;&#103;">aur@aur.archlinux.org</a>&#x2F;<em>pkgbase</em>.git</p>
+<p>$ git -c init.defaultBranch&#x3D;master clone ssh:&#x2F;&#x2F;<a href="mailto:&#97;&#117;&#114;&#64;&#x61;&#x75;&#114;&#46;&#97;&#114;&#99;&#104;&#108;&#x69;&#110;&#x75;&#x78;&#46;&#x6f;&#x72;&#103;">aur@aur.archlinux.org</a>&#x2F;<em>pkgbase</em>.git</p>
 <p>Cloning into ‘<em>pkgbase</em>‘…<br>warning: You appear to have cloned an empty repository.<br>Checking connectivity… done.</p>
 <p>**注意：**如果 <code>_pkgbase_</code> 匹配到一个已<a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/AUR_submission_guidelines#Requests">删除</a>的软件包，仓库将不会是空的。</p>
 <p>如果您已经有了一个软件包，如果它还不是 Git 仓库，请将其<a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Git#Getting_a_Git_repository" title="Git">初始化</a>为 Git 仓库：</p>
 <p>$ git -c init.defaultBranch&#x3D;master init</p>
 <p>并添加 AUR 远程仓库：</p>
-<p>$ git remote add <em>label</em> ssh:&#x2F;&#x2F;<a href="mailto:&#x61;&#117;&#x72;&#x40;&#x61;&#117;&#114;&#x2e;&#97;&#114;&#x63;&#104;&#x6c;&#x69;&#x6e;&#x75;&#x78;&#46;&#x6f;&#114;&#103;">aur@aur.archlinux.org</a>&#x2F;<em>pkgbase</em>.git</p>
+<p>$ git remote add <em>label</em> ssh:&#x2F;&#x2F;<a href="mailto:&#97;&#117;&#114;&#64;&#97;&#x75;&#x72;&#x2e;&#97;&#114;&#x63;&#x68;&#108;&#105;&#x6e;&#117;&#x78;&#46;&#x6f;&#114;&#103;">aur@aur.archlinux.org</a>&#x2F;<em>pkgbase</em>.git</p>
 <p>然后 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Git#Working_with_remotes" title="Git">获取 (fetch)</a> 该远程仓库以在 AUR 中进行初始化。</p>
 <p>**注意：**如果 <code>_pkgbase_</code> 匹配到一个已删除的软件包，请执行 <a target="_blank" rel="noopener" href="https://git-scm.cn/docs/git-pull#Documentation/git-pull.txt---rebasefalsetruemergesinteractive">pull 和 rebase</a> 以解决冲突。</p>
 <h3 id="发布新软件包内容"><a href="#发布新软件包内容" class="headerlink" title="发布新软件包内容"></a>发布新软件包内容</h3><p>**警告：**您的提交将使用您的<a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Git#Configuration" title="Git">全局 Git 用户名和电子邮件地址</a>作为作者。推送后很难更改提交记录 (<a target="_blank" rel="noopener" href="https://bugs.archlinux.org/task/45425">FS#45425</a>)。如果您想以不同的凭据推送到 AUR，可以针对每个软件包通过 <code>git config user.name &quot;...&quot;</code> 和 <code>git config user.email &quot;...&quot;</code> 进行更改。</p>
 <p>发布软件包软件的新版本时，请更新 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Pkgver" title="Pkgver">pkgver</a> 或 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/PKGBUILD#pkgrel" title="PKGBUILD">pkgrel</a> 变量，以通知所有用户需要升级。如果发布的只是对 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/PKGBUILD" title="PKGBUILD">PKGBUILD</a> 的细微更改（如修正错别字），请勿更新这些值。</p>
-<p>不要为 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/VCS_package_guidelines" title="VCS package guidelines">VCS 软件包</a> 提交纯粹的 <code>pkgver</code> 更新。当上游有新提交时，它们不被视为过时。仅在引入其他更改（例如更改构建过程）时才进行新的提交。</p>
-<p>每当 <code>PKGBUILD</code> 元数据发生变化（如 <code>pkgver()</code> 更新）时，务必重新生成 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/.SRCINFO" title=".SRCINFO">.SRCINFO</a>；否则 AUR 将不会显示更新后的版本号。</p>
+<p>不要为 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/VCS_package_guidelines" title="VCS package guidelines">VCS 软件包</a> 提交纯粹的 <code>pkgver</code> 更新。上游有新提交时，它们不被视为过时。仅在引入其他更改（例如更改构建过程）时才进行新的提交。</p>
+<p>每当 <code>PKGBUILD</code> 元数据发生变化（如 <code>pkgver()</code> 更新）时，务必重新生成 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/.SRCINFO" title=".SRCINFO">.SRCINFO</a>。否则 AUR 将不会显示更新后的版本号。</p>
 <p>要上传或更新软件包：</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Git#Recording_changes" title="Git">添加</a> <em>至少</em> <code>PKGBUILD</code> 和 <code>.SRCINFO</code>，</li>
@@ -597,14 +597,14 @@
 </ul>
 <p>**提示：**为了保持工作目录和提交尽可能整洁，可以创建一个 <a target="_blank" rel="noopener" href="https://man.archlinux.org/man/gitignore.5">gitignore(5)</a> 文件来排除所有文件，并根据需要强制添加文件。</p>
 <h2 id="维护软件包"><a href="#维护软件包" class="headerlink" title="维护软件包"></a>维护软件包</h2><ul>
-<li>检查其他用户的反馈和评论，并尝试采纳他们建议的任何改进；将其视为一个学习过程！</li>
+<li>检查其他用户的反馈和评论，并尝试采纳他们建议的任何改进。将其视为一个学习过程！</li>
 <li>请不要在每次更新软件包时都留下包含版本号的评论。这可以保持评论区对上述有价值内容的可用性。</li>
 <li>请不要提交软件包后就置之不理！维护者的职责是通过检查更新和改进 <code>PKGBUILD</code> 来维护软件包。</li>
 <li>如果您因某种原因不想继续维护该软件包，请使用 AUR Web 界面 <code>disown</code>（弃置）该软件包，和&#x2F;或在 AUR 邮件列表发布消息。如果一个 AUR 软件包的所有维护者都弃置了它，它将变成一个<a target="_blank" rel="noopener" href="https://aur.archlinux.org/packages?submit=Orphans">“孤儿 (orphaned)”</a>软件包。</li>
 <li>自动化对维护者来说是有用的工具，但它不能取代<a target="_blank" rel="noopener" href="https://lists.archlinux.org/archives/list/aur-general@lists.archlinux.org/message/AYISVT7SOB444HXHIF2CKA2TIHBESH2D/">人工干预</a>（例如项目可能会更改许可证、添加或删除依赖项，以及即使在“微小”版本发布中也有其他重大更改）。使用自动化 <code>PKGBUILD</code> 更新的风险由您自担，任何运行异常的账户及其软件包可能会在不经事先通知的情况下被删除。</li>
 </ul>
 <h2 id="请求"><a href="#请求" class="headerlink" title="请求"></a>请求</h2><p>可以通过点击右侧“软件包操作 (Package Actions)”下的“提交请求 (Submit Request)”链接来创建删除、合并和弃置请求。这会向当前软件包维护者发送通知邮件，并发送到 <a target="_blank" rel="noopener" href="https://lists.archlinux.org/mailman3/lists/aur-requests.lists.archlinux.org/">aur-requests 邮件列表</a> 进行讨论。<a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Package_Maintainers" title="Package Maintainers">软件包维护者 (Package Maintainers)</a> 随后会接受或拒绝该请求。</p>
-<h3 id="删除-Deletion"><a href="#删除-Deletion" class="headerlink" title="删除 (Deletion)"></a>删除 (Deletion)</h3><p>请求从 AUR 中_移除_一个 <code>pkgbase</code>。需要简短说明删除原因，并提供支持性细节（例如当软件包由另一个软件包提供时、如果您本身就是维护者、软件包已重命名且原所有者同意等）。</p>
+<h3 id="删除-Deletion"><a href="#删除-Deletion" class="headerlink" title="删除 (Deletion)"></a>删除 (Deletion)</h3><p>请求从 AUR 中_移除_一个 <code>pkgbase</code>。需要简短说明删除原因，并提供支持性细节（例如软件包由另一个软件包提供、您本身就是维护者，或是软件包已重命名且原所有者同意等）。</p>
 <p><strong>注</strong></p>
 <ul>
 <li>仅在软件包评论中解释为何要删除是不够的：一旦软件包维护者采取行动，获取此类信息的唯一地方就是 aur-requests 邮件列表。</li>

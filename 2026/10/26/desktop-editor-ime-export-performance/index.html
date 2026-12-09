@@ -299,7 +299,7 @@
 <li><strong>构建</strong>：所有构建与测试只走 CI，不在本地跑（本地 <code>cargo clean</code> 一次性删掉过 10.1 GiB）。</li>
 </ul>
 <p>基线定下来之后，每个坑都能归到某一条上，不容易跑偏。</p>
-<h2 id="二、输入法要打通三层"><a href="#二、输入法要打通三层" class="headerlink" title="二、输入法要打通三层"></a>二、输入法要打通三层</h2><p>中文输入在自绘 GUI 里失败，通常不是一层的问题，而是三层里任意一层没打通。我这次是<strong>四层</strong>都踩了一遍：</p>
+<h2 id="二、输入法要打通三层"><a href="#二、输入法要打通三层" class="headerlink" title="二、输入法要打通三层"></a>二、输入法要打通三层</h2><p>中文输入在自绘 GUI 里失败，通常是因为三层里任意一层没打通。我这次是<strong>四层</strong>都踩了一遍：</p>
 <p><strong>第一层：环境变量把 XIM 关了。</strong> 应用启动时 <code>XMODIFIERS=@im=none</code>，XIM 直接被禁用。按键能进窗口，但永远不进入输入法。</p>
 <p><strong>第二层：没告诉 winit 允许 IME。</strong> 自绘编辑器只上报了候选窗位置，却从没调用「允许 IME」的接口——结果 <code>shi</code> 被当成普通文本逐字插入。对照官方 <code>TextEdit</code> 实现补上允许调用即可。</p>
 <p><strong>第三层：输入法本身停在英文模式。</strong> fcitx5 的 <code>status=1</code> 表示英文模式，此时字母不会组合。用 <code>fcitx5-remote</code> 确认返回 2（拼音）再测。</p>
@@ -317,7 +317,7 @@
 <p><strong>行内公式撑破行高、块级公式压住上一行。</strong> <code>$$...$$</code> 被 Markdown 解析器包进了 Paragraph，于是按行内公式绘制、行高也没扩容。修法是行高按公式高度扩展，并把 <code>$$...$$</code> 改成独立居中块。</p>
 <p><strong>链接变成黑色。</strong> 链接色被父级颜色覆盖 → 链接色优先级要高于父级，并加下划线。</p>
 <p><strong>任务列表的勾选框缺字。</strong> 思源黑体里没有 <code>☑/☐</code>，换成它确实包含的 <code>√/□</code>。</p>
-<p>这几条连起来看，规律很清楚：<strong>导出不是「把 Markdown 画出来」，而是一次小型排版引擎的实现</strong>——字体覆盖、断行规则、盒模型状态、公式尺寸，缺一样就出一样的问题。</p>
+<p>这几条连起来看，规律很清楚：<strong>导出是一次小型排版引擎的实现</strong>——字体覆盖、断行规则、盒模型状态、公式尺寸，缺一样就出一样的问题。</p>
 <h2 id="四、每帧全文哈希：大文件为什么卡"><a href="#四、每帧全文哈希：大文件为什么卡" class="headerlink" title="四、每帧全文哈希：大文件为什么卡"></a>四、每帧全文哈希：大文件为什么卡</h2><p>大文件卡顿的根因不是渲染，是<strong>每个渲染路径都在每帧做全文工作</strong>：</p>
 <ul>
 <li>Raw 模式每帧调 <code>prepare_undo_snapshot_hashed()</code>，对全文做 blake3；</li>

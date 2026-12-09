@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="给一套已经上线的系统加「首次登录必须改密码」，功能本身很小——但它是个跨切面需求：登录、鉴权守卫、管理员操作、初始化数据，每一处都得知道这件事。 这类需求最容易做法是「在守卫里判断一下」，然后很快发现：登录响应没告诉前端要不要跳转、管理员重置完口令用户进不去、初始化脚本种下去的管理员第一步就被拦住。 这次的做法是先把开关的语义定死，再逐处接线。记一下过程，以及容器里踩的两个坑。">
+    <meta name="description" content="给一套已经上线的系统加「首次登录必须改密码」，功能本身很小，但它是个跨切面需求：登录、鉴权守卫、管理员操作、初始化数据，每一处都得知道这件事。 这类需求最容易做法是「在守卫里判断一下」，然后很快发现：登录响应没告诉前端要不要跳转、管理员重置完口令用户进不去、初始化脚本种下去的管理员第一步就被拦住。 这次的做法是先把开关的语义定死，再逐处接线。记一下过程，以及容器里踩的两个坑。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="给已有系统加「首登强制改密」：一个跨切面开关的设计">
 <meta property="og:url" content="https://wiki.wenyinos.com/2026/10/31/first-login-force-password-change/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="给一套已经上线的系统加「首次登录必须改密码」，功能本身很小——但它是个跨切面需求：登录、鉴权守卫、管理员操作、初始化数据，每一处都得知道这件事。 这类需求最容易做法是「在守卫里判断一下」，然后很快发现：登录响应没告诉前端要不要跳转、管理员重置完口令用户进不去、初始化脚本种下去的管理员第一步就被拦住。 这次的做法是先把开关的语义定死，再逐处接线。记一下过程，以及容器里踩的两个坑。">
+<meta property="og:description" content="给一套已经上线的系统加「首次登录必须改密码」，功能本身很小，但它是个跨切面需求：登录、鉴权守卫、管理员操作、初始化数据，每一处都得知道这件事。 这类需求最容易做法是「在守卫里判断一下」，然后很快发现：登录响应没告诉前端要不要跳转、管理员重置完口令用户进不去、初始化脚本种下去的管理员第一步就被拦住。 这次的做法是先把开关的语义定死，再逐处接线。记一下过程，以及容器里踩的两个坑。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-30T16:00:00.000Z">
 <meta property="article:modified_time" content="2026-10-30T16:00:00.000Z">
@@ -278,7 +278,7 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>给一套已经上线的系统加「首次登录必须改密码」，功能本身很小——但它是个<strong>跨切面需求</strong>：登录、鉴权守卫、管理员操作、初始化数据，每一处都得知道这件事。</p>
+    <div class="post-body" itemprop="articleBody"><p>给一套已经上线的系统加「首次登录必须改密码」，功能本身很小，但它是个<strong>跨切面需求</strong>：登录、鉴权守卫、管理员操作、初始化数据，每一处都得知道这件事。</p>
 <p>这类需求最容易做法是「在守卫里判断一下」，然后很快发现：登录响应没告诉前端要不要跳转、管理员重置完口令用户进不去、初始化脚本种下去的管理员第一步就被拦住。</p>
 <p>这次的做法是<strong>先把开关的语义定死，再逐处接线</strong>。记一下过程，以及容器里踩的两个坑。</p>
 <span id="more"></span>
@@ -304,7 +304,7 @@
 <td>显式开启</td>
 </tr>
 </tbody></table>
-<p>为什么要有”跟随”这一档：生产该强制，开发天天改密码没法干活。但<strong>不能把「开发环境」的判断散落到各处</strong>——统一由 <code>strictSecurity()</code> 提供，开关只负责”要不要覆盖它”。</p>
+<p>为什么要有”跟随”这一档：生产该强制，开发天天改密码没法干活。但<strong>不能把「开发环境」的判断散落到各处</strong>，统一由 <code>strictSecurity()</code> 提供，开关只负责”要不要覆盖它”。</p>
 <p>还有一条边界要划清：<strong>这个开关和密码强度策略是两件事</strong>。改密要求密码至少 12 位、至少三类字符，那是 <code>isStrongPassword()</code> 的事，与”要不要强制改密”相互独立。混在一起改，以后想单独调强度就得动两个地方。</p>
 <h2 id="二、一个开关要接进五处"><a href="#二、一个开关要接进五处" class="headerlink" title="二、一个开关要接进五处"></a>二、一个开关要接进五处</h2><p>实现只加了一个函数：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">forcePasswordChange(): boolean</span><br></pre></td></tr></table></figure>
@@ -320,7 +320,7 @@
 <p>漏掉任何一处的效果：</p>
 <ul>
 <li>漏 1、2 → 用户进不去但不知道要改密；</li>
-<li>漏 3 → 前端提示了，但绕过前端直接调 API 就没事——<strong>等于没强制</strong>；</li>
+<li>漏 3 → 前端提示了，但绕过前端直接调 API 就没事，<strong>等于没强制</strong>；</li>
 <li>漏 4 → 管理员重置口令变成”重置成明文已知密码”，安全目标落空；</li>
 <li>漏 5 → 初始账号成了唯一的例外。</li>
 </ul>
@@ -329,16 +329,16 @@
 <p>处理方式是收敛到一处约定，并且在容器编排里显式写默认值：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">FORCE_PASSWORD_CHANGE: $&#123;FORCE_PASSWORD_CHANGE:-false&#125;</span><br></pre></td></tr></table></figure>
 
-<p>测试容器默认关闭、生产按 <code>strictSecurity()</code> 走，<strong>不靠 NODE_ENV 去猜</strong>。因为容器编排里常常会硬写 <code>NODE_ENV=production</code>（为了让前端构建走生产模式），一旦如此，”生产环境就开”这条推断会在测试容器里意外生效——用户第一次登录就被拦，还以为是 bug。</p>
+<p>测试容器默认关闭、生产按 <code>strictSecurity()</code> 走，<strong>不靠 NODE_ENV 去猜</strong>。因为容器编排里常常会硬写 <code>NODE_ENV=production</code>（为了让前端构建走生产模式），一旦如此，”生产环境就开”这条推断会在测试容器里意外生效，用户第一次登录就被拦，还以为是 bug。</p>
 <h2 id="四、容器里的两个坑"><a href="#四、容器里的两个坑" class="headerlink" title="四、容器里的两个坑"></a>四、容器里的两个坑</h2><p><strong>坑一：运行镜像只拷产物，<code>ts-node</code> 执行的脚本找不到源码。</strong></p>
 <p>容器启动即崩，日志是 <code>TS2307: Cannot find module &#39;../src/common/password&#39;</code>，然后反复重启。</p>
-<p>根因：<code>prisma/seed.ts</code> 是<strong>由 <code>ts-node</code> 直接执行</strong>的（不是编译后的 JS），里面 <code>import</code> 了 <code>../src/...</code>。而运行阶段的镜像只 <code>COPY</code> 了 <code>node_modules</code>、<code>dist</code>、<code>prisma</code>、<code>package.json</code>——<strong>没有 <code>src</code></strong>。</p>
+<p>根因：<code>prisma/seed.ts</code> 是<strong>由 <code>ts-node</code> 直接执行</strong>的（不是编译后的 JS），里面 <code>import</code> 了 <code>../src/...</code>。而运行阶段的镜像只 <code>COPY</code> 了 <code>node_modules</code>、<code>dist</code>、<code>prisma</code>、<code>package.json</code>，<strong>没有 <code>src</code></strong>。</p>
 <p>两种修法：给运行镜像补 <code>COPY src</code> 和 <code>tsconfig.json</code>（这次的做法，3 行），或者把 seed 一起编译进 <code>dist</code>（更干净，但改动大）。前者的代价是镜像变大，值得在注释里写明。</p>
 <p><strong>坑二：<code>--ignore-scripts</code> 会跳过 Prisma Client 生成。</strong></p>
 <p>装依赖时为了跳过各种安装期脚本用了 <code>--ignore-scripts</code>，结果 <code>npm run build</code> 报 Prisma Client 未生成。手动 <code>prisma generate</code> 就恢复。</p>
 <p>这条不算坑本身，算是记账：<strong>跳过安装脚本之后，要记得补跑它跳过的生成步骤</strong>。</p>
 <h2 id="五、截图对不上源码时"><a href="#五、截图对不上源码时" class="headerlink" title="五、截图对不上源码时"></a>五、截图对不上源码时</h2><p>有个很典型的现象：登录页截图里有一组账号，但仓库源码里怎么搜都搜不到。</p>
-<p>一开始以为是自己在错误的分支，或者改了没保存。实际根因是——<strong>部署的是另一份源码</strong>。</p>
+<p>一开始以为是自己在错误的分支，或者改了没保存。实际根因是：<strong>部署的是另一份源码</strong>。</p>
 <p>处理方式是去查上游提交历史，发现那组账号本来就在上游某次提交里。<strong>在源码里搜不到的东西，先怀疑”你看到的不是这份代码”</strong>，而不是怀疑自己的搜索。</p>
 <p>这类判断有个通用信号：<strong>截图里的布局和仓库里的组件对不上</strong>。布局不一样，说明跑的不是同一份代码，别在源码里继续挖。</p>
 <h2 id="六、把验证边界写清楚"><a href="#六、把验证边界写清楚" class="headerlink" title="六、把验证边界写清楚"></a>六、把验证边界写清楚</h2><p>这次的验证覆盖：口令模块单测 15 项、后端全量单测 269 项、<code>npm run build</code> 通过、compose YAML 语法通过、重建容器后 seed 正常。</p>
@@ -348,15 +348,15 @@
 <li>前端没重建（<code>node_modules</code> 未装），只验证了后端；</li>
 <li>本机缺一个只在部署机才有的 <code>.deb</code>，无法本地构建镜像复跑，只能采用部署环境已实测通过的方案。</li>
 </ul>
-<p>把”验证到哪一步、没验证什么、为什么”写进提交说明，比写一句”已测试”有用得多——尤其当改动落在认证链路上时。</p>
+<p>把”验证到哪一步、没验证什么、为什么”写进提交说明，比写一句”已测试”有用得多，尤其当改动落在认证链路上时。</p>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>加一个跨切面的开关，值得记住四条：</p>
 <ol>
 <li><strong>开关要有”跟随环境”这一档</strong>，但环境判断只放在一个函数里，不要散落；</li>
-<li><strong>先把所有入口列全再动手</strong>——登录响应、守卫、管理员操作、初始化数据，缺一处功能就是半残；</li>
+<li><strong>先把所有入口列全再动手</strong>，登录响应、守卫、管理员操作、初始化数据，缺一处功能就是半残；</li>
 <li><strong>默认值显式写</strong>，别靠 <code>NODE_ENV</code> 推断（容器里那个值经常是给前端构建用的）；</li>
 <li><strong>验证边界要写清</strong>，特别是涉及认证的改动。</li>
 </ol>
-<p>最后一句：<strong>「强制」的落点必须在服务端守卫上</strong>。前端提示做得再好，绕过前端就失效——那不叫强制，叫提醒。</p>
+<p>最后一句：<strong>「强制」的落点必须在服务端守卫上</strong>。前端提示做得再好，绕过前端就失效，那不叫强制，叫提醒。</p>
 
     </div>
 
