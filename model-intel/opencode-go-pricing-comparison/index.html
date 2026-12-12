@@ -20,15 +20,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Go 内部价、请求数上限、峰谷时段与月等效价值测算。数据抓取日 2026-12-06。  ← 返回「模型情报」合集   数据抓取日期：2026-12-06。数据来源：OpenCode Go 清单 API GET https:&#x2F;&#x2F;opencode.ai&#x2F;inference&#x2F;go&#x2F;v1&#x2F;models（首选权威源，单次返回单价 &#x2F; 三档月额度 &#x2F; ZDR &#x2F; 峰谷倍率 &amp;">
+    <meta name="description" content="Go 内部价、请求数上限、峰谷时段与月等效价值测算。数据抓取日 2026-12-12。 ← 返回「模型情报」合集   数据抓取日期：2026-12-12。数据来源：OpenCode Go 清单 API GET https:&#x2F;&#x2F;opencode.ai&#x2F;inference&#x2F;go&#x2F;v1&#x2F;models（首选权威源，单次返回单价 &#x2F; 三档月额度 &#x2F; ZDR &#x2F; 峰谷倍率 &amp;#x">
 <meta property="og:type" content="website">
-<meta property="og:title" content="OpenCode Go 定价、请求数与性价比测算（2026-12-06）">
+<meta property="og:title" content="OpenCode Go 定价与性价比测算（2026-12-12 实测）">
 <meta property="og:url" content="https://wiki.wenyinos.com/model-intel/opencode-go-pricing-comparison/index.html">
 <meta property="og:site_name" content="玟茵开源社区知识库">
-<meta property="og:description" content="Go 内部价、请求数上限、峰谷时段与月等效价值测算。数据抓取日 2026-12-06。  ← 返回「模型情报」合集   数据抓取日期：2026-12-06。数据来源：OpenCode Go 清单 API GET https:&#x2F;&#x2F;opencode.ai&#x2F;inference&#x2F;go&#x2F;v1&#x2F;models（首选权威源，单次返回单价 &#x2F; 三档月额度 &#x2F; ZDR &#x2F; 峰谷倍率 &amp;">
+<meta property="og:description" content="Go 内部价、请求数上限、峰谷时段与月等效价值测算。数据抓取日 2026-12-12。 ← 返回「模型情报」合集   数据抓取日期：2026-12-12。数据来源：OpenCode Go 清单 API GET https:&#x2F;&#x2F;opencode.ai&#x2F;inference&#x2F;go&#x2F;v1&#x2F;models（首选权威源，单次返回单价 &#x2F; 三档月额度 &#x2F; ZDR &#x2F; 峰谷倍率 &amp;#x">
 <meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2026-12-05T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-05T16:00:00.000Z">
+<meta property="article:published_time" content="2026-12-11T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T16:00:00.000Z">
 <meta property="article:author" content="WenYin Open Source Community">
 <meta property="article:tag" content="Open Source">
 <meta property="article:tag" content="WenYin">
@@ -41,10 +41,10 @@
 <link rel="canonical" href="https://wiki.wenyinos.com/model-intel/opencode-go-pricing-comparison/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":false,"lang":"zh-CN","comments":true,"permalink":"https://wiki.wenyinos.com/model-intel/opencode-go-pricing-comparison/index.html","path":"model-intel/opencode-go-pricing-comparison/index.html","title":"OpenCode Go 定价、请求数与性价比测算（2026-12-06）"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":false,"lang":"zh-CN","comments":true,"permalink":"https://wiki.wenyinos.com/model-intel/opencode-go-pricing-comparison/index.html","path":"model-intel/opencode-go-pricing-comparison/index.html","title":"OpenCode Go 定价与性价比测算（2026-12-12 实测）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>OpenCode Go 定价、请求数与性价比测算（2026-12-06） | 玟茵开源社区知识库
+<title>OpenCode Go 定价与性价比测算（2026-12-12 实测） | 玟茵开源社区知识库
 </title>
   
 
@@ -163,7 +163,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%AE%98%E6%96%B9%E4%BD%BF%E7%94%A8%E9%99%90%E5%88%B6"><span class="nav-number">1.</span> <span class="nav-text">一、官方使用限制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%89%E6%A1%A3%E9%A2%9D%E5%BA%A6%E4%B8%8E%E5%80%8D%E7%8E%87%EF%BC%8829-%E6%AC%BE%E4%BB%98%E8%B4%B9%E6%96%87%E6%9C%AC%E6%A8%A1%E5%9E%8B%EF%BC%8C12-06-API-%E5%AE%9E%E6%B5%8B%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">二、三档额度与倍率（29 款付费文本模型，12-06 API 实测）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-Plus-%E5%80%8D%E7%8E%87%E5%88%86%E7%BB%84"><span class="nav-number">2.1.</span> <span class="nav-text">2.1 Plus 倍率分组</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-Teams-%E9%80%90%E6%A8%A1%E5%9E%8B%E9%A2%9D%E5%BA%A6%EF%BC%88%E6%81%92%E4%B8%BA-Go-5%EF%BC%89"><span class="nav-number">2.2.</span> <span class="nav-text">2.2 Teams 逐模型额度（恒为 Go + $5）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E9%80%90%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E6%95%B0%EF%BC%885h-Console-%E5%AE%9E%E6%B5%8B%EF%BC%8C%E5%91%A8-%E6%9C%88%E6%8C%89-20-50-100-%E6%8E%A8%E5%87%BA%EF%BC%89"><span class="nav-number">3.</span> <span class="nav-text">三、逐模型请求数（5h &#x3D; Console 实测，周 &#x2F; 月按 20% &#x2F; 50% &#x2F; 100% 推出）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81Go-%E5%86%85%E9%83%A8%E5%AE%9A%E4%BB%B7%EF%BC%88%E6%AF%8F%E7%99%BE%E4%B8%87-Token%EF%BC%8C%E4%B8%89%E6%A1%A3%E5%90%8C%E4%BB%B7%EF%BC%89"><span class="nav-number">4.</span> <span class="nav-text">四、Go 内部定价（每百万 Token，三档同价）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%80%A7%E4%BB%B7%E6%AF%94%E6%B5%8B%E7%AE%97%EF%BC%88%E6%9C%88%E7%AD%89%E6%95%88%E4%BB%B7%E5%80%BC-%C3%B7-10-%E6%9C%88%E8%B4%B9%EF%BC%89"><span class="nav-number">5.</span> <span class="nav-text">五、性价比测算（月等效价值 ÷ $10 月费）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#5-1-%E4%B8%89%E6%A1%A3%E5%8D%95%E4%BD%8D%E4%BB%B7%E5%80%BC%E5%AF%B9%E7%85%A7"><span class="nav-number">5.1.</span> <span class="nav-text">5.1 三档单位价值对照</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%8E%82%E5%95%86%E5%AE%98%E6%96%B9-API-%E5%AE%9A%E4%BB%B7%EF%BC%88%E6%AF%8F%E7%99%BE%E4%B8%87-Token%EF%BC%8C2026-12-06-%E5%AE%9E%E6%B5%8B%EF%BC%89"><span class="nav-number">6.</span> <span class="nav-text">六、厂商官方 API 定价（每百万 Token，2026-12-06 实测）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#6-1-Go-%E4%BE%A7%E5%B7%B2%E9%80%80%E5%87%BA-%E6%9B%B4%E5%90%8D"><span class="nav-number">6.1.</span> <span class="nav-text">6.1 Go 侧已退出 &#x2F; 更名</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81OpenRouter-%E6%B8%A0%E9%81%93%E4%BB%B7%EF%BC%882026-12-06-endpoints-%E5%AE%9E%E6%B5%8B%EF%BC%89"><span class="nav-number">7.</span> <span class="nav-text">七、OpenRouter 渠道价（2026-12-06 endpoints 实测）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E6%A8%A1%E5%9E%8B%E8%AF%84%E5%88%86%EF%BC%88Artificial-Analysis%EF%BC%8C08-18-%E5%BF%AB%E7%85%A7%EF%BC%89"><span class="nav-number">8.</span> <span class="nav-text">八、模型评分（Artificial Analysis，08-18 快照）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E7%8E%B0%E8%A1%8C%E7%BB%93%E8%AE%BA"><span class="nav-number">9.</span> <span class="nav-text">九、现行结论</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E3%80%81%E6%8E%A8%E8%8D%90%E9%85%8D%E7%BD%AE%EF%BC%88%E8%AF%84%E5%88%86-%E6%80%A7%E4%BB%B7%E6%AF%94-%E6%95%B0%E6%8D%AE%E6%9D%A1%E6%AC%BE%EF%BC%89"><span class="nav-number">10.</span> <span class="nav-text">十、推荐配置（评分 + 性价比 + 数据条款）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-1-Claude-Code%EF%BC%88%E5%9B%9B%E5%B1%82%EF%BC%89"><span class="nav-number">10.1.</span> <span class="nav-text">10.1 Claude Code（四层）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-2-oh-my-opencode-slim"><span class="nav-number">10.2.</span> <span class="nav-text">10.2 oh-my-opencode-slim</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-%E4%BD%BF%E7%94%A8%E5%8E%9F%E5%88%99%EF%BC%8870-15-10-5%EF%BC%89"><span class="nav-number">10.3.</span> <span class="nav-text">10.3 使用原则（70&#x2F;15&#x2F;10&#x2F;5）</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%AE%98%E6%96%B9%E4%BD%BF%E7%94%A8%E9%99%90%E5%88%B6"><span class="nav-number">1.</span> <span class="nav-text">一、官方使用限制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%89%E6%A1%A3%E9%A2%9D%E5%BA%A6%E4%B8%8E%E5%80%8D%E7%8E%87%EF%BC%8827-%E6%AC%BE%E4%BB%98%E8%B4%B9%E6%96%87%E6%9C%AC%E6%A8%A1%E5%9E%8B%EF%BC%8C12-12-API-%E5%AE%9E%E6%B5%8B%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">二、三档额度与倍率（27 款付费文本模型，12-12 API 实测）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-Plus-%E5%80%8D%E7%8E%87%E5%88%86%E7%BB%84"><span class="nav-number">2.1.</span> <span class="nav-text">2.1 Plus 倍率分组</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-Teams-%E9%80%90%E6%A8%A1%E5%9E%8B%E9%A2%9D%E5%BA%A6%EF%BC%88%E6%81%92%E4%B8%BA-Go-5%EF%BC%89"><span class="nav-number">2.2.</span> <span class="nav-text">2.2 Teams 逐模型额度（恒为 Go + $5）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E9%80%90%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E6%95%B0%EF%BC%885h-Console-%E5%AE%9E%E6%B5%8B%EF%BC%8C%E5%91%A8-%E6%9C%88%E6%8C%89-20-50-100-%E6%8E%A8%E5%87%BA%EF%BC%89"><span class="nav-number">3.</span> <span class="nav-text">三、逐模型请求数（5h &#x3D; Console 实测，周 &#x2F; 月按 20% &#x2F; 50% &#x2F; 100% 推出）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81Go-%E5%86%85%E9%83%A8%E5%AE%9A%E4%BB%B7%EF%BC%88%E6%AF%8F%E7%99%BE%E4%B8%87-Token%EF%BC%8C%E4%B8%89%E6%A1%A3%E5%90%8C%E4%BB%B7%EF%BC%89"><span class="nav-number">4.</span> <span class="nav-text">四、Go 内部定价（每百万 Token，三档同价）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%80%A7%E4%BB%B7%E6%AF%94%E6%B5%8B%E7%AE%97%EF%BC%88%E6%9C%88%E7%AD%89%E6%95%88%E4%BB%B7%E5%80%BC-%C3%B7-10-%E6%9C%88%E8%B4%B9%EF%BC%89"><span class="nav-number">5.</span> <span class="nav-text">五、性价比测算（月等效价值 ÷ $10 月费）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#5-1-%E4%B8%89%E6%A1%A3%E5%8D%95%E4%BD%8D%E4%BB%B7%E5%80%BC%E5%AF%B9%E7%85%A7"><span class="nav-number">5.1.</span> <span class="nav-text">5.1 三档单位价值对照</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%8E%82%E5%95%86%E5%AE%98%E6%96%B9-API-%E5%AE%9A%E4%BB%B7%EF%BC%88%E6%AF%8F%E7%99%BE%E4%B8%87-Token%EF%BC%8C2026-12-12-%E5%AE%9E%E6%B5%8B%EF%BC%89"><span class="nav-number">6.</span> <span class="nav-text">六、厂商官方 API 定价（每百万 Token，2026-12-12 实测）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#6-1-Go-%E4%BE%A7%E5%B7%B2%E9%80%80%E5%87%BA-%E6%9B%B4%E5%90%8D"><span class="nav-number">6.1.</span> <span class="nav-text">6.1 Go 侧已退出 &#x2F; 更名</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81OpenRouter-%E6%B8%A0%E9%81%93%E4%BB%B7%EF%BC%882026-12-12-endpoints-%E5%AE%9E%E6%B5%8B%EF%BC%89"><span class="nav-number">7.</span> <span class="nav-text">七、OpenRouter 渠道价（2026-12-12 endpoints 实测）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E6%A8%A1%E5%9E%8B%E8%AF%84%E5%88%86%EF%BC%88Artificial-Analysis%EF%BC%8C08-18-%E5%BF%AB%E7%85%A7%EF%BC%89"><span class="nav-number">8.</span> <span class="nav-text">八、模型评分（Artificial Analysis，08-18 快照）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E7%8E%B0%E8%A1%8C%E7%BB%93%E8%AE%BA"><span class="nav-number">9.</span> <span class="nav-text">九、现行结论</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%81%E3%80%81%E6%8E%A8%E8%8D%90%E9%85%8D%E7%BD%AE%EF%BC%88%E8%AF%84%E5%88%86-%E6%80%A7%E4%BB%B7%E6%AF%94-%E6%95%B0%E6%8D%AE%E6%9D%A1%E6%AC%BE%EF%BC%89"><span class="nav-number">10.</span> <span class="nav-text">十、推荐配置（评分 + 性价比 + 数据条款）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#10-1-Claude-Code%EF%BC%88%E5%9B%9B%E5%B1%82%EF%BC%89"><span class="nav-number">10.1.</span> <span class="nav-text">10.1 Claude Code（四层）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-2-oh-my-opencode-slim"><span class="nav-number">10.2.</span> <span class="nav-text">10.2 oh-my-opencode-slim</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-%E4%BD%BF%E7%94%A8%E5%8E%9F%E5%88%99%EF%BC%8870-15-10-5%EF%BC%89"><span class="nav-number">10.3.</span> <span class="nav-text">10.3 使用原则（70&#x2F;15&#x2F;10&#x2F;5）</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -218,7 +218,7 @@
     
     <div class="post-block" lang="zh-CN"><header class="post-header">
 
-<h1 class="post-title" itemprop="name headline">OpenCode Go 定价、请求数与性价比测算（2026-12-06）
+<h1 class="post-title" itemprop="name headline">OpenCode Go 定价与性价比测算（2026-12-12 实测）
 </h1>
 
 <div class="post-meta-container">
@@ -234,13 +234,11 @@
       
       
       <div class="post-body">
-          <blockquote>
-<p>Go 内部价、请求数上限、峰谷时段与月等效价值测算。数据抓取日 <strong>2026-12-06</strong>。</p>
-</blockquote>
+          <p>Go 内部价、请求数上限、峰谷时段与月等效价值测算。数据抓取日 <strong>2026-12-12</strong>。</p>
 <p><a href="/model-intel/">← 返回「模型情报」合集</a></p>
 <hr>
 <blockquote>
-<p><strong>数据抓取日期：2026-12-06</strong>。数据来源：<strong>OpenCode Go 清单 API <code>GET https://opencode.ai/inference/go/v1/models</code></strong>（<strong>首选权威源</strong>，单次返回单价 &#x2F; 三档月额度 &#x2F; ZDR &#x2F; 峰谷倍率 &#x2F; 上下文，<strong>无需登录</strong>）、<strong>Console Go 页 <code>opencode.ai/console/go</code></strong>（<strong>公开页，HTTP 200</strong>）、官方文档 opencode.ai&#x2F;docs&#x2F;go、<strong>OpenCode Zen 清单 API（110 款）</strong>、<strong>CommandCode Provider API（112 端点）&#x2F; CLI 1.94.0 目录（107 款，分叉 6 款）</strong>、<strong>OpenRouter 模型与 endpoints API（目录 464 款）</strong>、各厂商官方 API 定价页（DeepSeek &#x2F; 智谱 &#x2F; Kimi &#x2F; 小米 &#x2F; MiniMax 2026-12-06 实测）。<br><strong>折算汇率：1 美元 ≈ 6.7050 元人民币</strong>（中国外汇交易中心 <strong>2026-12-04 09:15</strong> 中间价；12-06 为非交易日，取最近交易日。第三方 6.6859 &#x2F; 6.6706）。<br><strong>现行口径</strong>：<strong>三档订阅</strong>——<strong>Go $10&#x2F;月</strong>、<strong>Go Plus $40&#x2F;月</strong>（Higher usage limits）、<strong>Go Teams $20&#x2F;成员&#x2F;月</strong>（逐模型额度 &#x3D; Go + $5）。<strong>三档 Token 单价完全相同</strong>，仅月度额度上限不同。<br>🔑 <strong>额度语义</strong>：<strong>所有付费模型共用一个额度池</strong>——官方原文 “share one allowance” &#x2F; “Switching models draws from the same allowance”；Console 现表述「All Go models draw on the same limits」。逐模型 Monthly limit 是**”若把全部额度只花在这一个模型上”的分母**，<strong>不可相加</strong>。<br><strong>目录口径</strong>：清单 API <strong>38 个 ID</strong> &#x3D; <strong>32 款文本（29 付费 + 3 免费）+ 3 款 decision + 3 款 embedding</strong>；Console Limits 显示 <strong>32 行文本</strong>，<strong>无残留</strong>。<br><strong>Plus 倍率</strong>：<strong>文本模型 2x &#x2F; 3x &#x2F; 4x 三档，上限即 4x</strong>；<strong>Teams 恒为 Go + $5</strong>。<strong>decision &#x2F; embedding 例外</strong>：Go $10 &#x2F; Plus $40 &#x2F; Teams $15。</p>
+<p><strong>数据抓取日期：2026-12-12</strong>。数据来源：<strong>OpenCode Go 清单 API <code>GET https://opencode.ai/inference/go/v1/models</code></strong>（<strong>首选权威源</strong>，单次返回单价 &#x2F; 三档月额度 &#x2F; ZDR &#x2F; 峰谷倍率 &#x2F; 上下文，<strong>无需登录</strong>）、<strong>Console Go 页 <code>opencode.ai/console/go</code></strong>（<strong>公开页，HTTP 200</strong>）、官方文档 opencode.ai&#x2F;docs&#x2F;go、<strong>OpenCode Zen 清单 API（118 款）</strong>、<strong>CommandCode Provider API（116 端点）&#x2F; CLI 1.96.0 目录（112 款，分叉 6 款）</strong>、<strong>OpenRouter 模型与 endpoints API（目录 466 款）</strong>、各厂商官方 API 定价页（DeepSeek &#x2F; 智谱 &#x2F; Kimi &#x2F; 小米 &#x2F; MiniMax 2026-12-12 实测）。<br><strong>折算汇率：1 美元 ≈ 6.7088 元人民币</strong>（中国外汇交易中心 <strong>2026-12-11</strong> 中间价；12-12 为非交易日，取最近交易日。第三方 6.6859 &#x2F; 6.6706）。<br><strong>现行口径</strong>：<strong>三档订阅</strong>——<strong>Go $10&#x2F;月</strong>、<strong>Go Plus $40&#x2F;月</strong>（Higher usage limits）、<strong>Go Teams $20&#x2F;成员&#x2F;月</strong>（逐模型额度 &#x3D; Go + $5）。<strong>三档 Token 单价完全相同</strong>，仅月度额度上限不同。<br>🔑 <strong>额度语义</strong>：<strong>所有付费模型共用一个额度池</strong>——官方原文 “share one allowance” &#x2F; “Switching models draws from the same allowance”；Console 现表述「All Go models draw on the same limits」。逐模型 Monthly limit 是**”若把全部额度只花在这一个模型上”的分母**，<strong>不可相加</strong>。<br><strong>目录口径</strong>：清单 API <strong>37 个 ID</strong> &#x3D; <strong>31 款文本（27 付费 + 4 免费）+ 3 款 decision + 3 款 embedding</strong>；Console Limits 显示 <strong>30 行文本</strong>，<strong>缺 <code>muse-ember-1.1-free</code> 一行</strong>（新上架滞后），其余逐款一致。<br><strong>Plus 倍率</strong>：<strong>文本模型 2x &#x2F; 3x &#x2F; 4x 三档，上限即 4x</strong>；<strong>Teams 恒为 Go + $5</strong>。<strong>decision &#x2F; embedding 例外</strong>：Go $10 &#x2F; Plus $40 &#x2F; Teams $15。</p>
 </blockquote>
 <hr>
 <h2 id="一、官方使用限制"><a href="#一、官方使用限制" class="headerlink" title="一、官方使用限制"></a>一、官方使用限制</h2><p><strong>额度定义</strong>：官方原文 “Usage limits are defined as monthly dollar amounts”，”5-hour — <strong>20%</strong> of the monthly limit; weekly — <strong>50%</strong>; and monthly — <strong>100%</strong>“。<strong>Token pricing is the same for Go and Go Plus.</strong></p>
@@ -266,7 +264,7 @@
 <td>$3</td>
 <td>$7.50</td>
 <td>$15</td>
-<td>13</td>
+<td>12</td>
 </tr>
 <tr>
 <td><strong>$20</strong></td>
@@ -280,7 +278,7 @@
 <td>$6</td>
 <td>$15</td>
 <td>$30</td>
-<td>2</td>
+<td>1</td>
 </tr>
 <tr>
 <td><strong>$60</strong></td>
@@ -306,10 +304,11 @@
 </tbody></table>
 <ul>
 <li>🔑 <strong>额度是”月度美元上限 + 比例窗口”</strong>：窗口额度随档位自动按比例生成。<strong>三档共用同一套比例</strong>。</li>
-<li><strong>现行 7 档分布</strong>：<strong>$10（6 款）</strong>、<strong>$15（13 款）</strong>、<strong>$20（1 款）</strong>、<strong>$30（2 款）</strong>、<strong>$60（10 款）</strong>、<strong>$100（2 款，<code>deepseek-v4.1-flash</code> + <code>hy4-flash</code>）</strong>、<strong>$200（1 款）</strong>。</li>
+<li><strong>现行 7 档分布</strong>：<strong>$10（6 款）</strong>、<strong>$15（12 款）</strong>、<strong>$20（1 款）</strong>、<strong>$30（1 款）</strong>、<strong>$60（10 款）</strong>、<strong>$100（2 款，<code>deepseek-v4.1-flash</code> + <code>hy4-flash</code>）</strong>、<strong>$200（1 款）</strong>。</li>
 <li>⚠️ <strong><code>gemini-4-argon</code> 现为 $15 档</strong>：单价 $4&#x2F;$20&#x2F;$0.20，5h 请求 142 次，性价比 1.5x。</li>
 <li>⚠️ <strong><code>hy4-flash</code> 转付费即 $100 档</strong>：$0.07&#x2F;$0.281&#x2F;$0.003，5h 60,700 次，Go 内请求量最高。</li>
-<li>⚠️ <strong><code>step-5-preview</code> 已更名 <code>step-5</code></strong>，价格与额度不变。</li>
+<li>⚠️ <strong><code>step-5</code> 额度上调</strong>：$15 档 → <strong>$60 档</strong>（Plus $180，3x），5h 请求 426 → <strong>1,700 次</strong>；单价仍 $1&#x2F;$2.7&#x2F;$0.1。</li>
+<li>⚠️ <strong><code>hy3</code> 与 <code>hy4-preview</code> 已从 Go 移除</strong>（12-12 API 实测）；<strong>新增 <code>muse-ember-1.1-free</code></strong>（12-09，1M &#x2F; 270K、限地区）。</li>
 <li><strong>decision &#x2F; embedding 的 $10 档没有折扣</strong>：官方原文 “come at list price, with no Go discount: their monthly limit matches what you pay, $10 on Go and $40 on Go Plus. On Go Teams it’s $15”。</li>
 <li><strong>为什么部分模型额度低</strong>：多数模型靠<strong>批量折扣 + 预留 GPU 容量</strong>换取高月额度；新模型或公开价本身已打折的模型无折扣空间。</li>
 <li><strong>客户端要求</strong>：① 典型 coding agent 流量；② 自带 user agent；③ 稳定 <code>x-opencode-session</code>；<strong>decision &#x2F; embedding 无需该头</strong>。</li>
@@ -320,7 +319,7 @@
 <li><strong>端点</strong>：<code>https://opencode.ai/inference/go/{openai,anthropic,google,systemone}/v1*</code>；旧 <code>zen/go/v1/*</code> 仍 200。</li>
 </ul>
 <hr>
-<h2 id="二、三档额度与倍率（29-款付费文本模型，12-06-API-实测）"><a href="#二、三档额度与倍率（29-款付费文本模型，12-06-API-实测）" class="headerlink" title="二、三档额度与倍率（29 款付费文本模型，12-06 API 实测）"></a>二、三档额度与倍率（29 款付费文本模型，12-06 API 实测）</h2><table>
+<h2 id="二、三档额度与倍率（27-款付费文本模型，12-12-API-实测）"><a href="#二、三档额度与倍率（27-款付费文本模型，12-12-API-实测）" class="headerlink" title="二、三档额度与倍率（27 款付费文本模型，12-12 API 实测）"></a>二、三档额度与倍率（27 款付费文本模型，12-12 API 实测）</h2><table>
 <thead>
 <tr>
 <th>档位</th>
@@ -364,17 +363,17 @@
 </thead>
 <tbody><tr>
 <td><strong>4x</strong></td>
-<td align="center"><strong>18</strong></td>
+<td align="center"><strong>15</strong></td>
 <td><strong>1.00x（持平）</strong></td>
 <td><strong>⚪ 单位成本等同 Go</strong></td>
-<td><code>deepseek-v4-pro</code>、<code>glm-5.4</code>、<code>grok-4.7</code>、<code>gpt-5.6-luna</code>、<code>gpt-6-luna</code>、<code>claude-haiku-5-5</code>、<code>kimi-k3</code>、<code>mimo-v2.6-pro</code>、<code>minimax-m4</code>、<code>step-5</code>、<code>qwen3.8-max</code>、<code>qwen4-max</code>、<code>gemini-4-argon</code>（$15→$60）、<code>minimax-m3.1-flash</code>（$20→$80）、<code>hy4-preview</code>（$30→$120）、<code>hy3</code>、<code>hy4</code>、<code>longcat-2.5</code>（$60→$240）</td>
+<td><code>deepseek-v4-pro</code>、<code>glm-5.4</code>、<code>grok-4.7</code>、<code>gpt-5.6-luna</code>、<code>gpt-6-luna</code>、<code>claude-haiku-5-5</code>、<code>kimi-k3</code>、<code>mimo-v2.6-pro</code>、<code>minimax-m4</code>、<code>qwen3.8-max</code>、<code>qwen4-max</code>、<code>gemini-4-argon</code>（$15→$60）、<code>minimax-m3.1-flash</code>（$20→$80）、<code>hy4</code>、<code>longcat-2.5</code>（$60→$240）</td>
 </tr>
 <tr>
 <td><strong>3x</strong></td>
-<td align="center"><strong>4</strong></td>
+<td align="center"><strong>5</strong></td>
 <td><strong>1.33x（贵 33%）</strong></td>
 <td><strong>⚠️ 单位成本上升</strong></td>
-<td><code>glm-5.3-flash</code>、<code>minimax-m3</code>、<code>qwen3.7-plus</code>（$60→$180）、<code>qwen3.8-flash</code>（$30→$90）</td>
+<td><code>glm-5.3-flash</code>、<code>minimax-m3</code>、<code>qwen3.7-plus</code>、<code>step-5</code>（$60→$180）、<code>qwen3.8-flash</code>（$30→$90）</td>
 </tr>
 <tr>
 <td><strong>2x</strong></td>
@@ -385,10 +384,10 @@
 </tr>
 <tr>
 <td>免费</td>
-<td align="center">3</td>
+<td align="center">4</td>
 <td>—</td>
 <td>三档 Unlimited</td>
-<td><code>beam-contributor</code>、<code>iceman-contributor-free</code>、<code>subq-savant-1.4-free</code></td>
+<td><code>beam-contributor</code>、<code>iceman-contributor-free</code>、<code>subq-savant-1.4-free</code>、<code>muse-ember-1.1-free</code></td>
 </tr>
 <tr>
 <td><strong>$10 档</strong></td>
@@ -425,7 +424,7 @@
 <td><strong>$20</strong></td>
 <td>1.33x</td>
 <td><strong>0.67x</strong></td>
-<td>13</td>
+<td>12</td>
 <td>旗舰档全员</td>
 </tr>
 <tr>
@@ -441,8 +440,8 @@
 <td><strong>$35</strong></td>
 <td>1.17x</td>
 <td><strong>0.58x</strong></td>
-<td>2</td>
-<td><code>hy4-preview</code>、<code>qwen3.8-flash</code></td>
+<td>1</td>
+<td><code>qwen3.8-flash</code></td>
 </tr>
 <tr>
 <td><strong>$60</strong></td>
@@ -567,15 +566,6 @@
 <td align="right">1,000,000</td>
 </tr>
 <tr>
-<td><code>hy3</code></td>
-<td align="right">4,300</td>
-<td align="right">10,750</td>
-<td align="right">21,500</td>
-<td align="right">17,200</td>
-<td>$60 &#x2F; $240</td>
-<td align="right">256,000</td>
-</tr>
-<tr>
 <td><code>gpt-6-luna</code></td>
 <td align="right">4,230</td>
 <td align="right">10,575</td>
@@ -648,13 +638,13 @@
 <td align="right">1,050,000</td>
 </tr>
 <tr>
-<td><code>hy4-preview</code></td>
-<td align="right">1,350</td>
-<td align="right">3,375</td>
-<td align="right">6,750</td>
-<td align="right">5,410</td>
-<td>$30 &#x2F; $120</td>
-<td align="right">1,048,576</td>
+<td><code>step-5</code></td>
+<td align="right"><strong>1,700</strong></td>
+<td align="right">4,250</td>
+<td align="right">8,500</td>
+<td align="right">5,110</td>
+<td><strong>$60 &#x2F; $180</strong></td>
+<td align="right">1,000,000</td>
 </tr>
 <tr>
 <td><code>deepseek-v4-pro</code></td>
@@ -689,15 +679,6 @@
 <td align="right">1,158</td>
 <td align="right">2,315</td>
 <td align="right">1,850</td>
-<td>$15 &#x2F; $60</td>
-<td align="right">1,000,000</td>
-</tr>
-<tr>
-<td><code>step-5</code></td>
-<td align="right">426</td>
-<td align="right">1,065</td>
-<td align="right">2,130</td>
-<td align="right">1,700</td>
 <td>$15 &#x2F; $60</td>
 <td align="right">1,000,000</td>
 </tr>
@@ -747,7 +728,7 @@
 <td align="right">1,048,576</td>
 </tr>
 <tr>
-<td><code>beam-contributor</code> &#x2F; <code>iceman-contributor-free</code> &#x2F; <code>subq-savant-1.4-free</code></td>
+<td><code>beam-contributor</code> &#x2F; <code>iceman-contributor-free</code> &#x2F; <code>subq-savant-1.4-free</code> &#x2F; <code>muse-ember-1.1-free</code></td>
 <td align="right"><strong>∞</strong></td>
 <td align="right">∞</td>
 <td align="right">∞</td>
@@ -759,7 +740,7 @@
 <ul>
 <li><strong>请求量天花板</strong>：<strong><code>hy4-flash</code> 303,500 次&#x2F;月</strong> &gt; <code>muse-spark</code> 226,500 &gt; <code>deepseek-v4.1-flash</code> 216,500 &gt; <code>mimo-v2.6-flash</code> 150,500；地板是 <strong><code>kimi-k3</code> 490 次&#x2F;月</strong>。</li>
 <li>🔑 <strong>请求数只是 <code>月额度 ÷ 单次典型成本</code> 的结果</strong>，与”便宜”无因果关系。</li>
-<li><strong>上下文最短</strong>：<code>iceman-contributor-free</code> 262,144、<code>hy3</code> 256,000；<code>grok-4.7</code> 500,000；<code>gpt-*</code> 1,050,000。</li>
+<li><strong>上下文最短</strong>：<code>iceman-contributor-free</code> 262,144；<code>grok-4.7</code> 500,000；<code>gpt-*</code> 1,050,000；<code>muse-ember-1.1-free</code> 1,048,576。</li>
 </ul>
 <hr>
 <h2 id="四、Go-内部定价（每百万-Token，三档同价）"><a href="#四、Go-内部定价（每百万-Token，三档同价）" class="headerlink" title="四、Go 内部定价（每百万 Token，三档同价）"></a>四、Go 内部定价（每百万 Token，三档同价）</h2><table>
@@ -800,6 +781,15 @@
 <td align="right">—</td>
 <td align="right"><strong>∞</strong></td>
 <td>4.19M；不训练、Not ZDR</td>
+</tr>
+<tr>
+<td><code>muse-ember-1.1-free</code></td>
+<td align="right">Free</td>
+<td align="right">Free</td>
+<td align="right">Free</td>
+<td align="right">—</td>
+<td align="right"><strong>∞</strong></td>
+<td>1M &#x2F; 270K；不训练、Not ZDR、限地区</td>
 </tr>
 <tr>
 <td><code>gpt-6-luna</code></td>
@@ -870,8 +860,8 @@
 <td align="right">$2.70</td>
 <td align="right">$0.10</td>
 <td align="right">—</td>
-<td align="right">$15</td>
-<td>65,536 输出</td>
+<td align="right"><strong>$60</strong></td>
+<td>65,536 输出；1,700 次&#x2F;5h</td>
 </tr>
 <tr>
 <td><code>qwen3.8-max</code></td>
@@ -937,15 +927,6 @@
 <td>524,288 输出</td>
 </tr>
 <tr>
-<td><code>hy4-preview</code></td>
-<td align="right">$0.834</td>
-<td align="right">$2.501</td>
-<td align="right">$0.042</td>
-<td align="right">—</td>
-<td align="right">$30</td>
-<td>1M</td>
-</tr>
-<tr>
 <td><code>qwen3.8-flash</code></td>
 <td align="right">$0.15</td>
 <td align="right">$0.47</td>
@@ -1007,15 +988,6 @@
 <td align="right">$0.50</td>
 <td align="right">$60</td>
 <td>&gt;256K 分档</td>
-</tr>
-<tr>
-<td><code>hy3</code></td>
-<td align="right">$0.14</td>
-<td align="right">$0.58</td>
-<td align="right">$0.035</td>
-<td align="right">—</td>
-<td align="right">$60</td>
-<td>256K</td>
 </tr>
 <tr>
 <td><code>muse-spark-1.3-contributor</code></td>
@@ -1205,14 +1177,6 @@
 <td>计算（500 &#x2F; 57,000 &#x2F; 190）</td>
 </tr>
 <tr>
-<td><code>hy3</code></td>
-<td align="right">$60</td>
-<td align="right">21,500</td>
-<td align="right">$0.002791</td>
-<td align="right"><strong>6.0x</strong></td>
-<td>计算（830 &#x2F; 71,500 &#x2F; 295）</td>
-</tr>
-<tr>
 <td><code>minimax-m3</code></td>
 <td align="right">$60</td>
 <td align="right">16,050</td>
@@ -1243,14 +1207,6 @@
 <td align="right">$0.001111</td>
 <td align="right"><strong>3.0x</strong></td>
 <td>计算（600 &#x2F; 58,000 &#x2F; 200）</td>
-</tr>
-<tr>
-<td><code>hy4-preview</code></td>
-<td align="right">$30</td>
-<td align="right">6,750</td>
-<td align="right">$0.004444</td>
-<td align="right"><strong>3.0x</strong></td>
-<td>计算（830 &#x2F; 71,500 &#x2F; 295）</td>
 </tr>
 <tr>
 <td><code>minimax-m3.1-flash</code></td>
@@ -1318,10 +1274,10 @@
 </tr>
 <tr>
 <td><code>step-5</code></td>
-<td align="right">$15</td>
-<td align="right">2,130</td>
-<td align="right">$0.007042</td>
-<td align="right"><strong>1.5x</strong></td>
+<td align="right"><strong>$60</strong></td>
+<td align="right">8,500</td>
+<td align="right">$0.007059</td>
+<td align="right"><strong>6.0x</strong></td>
 <td>反推</td>
 </tr>
 <tr>
@@ -1373,7 +1329,7 @@
 <td>按量等价</td>
 </tr>
 <tr>
-<td>3 款免费</td>
+<td>4 款免费</td>
 <td align="right"><strong>∞</strong></td>
 <td align="right">∞</td>
 <td align="right">Free</td>
@@ -1400,7 +1356,7 @@
 <td>1.5x（$15 → <strong>0.75x</strong>）</td>
 </tr>
 <tr>
-<td><strong>$15 档（13 款）</strong></td>
+<td><strong>$15 档（12 款）</strong></td>
 <td>1.5x</td>
 <td>1.5x（4x → <strong>1.00x</strong>）</td>
 <td>2.0x（0.67x）</td>
@@ -1412,9 +1368,9 @@
 <td>2.5x（0.63x）</td>
 </tr>
 <tr>
-<td><strong>$30 档（2 款）</strong></td>
+<td><strong>$30 档（1 款）</strong></td>
 <td>3.0x</td>
-<td>3.0x（4x）&#x2F; 2.25x（3x）</td>
+<td>3.0x（4x → 1.00x）</td>
 <td>3.5x（0.58x）</td>
 </tr>
 <tr>
@@ -1438,13 +1394,13 @@
 </tbody></table>
 <p><strong>关键结论</strong>：</p>
 <ol>
-<li><strong>Plus 不是”更便宜”，而是”能跑更久”</strong>——4x 18 款持平、3x 4 款贵 33%、2x 7 款贵 100%。</li>
+<li><strong>Plus 不是”更便宜”，而是”能跑更久”</strong>——4x 15 款持平、3x 5 款贵 33%、2x 7 款贵 100%。</li>
 <li><strong>🔴 <code>glm-5.3</code> &#x2F; <code>deepseek-v4.1-flash</code> &#x2F; <code>hy4-flash</code> &#x2F; <code>kimi-k3.1-pro</code> 均在 2x 档</strong>：升 Plus 单位成本翻倍，<strong>主力为它们时留在 Go</strong>。</li>
-<li><strong>🟢 4x 档 18 款是唯一”不亏”的升级路径</strong>。</li>
+<li><strong>🟢 4x 档 15 款是唯一”不亏”的升级路径</strong>。</li>
 <li><strong>P0 决策规则</strong>：2x 档留 Go；4x 档且需更大额度升 Plus；3x 档仅为额度付费；多成员选 Teams。</li>
 </ol>
 <hr>
-<h2 id="六、厂商官方-API-定价（每百万-Token，2026-12-06-实测）"><a href="#六、厂商官方-API-定价（每百万-Token，2026-12-06-实测）" class="headerlink" title="六、厂商官方 API 定价（每百万 Token，2026-12-06 实测）"></a>六、厂商官方 API 定价（每百万 Token，2026-12-06 实测）</h2><table>
+<h2 id="六、厂商官方-API-定价（每百万-Token，2026-12-12-实测）"><a href="#六、厂商官方-API-定价（每百万-Token，2026-12-12-实测）" class="headerlink" title="六、厂商官方 API 定价（每百万 Token，2026-12-12 实测）"></a>六、厂商官方 API 定价（每百万 Token，2026-12-12 实测）</h2><table>
 <thead>
 <tr>
 <th>模型</th>
@@ -1641,11 +1597,21 @@
 <tr>
 <td><code>step-5-preview</code></td>
 <td><strong>更名</strong></td>
-<td><code>step-5</code></td>
+<td><code>step-5</code>（现 $60 档）</td>
+</tr>
+<tr>
+<td><code>hy3</code></td>
+<td><strong>已从 Go 移除</strong>（GOAT 仍保留）</td>
+<td><code>hy4</code> &#x2F; <code>hy4-flash</code></td>
+</tr>
+<tr>
+<td><code>hy4-preview</code></td>
+<td><strong>已从 Go 移除</strong>（GOAT 仍保留）</td>
+<td><code>hy4</code> &#x2F; <code>hy4-flash</code></td>
 </tr>
 </tbody></table>
 <hr>
-<h2 id="七、OpenRouter-渠道价（2026-12-06-endpoints-实测）"><a href="#七、OpenRouter-渠道价（2026-12-06-endpoints-实测）" class="headerlink" title="七、OpenRouter 渠道价（2026-12-06 endpoints 实测）"></a>七、OpenRouter 渠道价（2026-12-06 endpoints 实测）</h2><blockquote>
+<h2 id="七、OpenRouter-渠道价（2026-12-12-endpoints-实测）"><a href="#七、OpenRouter-渠道价（2026-12-12-endpoints-实测）" class="headerlink" title="七、OpenRouter 渠道价（2026-12-12 endpoints 实测）"></a>七、OpenRouter 渠道价（2026-12-12 endpoints 实测）</h2><blockquote>
 <p>每百万 token 美元价；<code>disc</code> &#x3D; <code>pricing.discount</code>（已是折后实付价，原价 &#x3D; 折后 ÷ (1 − disc)）。<strong>渠道数与最低位逐日变化，不可跨日沿用。</strong></p>
 </blockquote>
 <table>
@@ -1660,52 +1626,52 @@
 </thead>
 <tbody><tr>
 <td align="left">deepseek&#x2F;deepseek-v4.1-flash</td>
-<td align="center"><strong>32</strong></td>
-<td align="left"><strong>$0.0501</strong>（Baidu，disc 0.833）</td>
-<td align="left"><strong>$0.2004</strong>（Baidu）</td>
-<td align="left"><strong>$0.001002</strong>（Baidu）</td>
+<td align="center"><strong>36</strong></td>
+<td align="left"><strong>$0.02</strong>（Relace turbo）</td>
+<td align="left"><strong>$0.20</strong>（Relace fp4）</td>
+<td align="left"><strong>$0.002</strong>（CoreWeave）</td>
 </tr>
 <tr>
 <td align="left">deepseek&#x2F;deepseek-v4-pro</td>
 <td align="center">10</td>
-<td align="left"><strong>$0.34152</strong>（Relace）</td>
-<td align="left"><strong>$0.70304</strong>（Baidu，disc 0.792）</td>
-<td align="left">$0.02912（Baidu）</td>
+<td align="left"><strong>$0.20787</strong>（Baidu，disc 0.877）</td>
+<td align="left"><strong>$0.41574</strong>（Baidu）</td>
+<td align="left"><strong>$0.01722</strong>（Baidu）</td>
 </tr>
 <tr>
 <td align="left">z-ai&#x2F;glm-5.3</td>
-<td align="center"><strong>48</strong></td>
+<td align="center"><strong>50</strong></td>
 <td align="left"><strong>$0.0697</strong>（Wafer）</td>
-<td align="left"><strong>$1.32</strong>（Wafer）</td>
-<td align="left"><strong>$0.03</strong></td>
+<td align="left"><strong>$1.10</strong>（Fireworks）</td>
+<td align="left"><strong>$0.03</strong>（Pearl Research）</td>
 </tr>
 <tr>
 <td align="left">z-ai&#x2F;glm-5.4</td>
-<td align="center">7</td>
-<td align="left">$1.20（Z.AI 等）</td>
-<td align="left">$4.00</td>
-<td align="left">$0.18</td>
+<td align="center">12</td>
+<td align="left">$1.20（PrimeIntellect）</td>
+<td align="left">$4.00（PrimeIntellect）</td>
+<td align="left">$0.14（Mistral）</td>
 </tr>
 <tr>
 <td align="left">z-ai&#x2F;glm-5.3-flash</td>
-<td align="center">37</td>
+<td align="center"><strong>44</strong></td>
 <td align="left"><strong>$0.0356</strong>（Relace）</td>
-<td align="left"><strong>$0.0815</strong>（Relace）</td>
-<td align="left">$0.0075</td>
+<td align="left"><strong>$0.0784</strong>（Relace）</td>
+<td align="left">$0.0075（Fireworks）</td>
 </tr>
 <tr>
 <td align="left">moonshotai&#x2F;kimi-k3</td>
 <td align="center">29</td>
-<td align="left"><strong>$0.1453</strong>（Wafer）</td>
-<td align="left"><strong>$9.50</strong>（KT）</td>
-<td align="left">$0.13（KT）</td>
+<td align="left"><strong>$0.153</strong>（Wafer）</td>
+<td align="left"><strong>$3.50</strong>（Relace）</td>
+<td align="left">$0.107（InferenceNet）</td>
 </tr>
 <tr>
 <td align="left">moonshotai&#x2F;kimi-k3.1-pro</td>
-<td align="center">34</td>
+<td align="center"><strong>39</strong></td>
 <td align="left"><strong>$0.2403</strong>（Relace）</td>
-<td align="left"><strong>$6.70</strong>（Decart，disc）</td>
-<td align="left">$0.10（Decart）</td>
+<td align="left"><strong>$5.00</strong>（Fireworks）</td>
+<td align="left">$0.10（Fireworks）</td>
 </tr>
 <tr>
 <td align="left">minimax&#x2F;minimax-m4</td>
@@ -1716,34 +1682,34 @@
 </tr>
 <tr>
 <td align="left">minimax&#x2F;minimax-m3.1-flash</td>
-<td align="center">10</td>
-<td align="left"><strong>$0.135</strong>（Wafer）</td>
-<td align="left"><strong>$0.54</strong>（Wafer）</td>
-<td align="left">$0.0135</td>
+<td align="center">12</td>
+<td align="left"><strong>$0.13125</strong>（Venice，disc 0.3）</td>
+<td align="left"><strong>$0.30</strong>（Doubleword）</td>
+<td align="left">$0.013125（Venice）</td>
 </tr>
 <tr>
 <td align="left">minimax&#x2F;minimax-m3</td>
-<td align="center">7</td>
+<td align="center">6</td>
 <td align="left"><strong>$0.224</strong>（DeepInfra）</td>
 <td align="left"><strong>$0.88</strong>（DeepInfra）</td>
 <td align="left">$0.0448</td>
 </tr>
 <tr>
 <td align="left">xiaomi&#x2F;mimo-v2.6-flash</td>
-<td align="center">8</td>
-<td align="left"><strong>$0.10</strong>（Darkbloom）</td>
-<td align="left"><strong>$0.28</strong>（Darkbloom）</td>
-<td align="left">$0.0028</td>
+<td align="center">5</td>
+<td align="left"><strong>$0.14</strong>（Venice）</td>
+<td align="left"><strong>$0.27</strong>（Makora）</td>
+<td align="left">$0.0028（Venice）</td>
 </tr>
 <tr>
 <td align="left">xiaomi&#x2F;mimo-v2.6-pro</td>
 <td align="center">3</td>
-<td align="left"><strong>$0.387</strong>（DeepInfra）</td>
+<td align="left"><strong>$0.387</strong>（DeepInfra，disc 0.1）</td>
 <td align="left"><strong>$0.783</strong></td>
 <td align="left">$0.00324</td>
 </tr>
 <tr>
-<td align="left">qwen&#x2F;qwen3.8-max</td>
+<td align="left">qwen&#x2F;qwen3.8-max-0902</td>
 <td align="center">2</td>
 <td align="left">$2.00（Alibaba）</td>
 <td align="left">$6.00</td>
@@ -1758,24 +1724,31 @@
 </tr>
 <tr>
 <td align="left">qwen&#x2F;qwen3.7-plus</td>
-<td align="center">2</td>
-<td align="left"><strong>$0.32</strong>（Alibaba，8 折）</td>
-<td align="left"><strong>$1.28</strong></td>
-<td align="left">$0.064</td>
+<td align="center">1</td>
+<td align="left"><strong>$0.2208</strong>（Alibaba）</td>
+<td align="left"><strong>$0.8808</strong></td>
+<td align="left">$0.0448</td>
 </tr>
 <tr>
 <td align="left">qwen&#x2F;qwen4-max</td>
-<td align="center">1</td>
+<td align="center">2</td>
 <td align="left"><strong>$1.425</strong>（Alibaba，disc 0.05）</td>
 <td align="left"><strong>$4.275</strong></td>
 <td align="left">$0.07125</td>
 </tr>
 <tr>
-<td align="left">tencent&#x2F;hy3</td>
-<td align="center">1</td>
-<td align="left">$0.132（Tencent）</td>
-<td align="left">$0.528</td>
-<td align="left">$0.033</td>
+<td align="left">qwen&#x2F;qwen4-35b-a3b</td>
+<td align="center"><strong>14</strong></td>
+<td align="left"><strong>$0.024</strong>（Darkbloom）</td>
+<td align="left"><strong>$0.144</strong>（Darkbloom）</td>
+<td align="left"><strong>$0.0012</strong>（Darkbloom）</td>
+</tr>
+<tr>
+<td align="left">qwen&#x2F;qwen3.8-27b</td>
+<td align="center">23</td>
+<td align="left"><strong>$0.035</strong>（Darkbloom）</td>
+<td align="left"><strong>$1.05</strong>（StreamLake，disc 0.65）</td>
+<td align="left">$0.01632（Chutes）</td>
 </tr>
 <tr>
 <td align="left">tencent&#x2F;hy4</td>
@@ -1786,38 +1759,52 @@
 </tr>
 <tr>
 <td align="left">tencent&#x2F;hy4-flash</td>
-<td align="center">4</td>
-<td align="left"><strong>$0.05</strong>（Tencent，disc 0.50）</td>
-<td align="left"><strong>$0.20</strong></td>
-<td align="left">$0.003</td>
-</tr>
-<tr>
-<td align="left">tencent&#x2F;hy4-preview</td>
-<td align="center">2</td>
-<td align="left">$0.834（DeepInfra）</td>
-<td align="left">$2.501</td>
-<td align="left">$0.042</td>
+<td align="center">5</td>
+<td align="left"><strong>$0.035</strong>（Fireworks）</td>
+<td align="left"><strong>$0.1405</strong>（Fireworks）</td>
+<td align="left">$0.0015（Fireworks）</td>
 </tr>
 <tr>
 <td align="left">stepfun&#x2F;step-5</td>
 <td align="center">2</td>
-<td align="left">$1.00（StepFun）</td>
+<td align="left">$1.00（Together）</td>
 <td align="left">$2.70</td>
 <td align="left">$0.10</td>
 </tr>
 <tr>
 <td align="left">amazon&#x2F;ergo-1.0</td>
-<td align="center">13</td>
-<td align="left"><strong>$0.80</strong></td>
-<td align="left"><strong>$2.50</strong></td>
-<td align="left">$0.027</td>
+<td align="center"><strong>15</strong></td>
+<td align="left"><strong>$0.765</strong>（Chutes，disc 0.1）</td>
+<td align="left"><strong>$2.20</strong>（Doubleword）</td>
+<td align="left">$0.0256（Chutes）</td>
+</tr>
+<tr>
+<td align="left">inclusionai&#x2F;ling-3.1-flash</td>
+<td align="center">1</td>
+<td align="left">$0.30（Ant Digital）</td>
+<td align="left">$0.90</td>
+<td align="left">$0.06</td>
+</tr>
+<tr>
+<td align="left">inclusionai&#x2F;lingsante-3.1-air-vl</td>
+<td align="center">1</td>
+<td align="left"><strong>$0.12</strong>（DeepInfra）</td>
+<td align="left"><strong>$0.36</strong></td>
+<td align="left"><strong>$0.024</strong></td>
+</tr>
+<tr>
+<td align="left">z-ai&#x2F;glm-5.3-flashx</td>
+<td align="center">1</td>
+<td align="left">$0.37（Z.AI）</td>
+<td align="left">$1.25</td>
+<td align="left">$0.075</td>
 </tr>
 </tbody></table>
 <ul>
-<li><strong>DeepSeek 渠道价整体低于官方</strong>：<code>deepseek-v4.1-flash</code> 三项均为 Baidu 折后价（disc 0.833），约 <strong>官方空闲价的 1&#x2F;3</strong>；<code>deepseek-v4-pro</code> 三项均为 Baidu 折后价（disc 0.852）——<strong>V4 Pro 三项全面低于官方（缓存除外）</strong>。</li>
-<li><strong><code>glm-5.3</code> 缓存最低降至 $0.03</strong>（官方 ¥2 ≈ $0.298），输入&#x2F;输出仍大幅低于官方。</li>
-<li><strong><code>minimax-m3.1-flash</code> 最低位回升</strong>：$0.135&#x2F;$0.54&#x2F;$0.0135（Inferact 已退出，当前最低为 Wafer），约为官方五折。</li>
-<li><strong><code>hy4-flash</code> 渠道 4 家</strong>：Tencent 直供折后 $0.05&#x2F;$0.20&#x2F;$0.003，<strong>低于 Go 内部价 $0.07&#x2F;$0.281</strong>。</li>
+<li><strong>DeepSeek 渠道价继续下探</strong>：<code>deepseek-v4.1-flash</code> 输入最低 <strong>$0.02（Relace turbo）</strong>、输出 $0.20、缓存 $0.002；<code>deepseek-v4-pro</code> 三项均为 Baidu 折后价（disc <strong>0.877</strong>）——$0.20787 &#x2F; $0.41574 &#x2F; $0.01722，<strong>三项全面低于官方</strong>。</li>
+<li><strong><code>glm-5.3</code> 缓存最低 $0.03</strong>（官方 ¥2 ≈ $0.298），输出最低降至 <strong>$1.10（Fireworks）</strong>，渠道扩至 50 家。</li>
+<li><strong><code>minimax-m3.1-flash</code> 最低位换手</strong>：输入 $0.13125（Venice，disc 0.3）、输出 $0.30（Doubleword）、缓存 $0.013125，约为官方四折。</li>
+<li><strong><code>hy4-flash</code> 渠道 5 家</strong>：Fireworks $0.035&#x2F;$0.1405&#x2F;$0.0015，<strong>低于 Go 内部价 $0.07&#x2F;$0.281</strong>；<code>hy4-preview</code> 已无 endpoints（下架）。</li>
 </ul>
 <hr>
 <h2 id="八、模型评分（Artificial-Analysis，08-18-快照）"><a href="#八、模型评分（Artificial-Analysis，08-18-快照）" class="headerlink" title="八、模型评分（Artificial Analysis，08-18 快照）"></a>八、模型评分（Artificial Analysis，08-18 快照）</h2><table>
@@ -1880,13 +1867,6 @@
 <td>$60 中上</td>
 </tr>
 <tr>
-<td><code>hy3</code></td>
-<td align="right">42.0</td>
-<td align="right">31.4</td>
-<td align="right">6.0x</td>
-<td>通用推理</td>
-</tr>
-<tr>
 <td><code>qwen3.7-plus</code></td>
 <td align="right">39.4</td>
 <td align="right">20.7</td>
@@ -1894,7 +1874,7 @@
 <td>中下</td>
 </tr>
 <tr>
-<td>其余 20 款（GLM-5.4 &#x2F; MiniMax M4 &#x2F; Hy4 Flash &#x2F; Step 5 &#x2F; K3.1 Pro 等）</td>
+<td>其余 19 款（GLM-5.4 &#x2F; MiniMax M4 &#x2F; Hy4 Flash &#x2F; Step 5 &#x2F; K3.1 Pro 等）</td>
 <td align="right">—</td>
 <td align="right">—</td>
 <td align="right">1.5–10.0</td>
@@ -1913,20 +1893,19 @@
 </ol>
 <hr>
 <h2 id="九、现行结论"><a href="#九、现行结论" class="headerlink" title="九、现行结论"></a>九、现行结论</h2><ol>
-<li><strong>Go 目录 38 ID</strong>：32 文本（29 付费 + 3 免费）+ 3 decision + 3 embedding；Console 32 行无残留。</li>
+<li><strong>Go 目录 37 ID</strong>：31 文本（27 付费 + 4 免费）+ 3 decision + 3 embedding；Console 30 行，缺 <code>muse-ember-1.1-free</code>。</li>
 <li><strong>额度是”月度美元 + 比例窗口”</strong>：5h 20%、周 50%、月 100%，<strong>共享单池不可相加</strong>。</li>
-<li><strong>Plus 上限 4x</strong>：4x 18 款持平、3x 4 款贵 33%、2x 7 款贵 100%；<strong>无 5x</strong>。</li>
+<li><strong>Plus 上限 4x</strong>：4x 15 款持平、3x 5 款贵 33%、2x 7 款贵 100%；<strong>无 5x</strong>。</li>
 <li><strong>Teams 是加数</strong>：$15 档 0.67x，$200 档 0.51x。</li>
-<li><strong><code>glm-5.3</code> $200 维持</strong>，20.0x 全目录第一；<strong><code>hy4-flash</code> 转付费即 $100&#x2F;10.0x</strong>，请求量 303,500&#x2F;月。</li>
-<li><strong><code>gemini-4-argon</code> 现为 $4&#x2F;$20、$15 档、1.5x</strong>。</li>
-<li><strong><code>GLM-5.4</code> &#x2F; <code>MiniMax M4</code> 进入 Go</strong>：均为 $15 档、1.5x；GLM-5.4 官方价与 5.3 相同，MiniMax M4 官方 ¥5&#x2F;¥20。</li>
-<li><strong><code>step-5-preview</code> 更名 <code>step-5</code></strong>；价格&#x2F;额度不变。</li>
-<li><strong>免费层仅 3 款</strong>：<code>beam-contributor</code>、<code>iceman-contributor-free</code>（训练换免费，<code>beam</code> 限地区、30 天留存）、<code>subq-savant-1.4-free</code>（<strong>不训练</strong>、Not ZDR、4.19M 上下文）。</li>
+<li><strong><code>glm-5.3</code> $200 维持</strong>，20.0x 全目录第一；<strong><code>hy4-flash</code> $100&#x2F;10.0x</strong>，请求量 303,500&#x2F;月。</li>
+<li><strong><code>step-5</code> 额度由 $15 上调至 $60（3x）</strong>：5h 请求 426 → 1,700，性价比 1.5x → <strong>6.0x</strong>。</li>
+<li><strong><code>hy3</code> &#x2F; <code>hy4-preview</code> 已退出 Go</strong>：对应需求转向 <code>hy4</code> &#x2F; <code>hy4-flash</code>；GOAT 仍保留两者。</li>
+<li><strong><code>muse-ember-1.1-free</code> 为第 4 款免费模型</strong>：1M &#x2F; 270K、不训练、Not ZDR、限地区。</li>
+<li><strong>免费层 4 款</strong>：<code>beam-contributor</code>、<code>iceman-contributor-free</code>（训练换免费）、<code>subq-savant-1.4-free</code>（不训练、4.19M）、<code>muse-ember-1.1-free</code>（不训练、1M）。</li>
 <li><strong>Kimi K2 系列 12 月底下线</strong>：Go 已移除 K2.7 Code；Zen &#x2F; CC 仍保留。</li>
-<li><strong>OpenRouter 渠道价大幅下探</strong>：DeepSeek V4.1 三项约为官方 1&#x2F;3；<strong>V4 Pro 三项均低于官方</strong>（Baidu disc 0.852）。</li>
-<li><strong>Console 已清理残留</strong>，但请求数估算仍可能与 API 单价不同步（<code>argon</code> 已同步 142 次）。</li>
+<li><strong>OpenRouter 渠道价继续下探</strong>：V4.1 Flash 输入最低 $0.02；V4 Pro 三项均低于官方（Baidu disc 0.877）；Kimi K3 输出最低降至 $3.50。</li>
+<li><strong>Console 与 API 仍可能不同步</strong>：新模型 <code>muse-ember-1.1-free</code> 尚未进 Console，请求数估算以 API + Console 交叉核对。</li>
 </ol>
-<hr>
 <h2 id="十、推荐配置（评分-性价比-数据条款）"><a href="#十、推荐配置（评分-性价比-数据条款）" class="headerlink" title="十、推荐配置（评分 + 性价比 + 数据条款）"></a>十、推荐配置（评分 + 性价比 + 数据条款）</h2><h3 id="10-1-Claude-Code（四层）"><a href="#10-1-Claude-Code（四层）" class="headerlink" title="10.1 Claude Code（四层）"></a>10.1 Claude Code（四层）</h3><table>
 <thead>
 <tr>
