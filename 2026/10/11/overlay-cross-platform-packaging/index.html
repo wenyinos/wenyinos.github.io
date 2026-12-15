@@ -177,7 +177,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">66</span>
+          <span class="site-state-item-count">67</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -188,7 +188,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">197</span>
+        <span class="site-state-item-count">199</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -363,6 +363,7 @@
 <li><strong>FreeBSD 声音依赖</strong>：sndio 缺失，单独补。</li>
 </ol>
 <p>共同点：上游的大版本会动「打包基础设施」本身（类型、校验、运行时版本），overlay 不能只跟业务代码。</p>
+<p>0.3.0-rc.2 换了同步方式：<code>upstream</code> remote 配成 partial-clone（<code>blob:none</code>），<code>git fetch</code> 只拉提交与目录树、合并时按需取单个文件。之前 5000 提交的大包反复中断，改成这种方式后 fetch 一次成功，整轮同步（4 个 overlay 文件、verify、tsc、打包）零失败轮次。</p>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>用 overlay 做跨平台支持，本质是<strong>用”每次构建时校验”换”每次发版时合并”</strong>：</p>
 <ul>
 <li>清单记哈希，漂移就失败，不要静默继续；</li>
