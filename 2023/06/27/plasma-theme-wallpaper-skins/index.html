@@ -162,7 +162,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#KDE-%E4%B8%BB%E9%A2%98%E7%9A%84%E7%AA%97%E5%8F%A3%E5%9C%86%E8%A7%92%EF%BC%9Amask-%E4%B8%8D%E6%98%AF%E5%A4%96%E5%BD%A2"><span class="nav-number">1.</span> <span class="nav-text">KDE 主题的窗口圆角：mask-* 不是外形</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#GTK-%E4%B8%BB%E9%A2%98%E5%9C%A8-FreeBSD-%E4%B8%8A%E7%9A%84%E5%AE%89%E8%A3%85%E8%84%9A%E6%9C%AC"><span class="nav-number">2.</span> <span class="nav-text">GTK 主题在 FreeBSD 上的安装脚本</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Winamp-%E7%9A%AE%E8%82%A4%E6%A0%BC%E5%BC%8F%EF%BC%9A%E8%83%BD%E5%A1%9E%E4%BB%80%E4%B9%88%E3%80%81%E4%B8%8D%E8%83%BD%E5%A1%9E%E4%BB%80%E4%B9%88"><span class="nav-number">3.</span> <span class="nav-text">Winamp 皮肤格式：能塞什么、不能塞什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Plasma-%E5%A3%81%E7%BA%B8%E7%BB%84%E4%BB%B6%EF%BC%9A%E5%BC%80%E6%9C%BA%E5%90%8E%E5%BD%93%E6%97%A5%E5%A3%81%E7%BA%B8%E4%B8%8D%E5%88%87%E6%8D%A2"><span class="nav-number">4.</span> <span class="nav-text">Plasma 壁纸组件：开机后当日壁纸不切换</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#KDE-%E4%B8%BB%E9%A2%98%E7%9A%84%E7%AA%97%E5%8F%A3%E5%9C%86%E8%A7%92%EF%BC%9Amask-%E4%B8%8D%E6%98%AF%E5%A4%96%E5%BD%A2"><span class="nav-number">1.</span> <span class="nav-text">KDE 主题的窗口圆角：mask-* 不是外形</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#GTK-%E4%B8%BB%E9%A2%98%E5%9C%A8-FreeBSD-%E4%B8%8A%E7%9A%84%E5%AE%89%E8%A3%85%E8%84%9A%E6%9C%AC"><span class="nav-number">2.</span> <span class="nav-text">GTK 主题在 FreeBSD 上的安装脚本</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Winamp-%E7%9A%AE%E8%82%A4%E6%A0%BC%E5%BC%8F%EF%BC%9A%E8%83%BD%E5%A1%9E%E4%BB%80%E4%B9%88%E3%80%81%E4%B8%8D%E8%83%BD%E5%A1%9E%E4%BB%80%E4%B9%88"><span class="nav-number">3.</span> <span class="nav-text">Winamp 皮肤格式：能塞什么、不能塞什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Plasma-%E5%A3%81%E7%BA%B8%E7%BB%84%E4%BB%B6%EF%BC%9A%E5%BC%80%E6%9C%BA%E5%90%8E%E5%BD%93%E6%97%A5%E5%A3%81%E7%BA%B8%E4%B8%8D%E5%88%87%E6%8D%A2"><span class="nav-number">4.</span> <span class="nav-text">Plasma 壁纸组件：开机后当日壁纸不切换</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#GNOME-Shell-52%EF%BC%9A%E5%88%A0%E4%B8%80%E4%B8%AA%E7%B1%BB%E5%B0%B1%E8%83%BD%E5%A4%8D%E7%94%A8%E6%97%A7%E5%88%86%E6%94%AF"><span class="nav-number">5.</span> <span class="nav-text">GNOME Shell 52：删一个类就能复用旧分支</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -317,6 +317,14 @@
 <li>不拿「系统日期 &#x3D;&#x3D; 文件名」当选择依据——文件名是保存时刻的日期，00:00 后 Bing 可能还没发布当日图，会出现「日期是今天、内容还是昨天」；改为选最新文件，并用 Bing API 的 <code>fullstartdate</code> 校验，未切到当天就限次重试。</li>
 </ul>
 <p><strong>验证时记住 QML 不会热更新</strong>：改完 <code>main.qml</code> 不重启 plasmashell 等于没改，运行中的进程加载的还是启动时的旧代码。验证前必须重启，并以进程启动时间确认加载的是新版本。诊断手段推荐两个：备份 <code>main.qml</code> 注入 <code>console.warn</code> 时序日志（仓库源码不动），以及用 plasmashell 的 D-Bus <code>evaluateScript</code> 做无副作用探测。</p>
+<h2 id="GNOME-Shell-52：删一个类就能复用旧分支"><a href="#GNOME-Shell-52：删一个类就能复用旧分支" class="headerlink" title="GNOME Shell 52：删一个类就能复用旧分支"></a>GNOME Shell 52：删一个类就能复用旧分支</h2><p>GNOME Shell 52（开发中）相对 51 只删了一个样式类的使用：<code>authPrompt.js</code> 改用 <code>St.Bin</code>，不再带 <code>.login-dialog-input-well</code> 的 margin 规则。没有新增样式类，登录&#x2F;锁屏其余类名与 51 一致。</p>
+<p>结论是<strong>52 继续复用 <code>51-0</code> 分支，不新建 <code>52-0</code></strong>——<code>.login-dialog-input-well</code> 在 52 下只是一个无害的失效选择器，多维护一份完整分支纯属负担。</p>
+<p>顺着 51 的稳定分支回移了两处细节：</p>
+<ul>
+<li><code>_login-lock.scss</code> 的 <code>height: 550px</code> 改 <code>max-height: 550px</code>，配合 52 的 <code>unlockDialog</code> 自然高度布局；</li>
+<li><code>_entries.scss</code> 加 <code>caret-size: 1px</code>，hint 文本 <code>margin-left</code> 从 1px 改 2px——1px 光标加 1px 间距，避免光标和提示文字重叠。</li>
+</ul>
+<p>另外补了两处覆盖缺口：<code>.apps-scroll-view</code> 缺 <code>padding: 0</code>（46+），<code>.clock-display-box</code> 的时钟间距规则原本躺在遗留的 <code>common/_calendar.scss</code> 里，要迁进活动面板 partial 才能被 40+ 共用。<strong>主题的「看起来没变」不代表样式表没漂移</strong>，逐版本对比上游 JS 的类名用法比看截图可靠。</p>
 
     </div>
 
