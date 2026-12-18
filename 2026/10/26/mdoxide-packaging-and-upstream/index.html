@@ -177,7 +177,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">67</span>
+          <span class="site-state-item-count">68</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -188,7 +188,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">199</span>
+        <span class="site-state-item-count">201</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -375,6 +375,7 @@
 <p><strong>P1 全是「数据会被破坏」的路径</strong>：只读预览&#x2F;未加载标签按保存会清空原文件（新增 <code>Tab::can_save()</code>，写入层和界面入口都拦）、查找替换用切换标签前的旧匹配位置（<code>FindState</code> 绑定标签 ID + 正文修订号）、保存无确认覆盖其他编辑器写入的版本（<code>Document.disk_baseline_hash</code> 基线核对）、区分大小写搜索命中中文多字节字符崩溃（安全 UTF-8 切片）。全部修完，1700 测试通过（0 失败 &#x2F; 6 忽略）。</p>
 <p><strong>发布侧再修一轮。</strong> 0.9.0 发出后有用户报告配置被清空，排查后发现不是发布代码的问题，是开发期在本地跑 <code>cargo test</code>——旧测试没有隔离真实配置目录，把 <code>~/.config/mdoxide/config.json</code> 覆盖了。0.9.1 的修法是 <code>#[cfg(test)]</code> 下 <code>get_config_dir()</code> 返回每进程临时目录，<code>save_config_in_dir()</code> 内容相同时跳过写入以保护 <code>.bak</code>，并补两条回归测试。</p>
 <p>这条链路值得记：<strong>审查报告的价值一半在「找出问题」，一半在「核实哪些成立」</strong>；而修完代码之后，要再检查「测试和本地流程会不会破坏用户数据」——那是发布侧的另一类 bug。</p>
+<p>复核 0.9.1 时把验证边界也写进了报告：默认配置 <code>cargo test --locked --offline</code> 是 1685 通过 &#x2F; 0 失败 &#x2F; 6 忽略，但 <code>cargo fmt --check</code> 有 51 个文件差异、完整 Clippy 因离线缺 <code>poll-promise</code> 没跑成；审查发现的 17 项缺陷只做了静态代码路径核实，没有逐项 GUI 复现。<strong>「测试通过」只覆盖测试覆盖到的路径</strong>，把没跑的检查单独列出来，读者才知道哪些结论可以信。</p>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>这一段的主线是「从能用到耐用」：打包链路要能稳定出包、桌面集成要能站在系统那一侧、跟上游同步要按行为重写而不是 merge。</p>
 <ul>
 <li><strong>打包</strong>：锁文件、NSIS 路径基准、Windows runner 的工具安装，三个都可能让发布直接失败；</li>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#4a2c82" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2d2140" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon/wenyin-logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/icon/favicon.ico">
+  <link rel="mask-icon" href="/images/icon/wenyin-logo.png" color="#4a2c82">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="一个基于 Electron 的聊天客户端，用户反馈 Windows 上「打开资源管理器就卡、长会话流式输出更卡」。第一反应是查本分支最近的改动——但这次查下来，卡顿点全都在上游基线里，本分支（提交 872ad960）没有引入 Windows 专属的性能回退。 这篇记的是「拿到卡顿反馈、但没有 Windows 实机」时的静态定位方法，以及找到的几个真实高负载点。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Electron 应用在 Windows 上卡顿：先分清上游基线和本分支">
+<meta property="og:url" content="https://wiki.wenyinos.com/2026/12/18/electron-windows-performance-triage/index.html">
+<meta property="og:site_name" content="玟茵开源社区知识库">
+<meta property="og:description" content="一个基于 Electron 的聊天客户端，用户反馈 Windows 上「打开资源管理器就卡、长会话流式输出更卡」。第一反应是查本分支最近的改动——但这次查下来，卡顿点全都在上游基线里，本分支（提交 872ad960）没有引入 Windows 专属的性能回退。 这篇记的是「拿到卡顿反馈、但没有 Windows 实机」时的静态定位方法，以及找到的几个真实高负载点。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-17T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-17T16:00:00.000Z">
+<meta property="article:author" content="WenYin Open Source Community">
+<meta property="article:tag" content="electron">
+<meta property="article:tag" content="performance">
+<meta property="article:tag" content="profiling">
+<meta property="article:tag" content="typescript">
+<meta property="article:tag" content="windows">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://wiki.wenyinos.com/2026/12/18/electron-windows-performance-triage/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://wiki.wenyinos.com/2026/12/18/electron-windows-performance-triage/","path":"2026/12/18/electron-windows-performance-triage/","title":"Electron 应用在 Windows 上卡顿：先分清上游基线和本分支"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Electron 应用在 Windows 上卡顿：先分清上游基线和本分支 | 玟茵开源社区知识库</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">玟茵开源社区知识库</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">WenYin Open Source Wiki</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-模型情报"><a href="/model-intel/" rel="section"><i class="fa fa-flask fa-fw"></i>模型情报</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-投稿"><a href="/submission/" rel="section"><i class="fa fa-paper-plane fa-fw"></i>投稿</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%9C%8B%E6%9C%AC%E5%88%86%E6%94%AF%E6%9C%89%E6%B2%A1%E6%9C%89%E5%BC%95%E5%85%A5%E9%97%AE%E9%A2%98"><span class="nav-number">1.</span> <span class="nav-text">一、先看本分支有没有引入问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E9%9D%99%E6%80%81%E5%AE%9A%E4%BD%8D%E6%89%BE%E5%88%B0%E7%9A%84%E9%AB%98%E8%B4%9F%E8%BD%BD%E7%82%B9"><span class="nav-number">2.</span> <span class="nav-text">二、静态定位找到的高负载点</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%B2%A1%E6%9C%89%E5%AE%9E%E6%9C%BA%E6%97%B6%E6%80%8E%E4%B9%88%E7%BB%99%E7%BB%93%E8%AE%BA"><span class="nav-number">3.</span> <span class="nav-text">三、没有实机时怎么给结论</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%A6%82%E6%9E%9C%E8%A6%81%E4%BF%AE%EF%BC%8C%E9%A1%BA%E5%BA%8F%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-number">4.</span> <span class="nav-text">四、如果要修，顺序是什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-number">5.</span> <span class="nav-text">总结</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="WenYin Open Source Community"
+      src="/images/icon/wenyin-logo.png">
+  <p class="site-author-name" itemprop="name">WenYin Open Source Community</p>
+  <div class="site-description" itemprop="description">Open source community for developing open software.</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">68</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">9</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">201</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/WenYin-Community" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;WenYin-Community" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://wiki.wenyinos.com/2026/12/18/electron-windows-performance-triage/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/icon/wenyin-logo.png">
+      <meta itemprop="name" content="WenYin Open Source Community">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="玟茵开源社区知识库">
+      <meta itemprop="description" content="Open source community for developing open software.">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Electron 应用在 Windows 上卡顿：先分清上游基线和本分支 | 玟茵开源社区知识库">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Electron 应用在 Windows 上卡顿：先分清上游基线和本分支
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-18 00:00:00" itemprop="dateCreated datePublished" datetime="2026-12-18T00:00:00+08:00">2026-12-18</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" itemprop="url" rel="index"><span itemprop="name">开发工具</span></a>
+        </span>
+    </span>
+
+  
+<span class="post-meta-item">
+  <span class="post-meta-item-icon">
+    <i class="far fa-user"></i>
+  </span>
+  <span class="post-meta-item-text">作者</span>
+  <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">学姐大人</span></span>
+</span>
+
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>一个基于 Electron 的聊天客户端，用户反馈 Windows 上「打开资源管理器就卡、长会话流式输出更卡」。第一反应是查本分支最近的改动——但这次查下来，<strong>卡顿点全都在上游基线里</strong>，本分支（提交 <code>872ad960</code>）没有引入 Windows 专属的性能回退。</p>
+<p>这篇记的是「拿到卡顿反馈、但没有 Windows 实机」时的静态定位方法，以及找到的几个真实高负载点。</p>
+<span id="more"></span>
+
+<h2 id="一、先看本分支有没有引入问题"><a href="#一、先看本分支有没有引入问题" class="headerlink" title="一、先看本分支有没有引入问题"></a>一、先看本分支有没有引入问题</h2><p>做法是把「Windows 相关路径」的改动和上游基线对比：本分支只在打包&#x2F;品牌层面有 diff，GUI 与进程层的代码全部来自上游兼容层。这一步必须先做——如果本分支引入了问题，后面所有分析都是白费。</p>
+<p>判断「非本分支引入」不等于「没问题」，只是把责任边界划清：要修也是修上游，或者在本分支做规避。</p>
+<h2 id="二、静态定位找到的高负载点"><a href="#二、静态定位找到的高负载点" class="headerlink" title="二、静态定位找到的高负载点"></a>二、静态定位找到的高负载点</h2><p><strong>资源管理器每秒 spawn 一次 PowerShell。</strong> <code>packages/ui/src/resource-manager/ResourceManagerApp.tsx:34</code> 的 <code>DEFAULT_REFRESH_INTERVAL_MS = 1_000</code>，CPU&#x2F;内存标签页下每 1 秒调一次 <code>getSnapshot()</code>；<code>processResourceSampler.ts:197</code> 在 Windows 上每次执行 <code>powershell.exe -Command &quot;Get-CimInstance ...&quot;</code>。<strong>每秒启动一个 PowerShell 进程</strong>，本身就要几百毫秒，页面一开就持续占用。</p>
+<p><strong>进程树快照用同步 PowerShell。</strong> <code>processTreeSnapshot.ts:104</code> 在 Windows 上直接 <code>spawnSync(&quot;powershell.exe&quot;, ... Get-CimInstance Win32_Process ...)</code>。这段出现在退出、清理 Agent、重启任务、关闭窗口的路径上——同步阻塞所在线程，表现就是界面掉帧甚至无响应。</p>
+<p><strong>流式输出是渲染代价最大的场景。</strong> 逐词浮现用 opacity transition（<code>styles.css:1403-1435</code>），配合虚拟滚动测高和 35 处背景模糊。空闲时还行，流式高频提交期间这些效果叠加起来最贵。</p>
+<p><strong>Windows 产物未签名。</strong> <code>release.yml:59-61</code> 的注释写明产物未签名，SmartScreen 会拦。Defender 实时扫描在大目录、多子进程场景下会进一步拖慢——这是发布链路的事实，不是代码 bug。</p>
+<h2 id="三、没有实机时怎么给结论"><a href="#三、没有实机时怎么给结论" class="headerlink" title="三、没有实机时怎么给结论"></a>三、没有实机时怎么给结论</h2><p>静态分析能定位「哪里贵」，但给不出「到底多贵」。诚实的写法是把两类东西分开：</p>
+<ul>
+<li><strong>已确认的</strong>：代码里确实存在的每进程&#x2F;同步调用、每秒一次的刷新、渲染路径上的模糊与动画；</li>
+<li><strong>待验证的</strong>：哪一处在用户的机器上占大头。比如「卡顿是长会话流式时才有、还是空闲也卡」——这个问题决定先修渲染还是先修进程采样。没有 Windows 实机就没法量化，只能列采样清单交给有机器的人。</li>
+</ul>
+<p>可操作的验证项：关闭 Chrome 硬件加速对比是否改善（判断 GPU 是否退化为软件合成）；任务管理器看 GPU&#x2F;CPU 曲线；打开资源管理器前后对比进程数与 CPU。</p>
+<h2 id="四、如果要修，顺序是什么"><a href="#四、如果要修，顺序是什么" class="headerlink" title="四、如果要修，顺序是什么"></a>四、如果要修，顺序是什么</h2><ol>
+<li><strong>进程采样</strong>：把 PowerShell 调用改成可配置间隔（或按标签页可见性暂停），进程树快照改异步——这是最直接的收益，且不依赖实机确认；</li>
+<li><strong>渲染</strong>：流式期间的背景模糊与 opacity 动画按「正在流式」降级，虚拟滚动的测高缓存复用；</li>
+<li><strong>签名</strong>：买证书、进 CI——收益不在性能，在用户第一次打开时的信任成本。</li>
+</ol>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>没有目标平台实机时，性能排查的正确姿势是：<strong>先划清「上游基线 vs 本分支」的边界，再静态列出可确认的高负载点，最后把「需要实机验证的假设」单独列出来</strong>。把假设说成结论，比查不出问题更糟。</p>
+<p>一句话：<strong>卡顿的锅先分清楚是谁的，再决定在哪里修。</strong></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/performance/" rel="tag"># performance</a>
+              <a href="/tags/windows/" rel="tag"># windows</a>
+              <a href="/tags/electron/" rel="tag"># electron</a>
+              <a href="/tags/profiling/" rel="tag"># profiling</a>
+              <a href="/tags/typescript/" rel="tag"># typescript</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/15/browser-tool-to-tauri-window/" rel="prev" title="把浏览器工具装进 Tauri 窗口：子进程、本地化与两处运行时坑">
+                  <i class="fa fa-angle-left"></i> 把浏览器工具装进 Tauri 窗口：子进程、本地化与两处运行时坑
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">WenYin Open Source Community</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/pisces/" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
