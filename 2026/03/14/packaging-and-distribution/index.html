@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#4a2c82" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#2d2140" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+<meta name="theme-color" content="#4a2c82"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="/images/icon/wenyin-logo.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/icon/favicon.ico">
@@ -18,7 +17,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":false,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="把自己的软件做成别人能装的东西：从零写 RPM spec，以及往 AUR 提交包。">
 <meta property="og:type" content="article">
@@ -75,6 +74,21 @@
 
 
 
+<script>
+  (function() {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function current() {
+      return localStorage.getItem('theme') || (mq.matches ? 'dark' : 'light');
+    }
+    function apply() {
+      document.documentElement.setAttribute('data-theme', current());
+    }
+    apply();
+    mq.addEventListener('change', function() {
+      if (!localStorage.getItem('theme')) apply();
+    });
+  })();
+</script>
 
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
@@ -567,13 +581,13 @@
 <p>$ ssh-keygen -f ~&#x2F;.ssh&#x2F;aur</p>
 <p>**提示：**您可以在输入框中用换行符分隔多个公钥，从而将它们添加到您的个人资料中。</p>
 <h3 id="创建软件包仓库"><a href="#创建软件包仓库" class="headerlink" title="创建软件包仓库"></a>创建软件包仓库</h3><p>如果您要从头开始<a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Creating_packages" title="Creating packages">创建一个新软件包</a>，请通过 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Git#Getting_a_Git_repository" title="Git">克隆 (cloning)</a> 预想的 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/PKGBUILD#pkgbase" title="PKGBUILD">pkgbase</a> 来建立本地 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Git" title="Git">Git</a> 仓库和 AUR 远程仓库。如果软件包尚不存在，会出现以下预期的警告：</p>
-<p>$ git -c init.defaultBranch&#x3D;master clone ssh:&#x2F;&#x2F;<a href="mailto:&#97;&#117;&#x72;&#x40;&#x61;&#x75;&#x72;&#x2e;&#x61;&#x72;&#99;&#x68;&#x6c;&#105;&#110;&#117;&#x78;&#x2e;&#x6f;&#x72;&#103;">aur@aur.archlinux.org</a>&#x2F;<em>pkgbase</em>.git</p>
+<p>$ git -c init.defaultBranch&#x3D;master clone ssh:&#x2F;&#x2F;<a href="mailto:&#97;&#x75;&#114;&#x40;&#x61;&#x75;&#114;&#46;&#x61;&#114;&#x63;&#104;&#x6c;&#105;&#x6e;&#x75;&#120;&#x2e;&#111;&#114;&#x67;">aur@aur.archlinux.org</a>&#x2F;<em>pkgbase</em>.git</p>
 <p>Cloning into ‘<em>pkgbase</em>‘…<br>warning: You appear to have cloned an empty repository.<br>Checking connectivity… done.</p>
 <p>**注意：**如果 <code>_pkgbase_</code> 匹配到一个已<a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/AUR_submission_guidelines#Requests">删除</a>的软件包，仓库将不会是空的。</p>
 <p>如果您已经有了一个软件包，如果它还不是 Git 仓库，请将其<a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Git#Getting_a_Git_repository" title="Git">初始化</a>为 Git 仓库：</p>
 <p>$ git -c init.defaultBranch&#x3D;master init</p>
 <p>并添加 AUR 远程仓库：</p>
-<p>$ git remote add <em>label</em> ssh:&#x2F;&#x2F;<a href="mailto:&#97;&#x75;&#x72;&#x40;&#97;&#117;&#x72;&#46;&#97;&#114;&#99;&#x68;&#108;&#x69;&#110;&#117;&#x78;&#x2e;&#111;&#114;&#x67;">aur@aur.archlinux.org</a>&#x2F;<em>pkgbase</em>.git</p>
+<p>$ git remote add <em>label</em> ssh:&#x2F;&#x2F;<a href="mailto:&#97;&#x75;&#x72;&#x40;&#x61;&#117;&#x72;&#46;&#97;&#x72;&#99;&#104;&#108;&#x69;&#x6e;&#x75;&#120;&#x2e;&#x6f;&#114;&#x67;">aur@aur.archlinux.org</a>&#x2F;<em>pkgbase</em>.git</p>
 <p>然后 <a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Git#Working_with_remotes" title="Git">获取 (fetch)</a> 该远程仓库以在 AUR 中进行初始化。</p>
 <p>**注意：**如果 <code>_pkgbase_</code> 匹配到一个已删除的软件包，请执行 <a target="_blank" rel="noopener" href="https://git-scm.cn/docs/git-pull#Documentation/git-pull.txt---rebasefalsetruemergesinteractive">pull 和 rebase</a> 以解决冲突。</p>
 <h3 id="发布新软件包内容"><a href="#发布新软件包内容" class="headerlink" title="发布新软件包内容"></a>发布新软件包内容</h3><p>**警告：**您的提交将使用您的<a target="_blank" rel="noopener" href="https://wiki.archlinux.org.cn/title/Git#Configuration" title="Git">全局 Git 用户名和电子邮件地址</a>作为作者。推送后很难更改提交记录 (<a target="_blank" rel="noopener" href="https://bugs.archlinux.org/task/45425">FS#45425</a>)。如果您想以不同的凭据推送到 AUR，可以针对每个软件包通过 <code>git config user.name &quot;...&quot;</code> 和 <code>git config user.email &quot;...&quot;</code> 进行更改。</p>
@@ -693,6 +707,28 @@
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
+<div class="theme-toggle-wrap" style="position:fixed;right:16px;bottom:16px;z-index:999;">
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换亮色/暗色模式">🌙 暗色</button>
+</div>
+<script>
+  (function() {
+    var btn = document.getElementById('theme-toggle');
+    function update() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      btn.textContent = dark ? '☀️ 亮色' : '🌙 暗色';
+    }
+    btn.addEventListener('click', function() {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      update();
+    });
+    update();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+      if (!localStorage.getItem('theme')) update();
+    });
+  })();
+</script>
 
 </body>
 </html>
