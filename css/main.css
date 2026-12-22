@@ -1222,7 +1222,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #7941db;
+    background: #f6a4d2;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -2852,17 +2852,48 @@ html[data-theme='dark'] .hljs {
   background: #1c1b1b;
   color: #fff;
 }
-.theme-toggle {
-  background: transparent;
-  border: 1px solid var(--btn-default-border-color);
-  border-radius: 6px;
-  color: var(--text-color);
+.btn-theme-toggle {
+  align-items: center;
+  backdrop-filter: blur(8px);
+  background: rgba(111,66,193,0.06);
+  border: 1px solid rgba(111,66,193,0.32);
+  border-radius: 50%;
+  color: #6f42c1;
   cursor: pointer;
-  font-size: 0.875em;
-  padding: 4px 10px;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  height: 38px;
+  justify-content: center;
+  padding: 0;
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  transition: all 0.2s ease;
+  width: 38px;
+  z-index: 999;
 }
-.theme-toggle:hover {
-  background: var(--menu-item-bg-color);
+.btn-theme-toggle:hover {
+  background: rgba(111,66,193,0.14);
+  border-color: #6f42c1;
+  color: #4a2c82;
+  transform: translateY(-1px);
+}
+.btn-theme-toggle i {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-theme-toggle:hover i {
+  transform: rotate(-16deg) scale(1.06);
+}
+html[data-theme='dark'] .btn-theme-toggle {
+  background: rgba(165,128,242,0.1);
+  border-color: rgba(165,128,242,0.36);
+  color: #ffd97d;
+}
+html[data-theme='dark'] .btn-theme-toggle:hover {
+  background: rgba(255,217,125,0.14);
+  border-color: rgba(255,217,125,0.65);
+  color: #ffe8a3;
 }
 .headband {
   display: none;

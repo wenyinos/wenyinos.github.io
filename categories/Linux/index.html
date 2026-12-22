@@ -386,15 +386,18 @@
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
-<div class="theme-toggle-wrap" style="position:fixed;right:16px;bottom:16px;z-index:999;">
-  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换亮色/暗色模式">🌙 暗色</button>
-</div>
+<button class="btn-theme-toggle" id="theme-toggle" type="button" aria-label="切换暗色模式" title="切换暗色模式" aria-pressed="false">
+  <i class="fa-solid fa-moon" aria-hidden="true"></i>
+</button>
 <script>
   (function() {
     var btn = document.getElementById('theme-toggle');
+    var icon = btn.querySelector('i');
     function update() {
       var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      btn.textContent = dark ? '☀️ 亮色' : '🌙 暗色';
+      icon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      btn.title = dark ? '切换亮色模式' : '切换暗色模式';
     }
     btn.addEventListener('click', function() {
       var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
