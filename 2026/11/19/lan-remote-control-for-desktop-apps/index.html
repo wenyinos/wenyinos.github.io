@@ -322,6 +322,7 @@
 <li>不申请提权、不写系统配置。</li>
 </ul>
 <p>理由很简单：改防火墙是用户的系统级决策，应用没有资格静默代劳；而一次查询就可能触发提权弹窗，代价比收益大。</p>
+<p><strong>另一个真实教训：端口迁移后防火墙规则没跟着改。</strong> 远控端口从 <code>47821</code> 改到 <code>47825</code> 后，应用已监听 <code>0.0.0.0:47825</code>、本机访问正常，但手机连不上——<code>firewalld</code> 的 <code>work</code> 区域只放行了旧端口。<strong>改端口是个连带动作</strong>：<code>firewall-cmd --permanent --add-port=47825/tcp &amp;&amp; firewall-cmd --reload</code> 再删掉旧端口；而 <code>trusted</code> 区域（如 ZeroTier 网段）<code>target: ACCEPT</code> 默认全放行，无需单独加。这条坑的隐蔽在于「本机通」会让人误判服务没问题，实际卡在上游的防火墙上。</p>
 <h2 id="六、验证：同源、零外部请求"><a href="#六、验证：同源、零外部请求" class="headerlink" title="六、验证：同源、零外部请求"></a>六、验证：同源、零外部请求</h2><p>本地静态托管的验证要看到「真的什么都没发出去」：</p>
 <ul>
 <li>手机页面加载后，Chrome DevTools 里 62 个请求全部命中本机地址，零外部请求、零 404；</li>
