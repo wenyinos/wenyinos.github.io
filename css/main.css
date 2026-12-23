@@ -1222,7 +1222,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #9ec459;
+    background: #ff29fa;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -2919,10 +2919,33 @@ body {
   font-size: 1.0625em;
   line-height: 1.75;
 }
+.main {
+  padding-top: 22px;
+}
+.column {
+  padding-top: 0;
+}
 .site-brand-container {
   background: radial-gradient(300px 180px at 88% -10%, rgba(255,255,255,0.18), transparent 70%), radial-gradient(260px 180px at -10% 100%, rgba(59,34,102,0.35), transparent 70%), linear-gradient(160deg, #3b2266 0%, #4a2c82 45%, #6f42c1 100%);
-  border-radius: 0 0 16px 16px;
+  border-radius: 16px;
   box-shadow: 0 12px 28px rgba(59,34,102,0.24);
+  margin: 0 12px;
+  overflow: hidden;
+}
+.site-brand-container .site-title {
+  font-size: 1.25em;
+}
+.site-nav {
+  margin: 12px 12px 0;
+}
+.menu {
+  background: var(--content-bg-color);
+  border: 1px solid var(--wy-border);
+  border-radius: 16px;
+  box-shadow: var(--wy-shadow-card);
+}
+.sidebar-inner {
+  margin-top: 12px;
 }
 .site-meta {
   padding: 32px 0 26px;
@@ -2967,6 +2990,7 @@ html[data-theme='dark'] .menu .menu-item a.menu-item-active {
   border-radius: 16px;
   box-shadow: var(--wy-shadow-card);
   padding: 34px 38px;
+  margin-top: 0;
 }
 .posts-expand .post-block {
   border-bottom: 1px solid var(--wy-border);
@@ -3085,7 +3109,7 @@ html[data-theme='dark'] .footer {
     padding: 22px 18px;
   }
   .site-brand-container {
-    border-radius: 0;
+    border-radius: 14px;
   }
 }
 @media (max-width: 767px) {
