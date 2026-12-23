@@ -409,5 +409,26 @@
   })();
 </script>
 
+<script>
+  (function() {
+    var blocks = document.querySelectorAll('.main-inner.index .post-block');
+    if (!blocks.length || !('IntersectionObserver' in window)) return;
+    blocks.forEach(function(block) {
+      block.classList.add('wy-reveal');
+    });
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('wy-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    blocks.forEach(function(block) {
+      observer.observe(block);
+    });
+  })();
+</script>
+
 </body>
 </html>

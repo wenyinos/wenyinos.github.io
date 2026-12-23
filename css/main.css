@@ -1222,7 +1222,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #9d2eba;
+    background: #9ec459;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -3101,5 +3101,61 @@ html[data-theme='dark'] .footer {
   html[data-theme='dark'] .btn-theme-toggle {
     border-color: rgba(255,217,125,0.5);
     color: #ffd97d;
+  }
+}
+.main-inner.index {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.main-inner.index .post-block {
+  background: var(--content-bg-color);
+  border: 1px solid var(--wy-border);
+  border-radius: 16px;
+  box-shadow: var(--wy-shadow-card);
+  margin-bottom: 24px;
+  padding: 30px 34px;
+  transition: opacity 0.55s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.main-inner.index .post-block:first-of-type {
+  padding-top: 30px;
+}
+.main-inner.index .post-block:last-of-type {
+  border-bottom: 1px solid var(--wy-border);
+  padding-bottom: 30px;
+}
+.main-inner.index .post-block:hover {
+  border-color: rgba(111,66,193,0.28);
+  box-shadow: var(--wy-shadow-hover);
+  transform: translateY(-4px);
+}
+.main-inner.index .post-block.wy-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+}
+.main-inner.index .post-block.wy-reveal.wy-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.main-inner.index .post-block.wy-reveal.wy-visible:hover {
+  transform: translateY(-4px);
+}
+.post-eof {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-inner.index .post-block,
+  .main-inner.index .post-block.wy-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+@media (max-width: 767px) {
+  .main-inner.index .post-block {
+    border-radius: 12px;
+    margin-bottom: 16px;
+    padding: 22px 18px;
   }
 }
