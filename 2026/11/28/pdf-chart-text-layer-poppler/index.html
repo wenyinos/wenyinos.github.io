@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#4a2c82"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon/wenyin-logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/icon/favicon.ico">
+  <link rel="mask-icon" href="/images/icon/wenyin-logo.png" color="#4a2c82">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":false,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="同一份 PDF 上传后，如果 AI 能复述第一页的文字，却读不出第二页图表里的数值，我会先查文件本身。PDF 的每一页可以保存文字对象、位图或矢量图形。阅读器里看得到一行字，那行字也可能只存在于图片像素里。用一份两页合成样例，可以把这个区别测出来。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="用 Poppler 排查 AI 为什么漏读 PDF 图表">
+<meta property="og:url" content="https://wiki.wenyinos.com/2026/11/28/pdf-chart-text-layer-poppler/index.html">
+<meta property="og:site_name" content="玟茵开源社区知识库">
+<meta property="og:description" content="同一份 PDF 上传后，如果 AI 能复述第一页的文字，却读不出第二页图表里的数值，我会先查文件本身。PDF 的每一页可以保存文字对象、位图或矢量图形。阅读器里看得到一行字，那行字也可能只存在于图片像素里。用一份两页合成样例，可以把这个区别测出来。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-28T10:00:31.000Z">
+<meta property="article:modified_time" content="2026-11-28T10:00:31.000Z">
+<meta property="article:author" content="WenYin Open Source Community">
+<meta property="article:tag" content="pdf">
+<meta property="article:tag" content="poppler">
+<meta property="article:tag" content="文档处理">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://wiki.wenyinos.com/2026/11/28/pdf-chart-text-layer-poppler/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://wiki.wenyinos.com/2026/11/28/pdf-chart-text-layer-poppler/","path":"2026/11/28/pdf-chart-text-layer-poppler/","title":"用 Poppler 排查 AI 为什么漏读 PDF 图表"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>用 Poppler 排查 AI 为什么漏读 PDF 图表 | 玟茵开源社区知识库</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+<script>
+  (function() {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function current() {
+      return localStorage.getItem('theme') || (mq.matches ? 'dark' : 'light');
+    }
+    function apply() {
+      document.documentElement.setAttribute('data-theme', current());
+    }
+    apply();
+    mq.addEventListener('change', function() {
+      if (!localStorage.getItem('theme')) apply();
+    });
+  })();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">玟茵开源社区知识库</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">WenYin Open Source Wiki</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-模型情报"><a href="/model-intel/" rel="section"><i class="fa fa-flask fa-fw"></i>模型情报</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-投稿"><a href="/submission/" rel="section"><i class="fa fa-paper-plane fa-fw"></i>投稿</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8C%89%E9%A1%B5%E6%A3%80%E6%9F%A5%E6%96%87%E5%AD%97%E5%B1%82"><span class="nav-number">1.</span> <span class="nav-text">按页检查文字层</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A1%AE%E8%AE%A4%E5%9B%BE%E8%A1%A8%E4%BD%8D%E4%BA%8E%E7%AC%AC%E4%BA%8C%E9%A1%B5%E7%9A%84%E5%9B%BE%E7%89%87%E4%B8%AD"><span class="nav-number">2.</span> <span class="nav-text">确认图表位于第二页的图片中</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%A8%E5%90%8C%E4%B8%80%E9%81%93%E9%A2%98%E6%8E%92%E6%9F%A5%E4%B8%8A%E4%BC%A0%E9%93%BE%E8%B7%AF"><span class="nav-number">3.</span> <span class="nav-text">用同一道题排查上传链路</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%88%E6%88%90%E6%A0%B7%E4%BE%8B"><span class="nav-number">4.</span> <span class="nav-text">合成样例</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="WenYin Open Source Community"
+      src="/images/icon/wenyin-logo.png">
+  <p class="site-author-name" itemprop="name">WenYin Open Source Community</p>
+  <div class="site-description" itemprop="description">Open source community for developing open software.</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">71</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">9</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">205</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/WenYin-Community" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;WenYin-Community" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://wiki.wenyinos.com/2026/11/28/pdf-chart-text-layer-poppler/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/icon/wenyin-logo.png">
+      <meta itemprop="name" content="WenYin Open Source Community">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="玟茵开源社区知识库">
+      <meta itemprop="description" content="Open source community for developing open software.">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="用 Poppler 排查 AI 为什么漏读 PDF 图表 | 玟茵开源社区知识库">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          用 Poppler 排查 AI 为什么漏读 PDF 图表
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-11-28 18:00:31" itemprop="dateCreated datePublished" datetime="2026-11-28T18:00:31+08:00">2026-11-28</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI/" itemprop="url" rel="index"><span itemprop="name">AI</span></a>
+        </span>
+    </span>
+
+  
+<span class="post-meta-item">
+  <span class="post-meta-item-icon">
+    <i class="far fa-user"></i>
+  </span>
+  <span class="post-meta-item-text">作者</span>
+  <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">G神经营方</span></span>
+</span>
+
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>同一份 PDF 上传后，如果 AI 能复述第一页的文字，却读不出第二页图表里的数值，我会先查文件本身。PDF 的每一页可以保存文字对象、位图或矢量图形。阅读器里看得到一行字，那行字也可能只存在于图片像素里。用一份两页合成样例，可以把这个区别测出来。</p>
+<span id="more"></span>
+
+<h2 id="按页检查文字层"><a href="#按页检查文字层" class="headerlink" title="按页检查文字层"></a>按页检查文字层</h2><p>下载下文的 <code>pdf-reading-check.pdf</code>，在文件所在目录运行以下命令。本次使用 Poppler 26.04.0。macOS 可以用 <code>brew install poppler</code>，Debian 或 Ubuntu 对应的软件包是 <code>poppler-utils</code>。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">pdfinfo pdf-reading-check.pdf</span><br><span class="line">pdftotext -f 1 -l 1 -nopgbrk pdf-reading-check.pdf -</span><br><span class="line">pdftotext -f 2 -l 2 -nopgbrk pdf-reading-check.pdf -</span><br></pre></td></tr></table></figure>
+
+<p><code>pdfinfo</code> 显示 2 页、A4，PDF 版本为 1.4。第一页的文字输出包含校验码 <code>PDF-K62</code>。第二页的命令正常退出，标准输出为空。<code>-f</code> 和 <code>-l</code> 分别指定起止页，页码从 1 开始。<code>-nopgbrk</code> 省去换页控制符，便于确认第二页确实没有提取到文字。这里的空输出只描述文本提取结果，需要再查页面内容。</p>
+<h2 id="确认图表位于第二页的图片中"><a href="#确认图表位于第二页的图片中" class="headerlink" title="确认图表位于第二页的图片中"></a>确认图表位于第二页的图片中</h2><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">pdfimages -list pdf-reading-check.pdf</span><br><span class="line">pdfimages -f 2 -l 2 -png pdf-reading-check.pdf page2</span><br></pre></td></tr></table></figure>
+
+<p>清单列出一张图片，位于第 2 页，尺寸是 1240 × 1754 像素。打开提取出的 <code>page2-000.png</code>，人眼可以读到 Batch B 的数值和单位是 <code>37 min</code>。本次提取文件与下文公开的 PNG 逐字节相同。换用其他版本时，可以直接检查图表里的标签、数值和单位，PNG 编码的差异不影响读图校验。</p>
+<p>实际遇到其他 PDF 时，如果 <code>pdfimages</code> 没列出图片，页面也可能包含矢量图、轮廓化的文字或其他内容。这时可以先把目标页渲染成一张图，再用肉眼查看。以下命令只渲染第 2 页。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pdftoppm -f 2 -l 2 -r 150 -png pdf-reading-check.pdf rendered</span><br></pre></td></tr></table></figure>
+
+<h2 id="用同一道题排查上传链路"><a href="#用同一道题排查上传链路" class="headerlink" title="用同一道题排查上传链路"></a>用同一道题排查上传链路</h2><p>先上传原 PDF，请工具分别报告第 1 页校验码，以及第 2 页 Batch B 的数值、单位和页码，读不到就写「无法确认」。如果只答出了校验码，再单独上传提取的 PNG，用同一句关于 Batch B 的问题复测。PDF 漏读但 PNG 答对时，后续可以给该工具单独提交目标页图片。两次都无法确认时，先人工核对图例、标签及单位。把每次输入文件和答案记下来，方便复查错误出在哪一步。这个样例只用于排查当前一次上传和读取过程。</p>
+<h2 id="合成样例"><a href="#合成样例" class="headerlink" title="合成样例"></a>合成样例</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://ultralinktls.cn/GGOD/assets/pdf-reading-check.pdf">下载两页 PDF</a></li>
+<li><a target="_blank" rel="noopener" href="https://ultralinktls.cn/GGOD/assets/pdf-reading-check-chart.png">下载第 2 页原始 PNG</a></li>
+<li><a target="_blank" rel="noopener" href="https://ultralinktls.cn/GGOD/guide/chatgpt-claude-pdf-chart">查看原题和逐项核对表</a></li>
+</ul>
+<p>本文由 G神经营方撰写，两份素材均为自制的免费合成样例。写作时使用了 AI 辅助。文中的输出已用本地命令复现，并对照两页渲染图核对。按投稿规则授权本站刊发和排版，文章著作权归原作者。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/pdf/" rel="tag"># pdf</a>
+              <a href="/tags/poppler/" rel="tag"># poppler</a>
+              <a href="/tags/%E6%96%87%E6%A1%A3%E5%A4%84%E7%90%86/" rel="tag"># 文档处理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/26/fvwmscript-wayland-labwc/" rel="prev" title="把 FvwmScript 生态搬到 Wayland：不改旧代码的 labwc 兼容路线">
+                  <i class="fa fa-angle-left"></i> 把 FvwmScript 生态搬到 Wayland：不改旧代码的 labwc 兼容路线
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/01/lean-verify-original-statement/" rel="next" title="Lean 文件编译通过后，怎么确认它证明了原题">
+                  Lean 文件编译通过后，怎么确认它证明了原题 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">WenYin Open Source Community</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/pisces/" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button class="btn-theme-toggle" id="theme-toggle" type="button" aria-label="切换暗色模式" title="切换暗色模式" aria-pressed="false">
+  <i class="fa-solid fa-moon" aria-hidden="true"></i>
+</button>
+<script>
+  (function() {
+    var btn = document.getElementById('theme-toggle');
+    var icon = btn.querySelector('i');
+    function update() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      icon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      btn.title = dark ? '切换亮色模式' : '切换暗色模式';
+    }
+    btn.addEventListener('click', function() {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      update();
+    });
+    update();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+      if (!localStorage.getItem('theme')) update();
+    });
+  })();
+</script>
+
+</body>
+</html>
