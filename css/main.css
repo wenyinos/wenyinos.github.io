@@ -1222,7 +1222,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #255ed6;
+    background: #14df39;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -3182,4 +3182,17 @@ html[data-theme='dark'] .footer {
     margin-bottom: 16px;
     padding: 22px 18px;
   }
+}
+.header {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+header.header {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.column {
+  background: transparent;
 }
