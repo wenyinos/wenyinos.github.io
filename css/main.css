@@ -1222,7 +1222,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #3eff16;
+    background: #9d2eba;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -3086,5 +3086,20 @@ html[data-theme='dark'] .footer {
   }
   .site-brand-container {
     border-radius: 0;
+  }
+}
+@media (max-width: 767px) {
+  .btn-theme-toggle {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.36);
+    color: #fff;
+  }
+  .btn-theme-toggle:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: #fff;
+  }
+  html[data-theme='dark'] .btn-theme-toggle {
+    border-color: rgba(255,217,125,0.5);
+    color: #ffd97d;
   }
 }
