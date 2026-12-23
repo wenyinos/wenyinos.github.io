@@ -1222,7 +1222,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #ff29fa;
+    background: #255ed6;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -2938,11 +2938,16 @@ body {
 .site-nav {
   margin: 12px 12px 0;
 }
+.site-nav {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
 .menu {
-  background: var(--content-bg-color);
-  border: 1px solid var(--wy-border);
+  background: linear-gradient(160deg, #3b2266 0%, #4a2c82 45%, #6f42c1 100%);
+  border: 0;
   border-radius: 16px;
-  box-shadow: var(--wy-shadow-card);
+  box-shadow: 0 12px 28px rgba(59,34,102,0.2);
 }
 .sidebar-inner {
   margin-top: 12px;
@@ -2951,27 +2956,25 @@ body {
   padding: 32px 0 26px;
 }
 .site-title {
-  font-family: 'Noto Serif SC', 'Songti SC', serif;
-  font-size: 1.35em;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 .menu {
   padding: 10px 12px;
 }
 .menu .menu-item a {
   border-radius: 10px;
+  color: rgba(255,255,255,0.92);
   font-weight: 500;
   padding: 9px 14px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .menu .menu-item a:hover,
 .menu .menu-item a.menu-item-active {
-  background: rgba(111,66,193,0.08);
-  color: #6f42c1;
+  background: rgba(255,255,255,0.14);
+  color: #fff;
 }
 .main-menu .menu-item-active::after {
-  background: #6f42c1;
+  background: rgba(255,255,255,0.75);
 }
 html[data-theme='dark'] .menu .menu-item a:hover,
 html[data-theme='dark'] .menu .menu-item a.menu-item-active {
@@ -3004,10 +3007,7 @@ html[data-theme='dark'] .menu .menu-item a.menu-item-active {
   padding-bottom: 6px;
 }
 .posts-expand .post-title {
-  font-family: 'Noto Serif SC', 'Songti SC', serif;
-  font-size: 1.5em;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 .posts-expand .post-title-link {
   border-bottom: 0;
@@ -3035,7 +3035,7 @@ html[data-theme='dark'] .posts-expand .post-title-link:hover {
 .post-body h5,
 .post-body h6 {
   color: var(--wy-heading);
-  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 .post-button .btn {
   background: linear-gradient(135deg, #4a2c82 0%, #6f42c1 100%);
