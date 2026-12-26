@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#4a2c82"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon/wenyin-logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/icon/favicon.ico">
+  <link rel="mask-icon" href="/images/icon/wenyin-logo.png" color="#4a2c82">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"wiki.wenyinos.com","root":"/","images":"/images","scheme":"Pisces","darkmode":false,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="在导出脚本里删掉一条记录的 review 字段，然后把结果写成 JSON。打开文件，搜一下 review，居然还能找到两处。这个现象用三行模拟数据就能重现，也恰好能回答一个实际问题。下周给编辑表单加一个字段，已经发布的开源数据格式会不会跟着变？">
+<meta property="og:type" content="article">
+<meta property="og:title" content="导出 30 道开源练习时，我给 JSON 多塞了三个字段">
+<meta property="og:url" content="https://wiki.wenyinos.com/2026/12/26/nested-json-export-checks/index.html">
+<meta property="og:site_name" content="玟茵开源社区知识库">
+<meta property="og:description" content="在导出脚本里删掉一条记录的 review 字段，然后把结果写成 JSON。打开文件，搜一下 review，居然还能找到两处。这个现象用三行模拟数据就能重现，也恰好能回答一个实际问题。下周给编辑表单加一个字段，已经发布的开源数据格式会不会跟着变？">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-26T11:36:07.000Z">
+<meta property="article:modified_time" content="2026-12-26T11:36:07.000Z">
+<meta property="article:author" content="WenYin Open Source Community">
+<meta property="article:tag" content="json">
+<meta property="article:tag" content="nodejs">
+<meta property="article:tag" content="open-source">
+<meta property="article:tag" content="testing">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://wiki.wenyinos.com/2026/12/26/nested-json-export-checks/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://wiki.wenyinos.com/2026/12/26/nested-json-export-checks/","path":"2026/12/26/nested-json-export-checks/","title":"导出 30 道开源练习时，我给 JSON 多塞了三个字段"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>导出 30 道开源练习时，我给 JSON 多塞了三个字段 | 玟茵开源社区知识库</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+<script>
+  (function() {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function current() {
+      return localStorage.getItem('theme') || (mq.matches ? 'dark' : 'light');
+    }
+    function apply() {
+      document.documentElement.setAttribute('data-theme', current());
+    }
+    apply();
+    mq.addEventListener('change', function() {
+      if (!localStorage.getItem('theme')) apply();
+    });
+  })();
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">玟茵开源社区知识库</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">WenYin Open Source Wiki</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-模型情报"><a href="/model-intel/" rel="section"><i class="fa fa-flask fa-fw"></i>模型情报</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-投稿"><a href="/submission/" rel="section"><i class="fa fa-paper-plane fa-fw"></i>投稿</a></li><li class="menu-item menu-item-读者来稿"><a href="/categories/%E8%AF%BB%E8%80%85%E6%9D%A5%E7%A8%BF/" rel="section"><i class="fa fa-users fa-fw"></i>读者来稿</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%8D%81%E9%81%93%E7%BB%83%E4%B9%A0%E6%98%AF%E6%80%8E%E4%B9%88%E9%80%89%E5%87%BA%E6%9D%A5%E7%9A%84"><span class="nav-number">1.</span> <span class="nav-text">三十道练习是怎么选出来的</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B7%B1%E6%8B%B7%E8%B4%9D%E4%B9%9F%E4%BC%9A%E5%B8%A6%E8%B5%B0%E4%BD%A0%E6%B2%A1%E6%89%93%E7%AE%97%E5%AF%BC%E5%87%BA%E7%9A%84%E5%AD%97%E6%AE%B5"><span class="nav-number">2.</span> <span class="nav-text">深拷贝也会带走你没打算导出的字段</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A3%80%E6%9F%A5%E6%96%87%E4%BB%B6%EF%BC%8C%E5%88%AB%E5%8F%AA%E7%9C%8B%E5%87%BD%E6%95%B0%E8%BF%94%E5%9B%9E%E5%80%BC"><span class="nav-number">3.</span> <span class="nav-text">检查文件，别只看函数返回值</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%A4%E7%A7%8D%E5%A4%B1%E8%B4%A5%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8A%A5%E4%BA%86%E5%90%8C%E4%B8%80%E7%B1%BB%E9%94%99"><span class="nav-number">4.</span> <span class="nav-text">两种失败，为什么报了同一类错</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%99%E5%8F%91%E5%B8%83%E5%89%8D%E7%9A%84%E6%B5%8B%E8%AF%95%E7%95%99%E4%B8%80%E9%81%93%E5%8F%8D%E4%BE%8B"><span class="nav-number">5.</span> <span class="nav-text">给发布前的测试留一道反例</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="WenYin Open Source Community"
+      src="/images/icon/wenyin-logo.png">
+  <p class="site-author-name" itemprop="name">WenYin Open Source Community</p>
+  <div class="site-description" itemprop="description">Open source community for developing open software.</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">72</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">207</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/WenYin-Community" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;WenYin-Community" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://wiki.wenyinos.com/2026/12/26/nested-json-export-checks/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/icon/wenyin-logo.png">
+      <meta itemprop="name" content="WenYin Open Source Community">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="玟茵开源社区知识库">
+      <meta itemprop="description" content="Open source community for developing open software.">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="导出 30 道开源练习时，我给 JSON 多塞了三个字段 | 玟茵开源社区知识库">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          导出 30 道开源练习时，我给 JSON 多塞了三个字段
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-26 19:36:07" itemprop="dateCreated datePublished" datetime="2026-12-26T19:36:07+08:00">2026-12-26</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" itemprop="url" rel="index"><span itemprop="name">开发工具</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E8%AF%BB%E8%80%85%E6%9D%A5%E7%A8%BF/" itemprop="url" rel="index"><span itemprop="name">读者来稿</span></a>
+        </span>
+    </span>
+
+  
+<span class="post-meta-item">
+  <span class="post-meta-item-icon">
+    <i class="far fa-user"></i>
+  </span>
+  <span class="post-meta-item-text">作者</span>
+  <span itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <a href="https://github.com/kongwen686" rel="author" target="_blank" itemprop="url"><span itemprop="name">kongwen686（Codex 协助）</span></a>
+  </span>
+</span>
+
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>在导出脚本里删掉一条记录的 review 字段，然后把结果写成 JSON。打开文件，搜一下 review，居然还能找到两处。这个现象用三行模拟数据就能重现，也恰好能回答一个实际问题。下周给编辑表单加一个字段，已经发布的开源数据格式会不会跟着变？</p>
+<span id="more"></span>
+
+<h2 id="三十道练习是怎么选出来的"><a href="#三十道练习是怎么选出来的" class="headerlink" title="三十道练习是怎么选出来的"></a>三十道练习是怎么选出来的</h2><p>我维护一个双语图像提示词站点。2026 年 12 月 26 日的公开目录有 448 条记录，其中 107 条可免费阅读。给开源仓库准备材料时，我另外整理了 30 道练习，覆盖七个类别。每道题有中英文的场景和观察任务。</p>
+<p>这里有两次选择。先看练习引用的作品是否还在公开免费清单里，再看这一道练习允许写出哪些字段。前者用作品编号关联。后者得深入对象内部，因为 subject 和 exercise 本身都是对象。</p>
+<p>下面拿公开版本重做这个实验。原始数据未包含这三个测试字段，所有标记都在内存中的副本里加入。测试环境为 macOS、Node.js 22.16.0，仓库提交为 dd5dae7。只需标准库。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/kongwen686/awesome-visual-prompts.git</span><br><span class="line"><span class="built_in">cd</span> awesome-visual-prompts</span><br><span class="line">git checkout --detach dd5dae7</span><br></pre></td></tr></table></figure>
+
+<p>在 prompt-examples.json 旁边新建 check-export.mjs，保存以下代码。</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> assert <span class="keyword">from</span> <span class="string">&#x27;node:assert/strict&#x27;</span></span><br><span class="line"><span class="keyword">import</span> &#123; readFileSync &#125; <span class="keyword">from</span> <span class="string">&#x27;node:fs&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> rows = <span class="title class_">JSON</span>.<span class="title function_">parse</span>(<span class="title function_">readFileSync</span>(<span class="string">&#x27;prompt-examples.json&#x27;</span>, <span class="string">&#x27;utf8&#x27;</span>))</span><br><span class="line"><span class="keyword">const</span> input = <span class="title function_">structuredClone</span>(rows)</span><br><span class="line">input[<span class="number">0</span>].<span class="property">review</span> = <span class="string">&#x27;PROBE_TOP&#x27;</span></span><br><span class="line">input[<span class="number">0</span>].<span class="property">subject</span>.<span class="property">review</span> = <span class="string">&#x27;PROBE_SUBJECT&#x27;</span></span><br><span class="line">input[<span class="number">0</span>].<span class="property">exercise</span>.<span class="property">review</span> = <span class="string">&#x27;PROBE_EXERCISE&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> shallow = input.<span class="title function_">map</span>(<span class="function">(<span class="params">&#123;review, ...rest&#125;</span>) =&gt;</span> rest)</span><br><span class="line"><span class="keyword">const</span> <span class="title function_">wire</span> = data =&gt; <span class="title class_">JSON</span>.<span class="title function_">stringify</span>(data)</span><br><span class="line"><span class="keyword">const</span> <span class="title function_">probes</span> = data =&gt; <span class="title function_">wire</span>(data).<span class="title function_">match</span>(<span class="regexp">/PROBE_[A-Z]+/g</span>) ?? []</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;shallow&#x27;</span>, <span class="title function_">probes</span>(shallow))</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">pair</span>(<span class="params">&#123;zh, en&#125;</span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (![zh, en].<span class="title function_">every</span>(<span class="function"><span class="params">s</span> =&gt;</span> <span class="keyword">typeof</span> s === <span class="string">&#x27;string&#x27;</span> &amp;&amp; s.<span class="title function_">trim</span>())) &#123;</span><br><span class="line">    <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">&#x27;Incomplete translation&#x27;</span>)</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">return</span> &#123;zh, en&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">project</span>(<span class="params">&#123;id, medium, composition, light, palette,</span></span><br><span class="line"><span class="params">                  ratio, subject, exercise&#125;</span>) &#123;</span><br><span class="line">  <span class="keyword">return</span> &#123;id, medium, composition, light, palette, ratio,</span><br><span class="line">          <span class="attr">subject</span>: <span class="title function_">pair</span>(subject), <span class="attr">exercise</span>: <span class="title function_">pair</span>(exercise)&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> output = input.<span class="title function_">map</span>(project)</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;project&#x27;</span>, <span class="title function_">probes</span>(output))</span><br><span class="line">assert.<span class="title function_">deepEqual</span>(<span class="title function_">probes</span>(shallow), [<span class="string">&#x27;PROBE_SUBJECT&#x27;</span>, <span class="string">&#x27;PROBE_EXERCISE&#x27;</span>])</span><br><span class="line">assert.<span class="title function_">equal</span>(<span class="title function_">wire</span>(output), <span class="title function_">wire</span>(rows))</span><br><span class="line">assert.<span class="title function_">throws</span>(<span class="function">() =&gt;</span> <span class="title function_">pair</span>(&#123;<span class="attr">zh</span>: <span class="string">&#x27;示例&#x27;</span>, <span class="attr">en</span>: <span class="string">&#x27; &#x27;</span>&#125;), <span class="regexp">/Incomplete translation/</span>)</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(output.<span class="property">length</span>, <span class="string">&#x27;rows unchanged&#x27;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>运行结果如下。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">$ node check-export.mjs</span><br><span class="line">shallow [ &#x27;PROBE_SUBJECT&#x27;, &#x27;PROBE_EXERCISE&#x27; ]</span><br><span class="line">project []</span><br><span class="line">30 rows unchanged</span><br></pre></td></tr></table></figure>
+
+<h2 id="深拷贝也会带走你没打算导出的字段"><a href="#深拷贝也会带走你没打算导出的字段" class="headerlink" title="深拷贝也会带走你没打算导出的字段"></a>深拷贝也会带走你没打算导出的字段</h2><p>这里很容易怀疑是对象共用引用。实际上，实验一开始就用 structuredClone 复制了整份数据。它解决了修改副本会不会影响原件的问题。副本中一旦有了编辑备注，复制得再彻底，备注也会跟着走。</p>
+<p>第一种写法解构了外层对象，把 review 留在外面。rest 仍然持有完整的 subject 和 exercise。JSON.stringify 会继续遍历这两个对象，于是两个内部标记都出现在结果里。</p>
+<p>第二种写法从空白处开始列字段。最外层列八个字段，遇到双语对象就交给 pair，只取 zh 和 en。将来即使编辑器往 subject 里加一列校对意见，已有的导出格式也会保持原样。</p>
+<p>有意把“只包含空格的翻译”当成错误，是为了让样例能指出具体问题。这里的 pair 是教学用的小函数，实际项目的校验范围与它有差别。</p>
+<h2 id="检查文件，别只看函数返回值"><a href="#检查文件，别只看函数返回值" class="headerlink" title="检查文件，别只看函数返回值"></a>检查文件，别只看函数返回值</h2><p>我又在项目副本中给第一条练习加上同样的三个标记，运行站点的导出脚本，把它写出的 JSON、中文版 Markdown、英文版 Markdown，与未加标记时的三份文件分别做字节比较。三份结果都相同。读者能在公开仓库复现上面的 JSON 实验，完整站点的导出脚本没有随练习库发布。</p>
+<p>为什么还要比两份 Markdown？比如生成练习目录时，写 JSON 的代码用到了 project，写 Markdown 的代码却重新遍历了原始输入。即使 JSON 检查全过，也没覆盖这条路径。测试应该沿着读者最终会下载的文件走一遍。</p>
+<p>反过来，按字节比较也有代价。如果生成器换了缩进或字段顺序，它就会报警。只关心字段和值时，可以先解析 JSON 再用 assert.deepEqual。必须保证发布文件可重复生成时，才有必要再对照原始字节。</p>
+<h2 id="两种失败，为什么报了同一类错"><a href="#两种失败，为什么报了同一类错" class="headerlink" title="两种失败，为什么报了同一类错"></a>两种失败，为什么报了同一类错</h2><p>我在四份独立副本上各做了一次改动。删掉最后一道题，或把第二道题的编号改成第一道，都会得到同一条错误。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Error: Expected 30 distinct exercise IDs</span><br></pre></td></tr></table></figure>
+
+<p>另两次更有意思。把第二道题的编号改成不存在的 example-no-record，和保留原编号、只把英文场景清空，分别得到了下面两行。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Error: Missing or non-free study example-no-record</span><br><span class="line">Error: Missing or non-free study botanical-study</span><br></pre></td></tr></table></figure>
+
+<p>第二条看起来像是作品下架了。检查目录，作品仍在。原因是脚本把“找不到作品”和“练习字段校验失败”写在同一个判断里，共用了错误文案。</p>
+<p>如果你也在写这样的导出器，可以让错误消息带上记录编号和字段路径。比如英文场景缺失时，输出 botanical-study.subject.en。这样编辑可以直接回到对应的输入框，也不用把整段原始内容写进日志。</p>
+<h2 id="给发布前的测试留一道反例"><a href="#给发布前的测试留一道反例" class="headerlink" title="给发布前的测试留一道反例"></a>给发布前的测试留一道反例</h2><p>我会保留一份预期能通过的样本，再塞入一个不应被发布的字段。先用故意漏掉嵌套检查的写法跑一次，确认测试真能抓住它，再换回正式写法。最后删掉一个必填项，确认流程停在写文件之前。</p>
+<p>字段清单只管结构。如果有人把编辑备注直接写进允许公开的英文正文，结构检查照样会通过。发布前还得抽读导出后的文字。</p>
+<p>复现数据见 <a target="_blank" rel="noopener" href="https://github.com/kongwen686/awesome-visual-prompts/tree/dd5dae7ba37119b235742b8609c2e5151150e289">30 道双语练习的固定版本</a>。要核对样本与读者实际看到的内容，可以从<a target="_blank" rel="noopener" href="https://visualprompts.ai/free-prompts">免费作品目录</a>找到「纸上山亭」，对照场景描述和练习要求。站点及配套仓库由作者维护，本文由 Codex 协助写作和执行测试。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/nodejs/" rel="tag"># nodejs</a>
+              <a href="/tags/testing/" rel="tag"># testing</a>
+              <a href="/tags/open-source/" rel="tag"># open-source</a>
+              <a href="/tags/json/" rel="tag"># json</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/18/electron-windows-performance-triage/" rel="prev" title="Electron 应用在 Windows 上卡顿：先分清上游基线和本分支">
+                  <i class="fa fa-angle-left"></i> Electron 应用在 Windows 上卡顿：先分清上游基线和本分支
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">WenYin Open Source Community</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/pisces/" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<button class="btn-theme-toggle" id="theme-toggle" type="button" aria-label="切换暗色模式" title="切换暗色模式" aria-pressed="false">
+  <i class="fa-solid fa-moon" aria-hidden="true"></i>
+</button>
+<script>
+  (function() {
+    var btn = document.getElementById('theme-toggle');
+    var icon = btn.querySelector('i');
+    function update() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      icon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      btn.title = dark ? '切换亮色模式' : '切换暗色模式';
+    }
+    btn.addEventListener('click', function() {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      update();
+    });
+    update();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+      if (!localStorage.getItem('theme')) update();
+    });
+  })();
+</script>
+
+<script>
+  (function() {
+    var blocks = document.querySelectorAll('.main-inner.index .post-block');
+    if (!blocks.length || !('IntersectionObserver' in window)) return;
+    blocks.forEach(function(block) {
+      block.classList.add('wy-reveal');
+    });
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('wy-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    blocks.forEach(function(block) {
+      observer.observe(block);
+    });
+  })();
+</script>
+
+</body>
+</html>
