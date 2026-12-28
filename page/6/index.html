@@ -199,7 +199,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">207</span>
+        <span class="site-state-item-count">205</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -429,7 +429,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://wiki.wenyinos.com/2023/05/17/virtualization-and-containers/">
+    <link itemprop="mainEntityOfPage" href="https://wiki.wenyinos.com/2023/06/27/virtualization-and-containers/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/icon/wenyin-logo.png">
@@ -447,7 +447,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2023/05/17/virtualization-and-containers/" class="post-title-link" itemprop="url">虚拟化与容器合集</a>
+          <a href="/2023/06/27/virtualization-and-containers/" class="post-title-link" itemprop="url">Plasma 主题、壁纸与 Winamp 皮肤</a>
         </h2>
 
         <div class="post-meta-container">
@@ -458,7 +458,7 @@
       </span>
       <span class="post-meta-item-text">发表于</span>
 
-      <time title="创建时间：2023-05-17 00:00:00" itemprop="dateCreated datePublished" datetime="2023-05-17T00:00:00+08:00">2023-05-17</time>
+      <time title="创建时间：2023-06-27 00:00:00" itemprop="dateCreated datePublished" datetime="2023-06-27T00:00:00+08:00">2023-06-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -490,10 +490,19 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>QEMU&#x2F;KVM、Podman 环境里装 Docker、嵌套虚拟化，以及老式虚拟机的安装记录。</p>
+          <blockquote>
+<p>本文是《<a href="/2023/06/27/desktop-environment-and-ime/">桌面环境与输入法合集</a>》的续篇，记录 KDE 主题圆角、GTK 主题移植、Winamp 皮肤格式，以及 Plasma 壁纸组件的坑。</p>
+</blockquote>
+<h2 id="KDE-主题的窗口圆角：mask-不是外形"><a href="#KDE-主题的窗口圆角：mask-不是外形" class="headerlink" title="KDE 主题的窗口圆角：mask-* 不是外形"></a>KDE 主题的窗口圆角：<code>mask-*</code> 不是外形</h2><p>改 Aurorae 窗口装饰时常会误以为 <code>mask-*</code> 是「窗口外形遮罩」，其实在 Plasma 6.8 &#x2F; KDecoration3 里：</p>
+<ul>
+<li><code>mask-*</code> 经 <code>KSvg::FrameSvg::mask()</code> 调用 <code>setBlurRegion()</code>，<strong>只定义模糊区域的形状</strong>；</li>
+<li>窗口外形和圆角由 <code>decoration-*</code> 角部元素决定（<code>decoration-topright</code> &#x2F; <code>right</code> &#x2F; <code>bottomright</code> 等）；缺的角靠 FrameSvg 镜像回退，实测正常；</li>
+<li><strong>最大化窗口本来就不绘制圆角</strong>，截最大化窗口无法验证圆角，必须用非最大化窗口实测；</li>
+<li>底部 4px 圆角肉眼看起来像直角，要用 XML 精确解析 + 高分辨率像素验证，不能靠截图目测。</li>
+</ul>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2023/05/17/virtualization-and-containers/#more" rel="contents">
+              <a class="btn" href="/2023/06/27/virtualization-and-containers/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
